@@ -1114,123 +1114,153 @@
  {
   "id": "jing-wei",
   "name": "Jing Wei",
-  "title": null,
+  "title": "The Oathkeeper",
   "pantheon": "Chinese",
   "attackRange": "ranged",
   "damageType": "physical",
   "wikiRole": "carry",
   "releaseDate": "2024-08-27",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "partial",
+  "sourceUrl": "https://wiki.smite2.com/w/Jing_Wei",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_JingWei(S2)_Default_Icon.png"
+  "image": "T_JingWei(S2)_Default_Icon.png",
+  "specializations": [
+   "Sharpshooter",
+   "Mobile"
+  ],
+  "aspectNote": "The wiki page listed no aspect when checked."
  },
  {
   "id": "jormungandr",
   "name": "Jormungandr",
-  "title": null,
+  "title": "The World Serpent",
   "pantheon": "Norse",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "solo",
   "releaseDate": "2025-08-26",
-  "detailLevel": "roster",
-  "aspectCoverage": "partial",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Jormungandr",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "aspectNote": "An aspect exists (changed in OB50); name not collected yet.",
-  "image": "T_Jormungandr(S2)_Default_Icon.png"
+  "image": "T_Jormungandr(S2)_Default_Icon.png",
+  "specializations": [
+   "Tank",
+   "Area Control",
+   "Constant Damage",
+   "Global"
+  ]
  },
  {
   "id": "kali",
   "name": "Kali",
-  "title": null,
+  "title": "Goddess of Destruction",
   "pantheon": "Hindu",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "jungle",
   "releaseDate": "2025-04-18",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Kali",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Kali(S2)_Default_Icon.png"
+  "image": "T_Kali(S2)_Default_Icon.png",
+  "specializations": [
+   "Constant Damage",
+   "Pressure",
+   "Sustain"
+  ]
  },
  {
   "id": "khepri",
   "name": "Khepri",
-  "title": null,
+  "title": "The Dawn Bringer",
   "pantheon": "Egyptian",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2024-11-12",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Khepri",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Khepri(S2)_Default_Icon.png"
+  "image": "T_Khepri(S2)_Default_Icon.png",
+  "specializations": [
+   "Tank",
+   "Lockdown",
+   "Buffs"
+  ]
  },
  {
   "id": "kukulkan",
   "name": "Kukulkan",
-  "title": null,
+  "title": "Serpent of the Nine Winds",
   "pantheon": "Maya",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Kukulkan",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Kukulkan(S2)_Default_Icon.png"
+  "image": "T_Kukulkan(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker"
+  ]
  },
  {
   "id": "kumbhakarna",
   "name": "Kumbhakarna",
-  "title": null,
+  "title": "The Sleeping Giant",
   "pantheon": "Hindu",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2026-11-17",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Kumbhakarna",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Kumbhakarna(S2)_Default_Icon.png"
+  "image": "T_Kumbhakarna(S2)_Default_Icon.png",
+  "specializations": [
+   "Lockdown",
+   "Crowd Control"
+  ]
  },
  {
   "id": "kuzenbo",
   "name": "Kuzenbo",
-  "title": null,
+  "title": "King Kappa",
   "pantheon": "Japanese",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2026-10-20",
-  "detailLevel": "roster",
-  "aspectCoverage": "partial",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Kuzenbo",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "aspectNote": "Aspect of Spirits confirmed in OB46 notes; other aspects not collected.",
-  "image": "T_Kuzenbo(S2)_Default_Icon.png"
+  "image": "T_Kuzenbo(S2)_Default_Icon.png",
+  "specializations": [
+   "Crowd Control",
+   "Lockdown"
+  ]
  },
  {
   "id": "loki",
@@ -1256,71 +1286,89 @@
  {
   "id": "maman-brigitte",
   "name": "Maman Brigitte",
-  "title": null,
+  "title": "Protector of the Dead",
   "pantheon": "Voodoo",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "jungle",
   "releaseDate": "2026-12-15",
-  "detailLevel": "roster",
-  "aspectCoverage": "partial",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Maman_Brigitte",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "aspectNote": "Aspect of the Last Call announced in OB50 notes (available 18 Dec 2026).",
-  "image": "T_Maman_Brigitte(S2)_Default_Icon.png"
+  "image": "T_Maman_Brigitte(S2)_Default_Icon.png",
+  "specializations": [
+   "Burst Damage",
+   "Mobile"
+  ]
  },
  {
   "id": "medusa",
   "name": "Medusa",
-  "title": null,
+  "title": "The Gorgon",
   "pantheon": "Greek",
   "attackRange": "ranged",
   "damageType": "physical",
   "wikiRole": "carry",
   "releaseDate": "2024-12-10",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "partial",
+  "sourceUrl": "https://wiki.smite2.com/w/Medusa",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Medusa(S2)_Default_Icon.png"
+  "image": "T_Medusa(S2)_Default_Icon.png",
+  "specializations": [
+   "Burst Damage",
+   "Lockdown",
+   "Pressure"
+  ],
+  "aspectNote": "The wiki page listed no aspect when checked."
  },
  {
   "id": "mercury",
   "name": "Mercury",
-  "title": null,
+  "title": "Messenger of the Gods",
   "pantheon": "Roman",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "jungle",
   "releaseDate": "2025-07-01",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "partial",
+  "sourceUrl": "https://wiki.smite2.com/w/Mercury",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Mercury_Default_Icon.png"
+  "image": "T_Mercury_Default_Icon.png",
+  "specializations": [
+   "Burst Damage",
+   "Mobile"
+  ],
+  "aspectNote": "The wiki page listed no aspect when checked."
  },
  {
   "id": "merlin",
   "name": "Merlin",
-  "title": null,
+  "title": "The Master Wizard",
   "pantheon": "Arthurian",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2025-03-24",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Merlin",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Merlin(S2)_Default_Icon.png"
+  "image": "T_Merlin(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker",
+   "Burst Damage"
+  ]
  },
  {
   "id": "mordred",
@@ -1347,36 +1395,45 @@
  {
   "id": "morgan-le-fay",
   "name": "Morgan Le Fay",
-  "title": null,
+  "title": "The Dark Enchantress",
   "pantheon": "Arthurian",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2026-02-24",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Morgan_Le_Fay",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_MorganLeFay(S2)_Default_Icon.png"
+  "image": "T_MorganLeFay(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker",
+   "Burst Damage"
+  ]
  },
  {
   "id": "ne-zha",
   "name": "Ne Zha",
-  "title": null,
+  "title": "The Third Lotus Prince",
   "pantheon": "Chinese",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "jungle",
   "releaseDate": "2026-02-10",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Ne_Zha",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_NeZha(S2)_Default_Icon.png"
+  "image": "T_NeZha(S2)_Default_Icon.png",
+  "specializations": [
+   "Slayer",
+   "Burst Damage",
+   "Lockdown"
+  ]
  },
  {
   "id": "neith",
@@ -1403,19 +1460,24 @@
  {
   "id": "nemesis",
   "name": "Nemesis",
-  "title": null,
+  "title": "Goddess of Vengeance",
   "pantheon": "Greek",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "jungle",
   "releaseDate": "2024-11-12",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Nemesis",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Nemesis(S2)_Default_Icon.png"
+  "image": "T_Nemesis(S2)_Default_Icon.png",
+  "specializations": [
+   "Mobile",
+   "Shielding",
+   "Constant Damage"
+  ]
  },
  {
   "id": "nike",

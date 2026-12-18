@@ -3395,5 +3395,794 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "jing-wei",
+  "sourceUrl": "https://wiki.smite2.com/w/Jing_Wei",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Rapid Reincarnation",
+    "summary": "Leaving the fountain she flies over the map, CC-immune, to land where she wants.",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Persistent Gust",
+    "summary": "Gust that knocks up enemies and herself; attack speed while in its outer ring.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Explosive Bolts",
+    "summary": "Next three attacks are wider and explode on the first enemy hit.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Agility",
+    "summary": "Dash that goes further and adds Strength when used while knocked up.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Air Strike",
+    "summary": "CC-immune flight forward, dropping explosives on enemies below.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "jormungandr",
+  "sourceUrl": "https://wiki.smite2.com/w/Jormungandr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Immovable",
+    "summary": "Immune to displacement."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Venomous Haze",
+    "summary": "Spit that leaves toxic clouds lasting 20 seconds; up to nine at once.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Consuming Bellow",
+    "summary": "Channel near clouds, then roar to slow and tremble nearby enemies.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "tremble"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Submerge",
+    "summary": "Submerge with stealth and speed, then emerge with a knock-up.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "The World Serpent",
+    "summary": "Dive across the battlefield up to three times, knocking up where he surfaces.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "kali",
+  "sourceUrl": "https://wiki.smite2.com/w/Kali",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Marked for Death",
+    "summary": "Marks a god for bonus penetration; killing it heals her. Attacks and abilities apply Rupture stacks."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Nimble Strike",
+    "summary": "Leap that heals her if it lands on an enemy.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Lash",
+    "summary": "Three blades through enemies and walls that cause bleeds.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Incense",
+    "summary": "Stun with incense, gaining stats, then siphon Rupture stacks for damage and healing.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Destruction",
+    "summary": "Become death-, displacement-, slow- and root-immune while damaging enemies around her.",
+    "damage": "physical"
+   }
+  ]
+ },
+ {
+  "godId": "khepri",
+  "sourceUrl": "https://wiki.smite2.com/w/Khepri",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Fortitude",
+    "summary": "Shields himself and nearby allies every few seconds.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Abduct",
+    "summary": "Dash that grabs, silences and pulls the first enemy god.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Rising Dawn",
+    "summary": "Rolling sun that burns everything it touches.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Solar Flare",
+    "summary": "Area damage that roots.",
+    "damage": "magical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Scarab's Blessing",
+    "summary": "Bless an ally; if they would die, they revive at his location.",
+    "damage": "none",
+    "tags": [
+     "buff"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "kukulkan",
+  "sourceUrl": "https://wiki.smite2.com/w/Kukulkan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Power of the Wind Jewel",
+    "summary": "Gains bonus Intelligence from Mana on items."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Zephyr",
+    "summary": "Projectile that explodes on the first enemy and slows the area.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Slipstream",
+    "summary": "Slow immunity and fading speed.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Whirlwind",
+    "summary": "Whirlwind that spreads damage over time to enemies it touches.",
+    "damage": "magical"
+   },
+   {
+    "slot": "4",
+    "name": "Spirit of the Nine Winds",
+    "summary": "Huge projectile through walls that knocks enemies away.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "kumbhakarna",
+  "sourceUrl": "https://wiki.smite2.com/w/Kumbhakarna",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Sleepy",
+    "summary": "Falls asleep instead of dying; if he survives he wakes with part of his Health."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Throw Back",
+    "summary": "Dash that stops on the first enemy and throws it.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Groggy Strike",
+    "summary": "Delayed line smash that roots.",
+    "damage": "magical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Mighty Yawn",
+    "summary": "Yawn that puts nearby enemies to sleep; damage wakes them slowed.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Epic Uppercut",
+    "summary": "Charge with an uppercut on the first god, then an area hit on landing.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "kuzenbo",
+  "sourceUrl": "https://wiki.smite2.com/w/Kuzenbo",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Water Bowl",
+    "summary": "Taking big hits fills his water bowl with stacking damage mitigation."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "NeNe Kappa",
+    "summary": "Kappa that ricochets off walls, bursts on a god and slows.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Shell Spikes",
+    "summary": "Back spikes that reflect damage and lower his cooldowns when hit.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Sumo Slam",
+    "summary": "Grab the first god and push them, damaging both on every collision.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Watery Grave",
+    "summary": "CC-immune shell spin with knock-back currents and free movement.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "maman-brigitte",
+  "sourceUrl": "https://wiki.smite2.com/w/Maman_Brigitte",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Soul Spikes",
+    "summary": "Hits stack Soul Spikes; at max stacks she absorbs a soul orb and deals burst damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Party Trick",
+    "summary": "Dance with burning rum, then slam the bottle to stun nearby enemies.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Madame Fangs",
+    "summary": "Snake that slithers through enemies and marks them.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Spirit Seize",
+    "summary": "Possess an enemy god, travelling untargetable with them, then dash out.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Explosion of Souls",
+    "summary": "CC-immune orb of souls that explodes and knocks up.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "medusa",
+  "sourceUrl": "https://wiki.smite2.com/w/Medusa",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Sidewinder",
+    "summary": "No movement penalty while strafing and half while backpedalling.",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Viper Shot",
+    "summary": "Attack speed and four poisoning viper shots.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Acid Spray",
+    "summary": "Acid that hits the first enemy and sprays a cone behind it.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Lacerate",
+    "summary": "Dash through non-god enemies; ends with a root option.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Petrify",
+    "summary": "Gorgon gaze that slows and turns enemies to stone with a stun.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "mercury",
+  "sourceUrl": "https://wiki.smite2.com/w/Mercury",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Fastest God Alive",
+    "summary": "Distance travelled powers his next hit."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Made You Look",
+    "summary": "Blink-fast strike on every enemy in a target area; can crit and proc items.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Maximum Velocity",
+    "summary": "Attack speed and slow immunity; passive movement speed per rank.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Special Delivery",
+    "summary": "Grab the first god, spin them and throw them in his facing direction.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Sonic Boom",
+    "summary": "Charged dash that spins enemies along the way, then speed afterwards.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "merlin",
+  "sourceUrl": "https://wiki.smite2.com/w/Merlin",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Overload",
+    "summary": "Abilities give Overload stacks that his attacks consume for bonus damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Eclipse",
+    "summary": "Growing orb through walls that marks enemies.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Vortex",
+    "summary": "Field that pulls enemies toward its centre after a delay.",
+    "damage": "magical",
+    "cc": [
+     "push"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Flicker",
+    "summary": "Short teleport with a heal and stance-based effects.",
+    "damage": "magical",
+    "tags": [
+     "mobility",
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Elemental Mastery",
+    "summary": "Explosion in his current stance that knocks up.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "morgan-le-fay",
+  "sourceUrl": "https://wiki.smite2.com/w/Morgan_Le_Fay",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Empowered Blade",
+    "summary": "Building and using Empowered Blade gives Intelligence and fuels Consuming Power."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Sigil Mastery",
+    "summary": "Sigil-imbued sword that explodes with fear, slow or clones.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Dragonflight",
+    "summary": "Dragon that knocks up, then flies forward and knocks back.",
+    "damage": "magical",
+    "cc": [
+     "knockup",
+     "knockback"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Shroud of Wildfire",
+    "summary": "Shroud that debuffs enemies; her attacks make them explode, and movement abilities hurt them.",
+    "damage": "magical"
+   },
+   {
+    "slot": "4",
+    "name": "Consuming Power",
+    "summary": "Consume marks for damage, then fire three dark strikes.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "ne-zha",
+  "sourceUrl": "https://wiki.smite2.com/w/Ne_Zha",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Righteous Spirit",
+    "summary": "Hitting enemies builds speed stacks; permanent stacks raise crit damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Universe Ring Toss",
+    "summary": "Ring that bounces between enemies, shredding and slowing; catching it gives a second throw.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Flaming Spear",
+    "summary": "Attack speed and crit chance; heals based on his stacks.",
+    "damage": "physical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Armillary Sash",
+    "summary": "Sash that stuns the first god or monster and pulls him to them.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Wind Fire Wheels",
+    "summary": "Lift a god into a three-hit combo, then slam them down with a knock-up.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "nemesis",
+  "sourceUrl": "https://wiki.smite2.com/w/Nemesis",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Scales of Fate",
+    "summary": "Attacks steal power, Strength and Intelligence from the target."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Swift Vengeance",
+    "summary": "Dash, with a second dash within two seconds.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Slice and Dice",
+    "summary": "Cone slash; the centre hits harder and slows.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Retribution",
+    "summary": "Shield that reflects and heals; hard CC breaks it.",
+    "damage": "none",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Divine Judgement",
+    "summary": "Strike one god and the area around them, stealing their Protections.",
+    "damage": "physical"
+   }
+  ]
  }
 ]

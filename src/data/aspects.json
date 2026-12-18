@@ -157,45 +157,6 @@
   ]
  },
  {
-  "id": "spirits",
-  "godId": "kuzenbo",
-  "name": "Aspect of Spirits",
-  "summary": "Replaces mitigation and reflection with orbiting and thrown Kappa spirits.",
-  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_46",
-  "lastUpdated": "2026-12-18",
-  "patch": "OB46",
-  "verification": "partial",
-  "introducedPatch": "OB46",
-  "changes": [
-   {
-    "slot": "passive",
-    "change": "Water Bowl spawns orbiting Kappa Spirits instead of granting Damage Mitigation."
-   },
-   {
-    "slot": "2",
-    "change": "Shell Spikes throws Spirit Kappas instead of reflecting damage."
-   }
-  ]
- },
- {
-  "id": "last-call",
-  "godId": "maman-brigitte",
-  "name": "Aspect of the Last Call",
-  "summary": "Turns her attacks into ranged dagger throws.",
-  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_50",
-  "lastUpdated": "2026-12-18",
-  "patch": "OB50",
-  "verification": "partial",
-  "introducedPatch": "OB50",
-  "availableFrom": "2026-12-18",
-  "changes": [
-   {
-    "slot": "basic",
-    "change": "Basic attacks become ranged dagger throws."
-   }
-  ]
- },
- {
   "id": "ruin",
   "godId": "hecate",
   "name": "Aspect of Ruin",
@@ -1179,6 +1140,249 @@
    }
   ],
   "sourceUrl": "https://wiki.smite2.com/w/Izanami",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "unyielding",
+  "godId": "jormungandr",
+  "name": "Aspect of the Unyielding",
+  "summary": "Clouds protect allies instead of damaging enemies; Bellow buffs allies.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Clouds give allies damage reduction instead of tick damage."
+   },
+   {
+    "slot": "2",
+    "change": "No bonus damage; allies gain Strength and Intelligence."
+   },
+   {
+    "slot": "3",
+    "change": "Higher knock-up."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Jormungandr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "unbound-destruction",
+  "godId": "kali",
+  "name": "Aspect of Unbound Destruction",
+  "summary": "Ranged attacks with self-healing Rupture bursts; Destruction becomes a stat-boost reset.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Ranged attacks."
+   },
+   {
+    "slot": "passive",
+    "change": "Rupture bursts at 5 stacks for damage and healing."
+   },
+   {
+    "slot": "3",
+    "change": "Knocks back instead of stunning."
+   },
+   {
+    "slot": "4",
+    "change": "No damage or immunities; gives stats and resets cooldowns."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Kali",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "laceration",
+  "godId": "khepri",
+  "name": "Aspect of Laceration",
+  "summary": "Abduct roots the target in place with him and deals attack damage instead of pulling.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Roots the target with him and deals constant attack damage; no Protections after."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Khepri",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "squall",
+  "godId": "kukulkan",
+  "name": "Aspect of the Squall",
+  "summary": "Mana from kills, a triple-shot Zephyr, a dash that steals Protections and a self-centred whirlwind.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Gains Mana from jungle monster kills and god takedowns."
+   },
+   {
+    "slot": "1",
+    "change": "Shorter range; fires three projectiles."
+   },
+   {
+    "slot": "2",
+    "change": "Always a dash; steals Protections."
+   },
+   {
+    "slot": "3",
+    "change": "Attaches to him and explodes, knocking enemies back."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Kukulkan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "rude-awakening",
+  "godId": "kumbhakarna",
+  "name": "Aspect of the Rude Awakening",
+  "summary": "More damage: Groggy Strike and Mighty Yawn deal damage instead of controlling.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Shorter knock-back."
+   },
+   {
+    "slot": "2",
+    "change": "No root; more damage and can be refired early."
+   },
+   {
+    "slot": "3",
+    "change": "Deals damage instead of sleeping enemies, and yawns again."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Kumbhakarna",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "spirits",
+  "godId": "kuzenbo",
+  "name": "Aspect of Spirits",
+  "summary": "Replaces mitigation and reflection with orbiting and thrown Kappa spirits.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Water Bowl spawns orbiting Kappa Spirits instead of granting Damage Mitigation."
+   },
+   {
+    "slot": "2",
+    "change": "Shell Spikes throws Spirit Kappas instead of reflecting damage."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Kuzenbo",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "introducedPatch": "OB46"
+ },
+ {
+  "id": "last-call",
+  "godId": "maman-brigitte",
+  "name": "Aspect of the Last Call",
+  "summary": "Turns her attacks into ranged dagger throws.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Basic attacks become ranged dagger throws."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_50",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "partial",
+  "introducedPatch": "OB50",
+  "availableFrom": "2026-12-18"
+ },
+ {
+  "id": "pandemonium",
+  "godId": "merlin",
+  "name": "Aspect of Pandemonium",
+  "summary": "Shorter ultimate cooldown that picks a random stance and abilities each cast.",
+  "changes": [
+   {
+    "slot": "4",
+    "change": "Lower cooldown; picks a random stance with two random abilities and gives Intelligence."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Merlin",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "cursed-crown",
+  "godId": "morgan-le-fay",
+  "name": "Aspect of the Cursed Crown",
+  "summary": "Melee attacks and a Wrath meter: two levels of Consuming Power and all sigils at once.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Melee attacks."
+   },
+   {
+    "slot": "passive",
+    "change": "Gains Wrath over time and from damage."
+   },
+   {
+    "slot": "1",
+    "change": "Fires all three sigils at once."
+   },
+   {
+    "slot": "4",
+    "change": "Two levels at 40 and 80 Wrath."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Morgan_Le_Fay",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "righteous-flame",
+  "godId": "ne-zha",
+  "name": "Aspect of the Righteous Flame",
+  "summary": "Taking damage heals him; Ring Toss can buff allies and Flaming Spear becomes area damage.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Charges from taking damage for a heal over time."
+   },
+   {
+    "slot": "1",
+    "change": "Can bounce to allies for speed and attack speed."
+   },
+   {
+    "slot": "2",
+    "change": "Area damage that buffs his attacks."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ne_Zha",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "justice",
+  "godId": "nemesis",
+  "name": "Aspect of Justice",
+  "summary": "Divine Judgement averages her Health with the target's instead of dealing damage.",
+  "changes": [
+   {
+    "slot": "4",
+    "change": "No area damage; averages her and the target's current Health while she is lower."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Nemesis",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
