@@ -4184,5 +4184,808 @@
     "damage": "physical"
    }
   ]
+ },
+ {
+  "godId": "nike",
+  "sourceUrl": "https://wiki.smite2.com/w/Nike",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "To Victory!",
+    "summary": "Ability hits give Laurels to her and nearby allies; attacks consume one to heal and deal bonus damage.",
+    "tags": [
+     "heal",
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Rend",
+    "summary": "Three fissures; repeated hits shred Protections and disarm.",
+    "damage": "physical",
+    "cc": [
+     "disarm"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Barrier Formation",
+    "summary": "Barrier that blocks ranged attacks and knocks back enemies who touch it.",
+    "damage": "physical",
+    "cc": [
+     "knockback",
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Valiant Leap",
+    "summary": "Leap that knocks up enemies where she lands.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Sentinel of Zeus",
+    "summary": "Sentinel form with a slowing shockwave, CC-immune at the start.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "nox",
+  "sourceUrl": "https://wiki.smite2.com/w/Nox",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Flame of the Night",
+    "summary": "Each cast lights a candle for Intelligence; enemy gods hitting her blow them out."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Shadow Lock",
+    "summary": "Shadow that roots and cripples the first god hit while she channels.",
+    "damage": "magical",
+    "cc": [
+     "root",
+     "cc"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Siphon Darkness",
+    "summary": "Delayed explosion that silences enemies inside, slowing those who walk out.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Shadow Step",
+    "summary": "Dash; hitting an ally lets her hide in their shadow.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Night Terror",
+    "summary": "Long-range explosion that silences and weakens enemies.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "nu-wa",
+  "sourceUrl": "https://wiki.smite2.com/w/Nu_Wa",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Strength of Wood",
+    "summary": "Every 12 seconds her next attack roots; attacks shorten the timer.",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Mysterious Fog",
+    "summary": "Fog that damages enemies and stealths her and her allies inside.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Clay Soldiers",
+    "summary": "Clay soldiers that attack a chosen target.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Shining Metal",
+    "summary": "Projectile through enemies and walls that stuns on hit.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Fire Shards",
+    "summary": "CC-immune ascent that reveals every enemy god and rains fire shards across the map.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "nut",
+  "sourceUrl": "https://wiki.smite2.com/w/Nut",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Flux",
+    "summary": "Attacks build Flux stacks that her abilities spend for bonus damage and effects."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Convergence",
+    "summary": "Fires one to five shots using stacks.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Crashing Comet",
+    "summary": "Comet that roots in the centre and trembles at the edge.",
+    "damage": "magical",
+    "cc": [
+     "root",
+     "tremble"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Warp",
+    "summary": "Teleport in her moving direction, firing homing slowing projectiles.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Skyfall",
+    "summary": "CC-immune ascent and a black hole that pulls enemies in.",
+    "damage": "magical",
+    "cc": [
+     "push"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "odin",
+  "sourceUrl": "https://wiki.smite2.com/w/Odin",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Path to Valhalla",
+    "summary": "Any god death briefly gives him speed and Strength."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Lunge",
+    "summary": "Leap that explodes his Raven shield on landing.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Raven Shout",
+    "summary": "Shield that pulses damage and explodes for bonus damage if it stays full.",
+    "damage": "none"
+   },
+   {
+    "slot": "3",
+    "name": "Gungnir's Might",
+    "summary": "Charge, pulse twice, then throw his spear to stun.",
+    "damage": "physical",
+    "cc": [
+     "stun",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Ring of Spears",
+    "summary": "Ring of spear walls that traps enemies; gods who die inside give him permanent stats.",
+    "damage": "physical",
+    "cc": [
+     "root",
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "osiris",
+  "sourceUrl": "https://wiki.smite2.com/w/Osiris",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Fragmented",
+    "summary": "Loses a body fragment per ability for damage; at max fragments he walks through enemies with attack speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Sickle Strike",
+    "summary": "Sickle that slows the first god hit.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Spirit Flail",
+    "summary": "Flail strike in an area with a stronger slow on sickled targets.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Judgement Tether",
+    "summary": "Tether nearby gods to lower their attack speed and damage, ending in a stun.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Lord of the Afterlife",
+    "summary": "Leap that roots and applies anti-heal and negative cooldown reduction.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "pele",
+  "sourceUrl": "https://wiki.smite2.com/w/Pele",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Everlasting Flame",
+    "summary": "Below half Health she gains Strength and Lifesteal."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Pyroclast",
+    "summary": "Magma line that comes back to her as shards.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Eruption",
+    "summary": "Speed burst, then an area knock-up.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Magma Rush",
+    "summary": "Uses Fuel to damage around her and gain speed, with no cooldown.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Volcanic Lightning",
+    "summary": "CC-immune dash that slows the first god and fires a cone.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "poseidon",
+  "sourceUrl": "https://wiki.smite2.com/w/Poseidon",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Changing Tides",
+    "summary": "Attack hits build Tide for speed and bonus ability damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Tidal Surge",
+    "summary": "Wave that knocks enemies back; adds two side waves with Trident active.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Trident",
+    "summary": "Trident buff: attack speed, damage and extra shots on Tidal Surge and attacks.",
+    "damage": "magical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Whirlpool",
+    "summary": "Whirlpool that cripples and drags enemies around.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Release the Kraken!",
+    "summary": "Kraken that slows the area and stuns and knocks up the centre.",
+    "damage": "magical",
+    "cc": [
+     "stun",
+     "knockup",
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "princess-bari",
+  "sourceUrl": "https://wiki.smite2.com/w/Princess_Bari",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Mystic Surge",
+    "summary": "Building 100 Spirit triggers Mystic Surge: no cooldowns on her first three abilities for five seconds."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Sacred Bell",
+    "summary": "Bell that slows an area and can pull or stun.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "push",
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Warding Gust",
+    "summary": "Cone gust that knocks enemies back.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Reverent Steps",
+    "summary": "Dash, then shoot; god hits give Spirit and lower the cooldown.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Spirit's Cadence",
+    "summary": "Three-pulse spirit dance that silences and disarms.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "disarm"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "rama",
+  "sourceUrl": "https://wiki.smite2.com/w/Rama",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Astral Quiver",
+    "summary": "Generates Astral Arrows over time, up to five."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Astral Strike",
+    "summary": "Powerful piercing arrow that slows.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Infinite Arrows",
+    "summary": "Attack speed; every third god hit makes a new arrow.",
+    "damage": "physical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Rolling Assault",
+    "summary": "Roll; the next attack is hasted, cripples and deals bonus damage.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Astral Barrage",
+    "summary": "Launch into the air for up to five seconds and fire three arrows anywhere on the map.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ratatoskr",
+  "sourceUrl": "https://wiki.smite2.com/w/Ratatoskr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Acorn of Yggdrasil",
+    "summary": "Upgradeable Magic Acorn changes his abilities."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Dart",
+    "summary": "Dash that slows and stops on gods; can crit.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Flurry",
+    "summary": "Four spins that debuff nearby enemies.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Acorn Blast",
+    "summary": "Three acorns; enemies hit by all three are stunned.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Through the Cosmos",
+    "summary": "CC-immune flight with up to two leaps before slamming down.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ravana",
+  "sourceUrl": "https://wiki.smite2.com/w/Ravana",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Chain of Blows",
+    "summary": "Hits build Combo; every 8 he gains a shield and speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Prana Onslaught",
+    "summary": "Cone punch that slows.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Overhead Kick",
+    "summary": "Kick shockwave with speed and CC immunity.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "10-Hand Shadow Fist",
+    "summary": "Fists that root the first god and heal him.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Mystic Rush",
+    "summary": "Leap that makes enemy gods take more damage, then mitigation for him.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "scylla",
+  "sourceUrl": "https://wiki.smite2.com/w/Scylla",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Quick Learner",
+    "summary": "Abilities gain an extra effect at max rank; each maxed ability gives Intelligence and Mana regen."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Sic 'Em",
+    "summary": "Two hounds that root and cripple.",
+    "damage": "magical",
+    "cc": [
+     "root",
+     "cc"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Crush",
+    "summary": "Slowing field that detonates after five seconds.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Sentinel",
+    "summary": "Sentinel that gives vision; reactivate to leap to it.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "I'm a Monster",
+    "summary": "CC-immune speed, then a huge burst at the target area.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "sobek",
+  "sourceUrl": "https://wiki.smite2.com/w/Sobek",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Blessing of the Nile",
+    "summary": "Dealing damage gives him stacking Protections."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Charge Prey",
+    "summary": "Dash that grabs the first enemy and throws them behind him.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Tail Whip",
+    "summary": "Tail spin that knocks enemies away.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Sickening Strike",
+    "summary": "Cone strike with damage over time; hits lower the cooldown.",
+    "damage": "magical"
+   },
+   {
+    "slot": "4",
+    "name": "Lurking in the Waters",
+    "summary": "Submerge with CC immunity, Protections and slows, then emerge for damage.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
  }
 ]

@@ -1386,5 +1386,269 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
+ },
+ {
+  "id": "victorious-conquest",
+  "godId": "nike",
+  "name": "Aspect of Victorious Conquest",
+  "summary": "Laurels are hers only and empower a big ability hit; the barrier travels and knocks up.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Laurels are hers alone; at 3 her next ability deals bonus damage."
+   },
+   {
+    "slot": "2",
+    "change": "No channel; travels forward and knocks up enemies who touch it."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Nike",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "silent-night",
+  "godId": "nox",
+  "name": "Aspect of Silent Night",
+  "summary": "Defensive Nox: magical shields, fears and Protection scaling instead of damage.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Gives dampening and a magical shield."
+   },
+   {
+    "slot": "1",
+    "change": "Scales with Protections."
+   },
+   {
+    "slot": "2",
+    "change": "Silences and slows for its duration but deals no damage."
+   },
+   {
+    "slot": "3",
+    "change": "Shields her and an ally; fears on exit."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Nox",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "shining-mist",
+  "godId": "nu-wa",
+  "name": "Aspect of Shining Mist",
+  "summary": "Attack-based Nu Wa: fog she can shoot from, and Shining Metal and Fire Shards scale with attack damage.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Travels before stopping, so she can attack from inside it."
+   },
+   {
+    "slot": "3",
+    "change": "Scales with attack damage, procs attack items, and attacks lower its cooldown."
+   },
+   {
+    "slot": "4",
+    "change": "Scales with attack damage."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Nu_Wa",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "cosmos",
+  "godId": "nut",
+  "name": "Aspect of the Cosmos",
+  "summary": "Support Nut: mitigation stacks that heal allies, shared Convergence and a stunning comet.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Cosmic Flux gives mitigation and heals allies when it decays."
+   },
+   {
+    "slot": "1",
+    "change": "Gives allies a mini Convergence on god hits."
+   },
+   {
+    "slot": "2",
+    "change": "Stuns and slows."
+   },
+   {
+    "slot": "3",
+    "change": "CC immunity for her and one nearby ally."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Nut",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "fragmented",
+  "godId": "osiris",
+  "name": "Aspect of the Fragmented",
+  "summary": "Intelligence-only scaling with fragment-based damage or mitigation.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Scales with Intelligence only; damage or mitigation depending on how whole he is."
+   },
+   {
+    "slot": "1",
+    "change": "No cooldown; costs fragments."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Osiris",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "obsidian",
+  "godId": "pele",
+  "name": "Aspect of Obsidian",
+  "summary": "Fuel only from Pyroclast and taking damage; Magma Rush heals and the passive gives Protections.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Protections instead of Strength and Lifesteal."
+   },
+   {
+    "slot": "3",
+    "change": "Heals; cannot be refired."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Pele",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "trident",
+  "godId": "poseidon",
+  "name": "Aspect of the Trident",
+  "summary": "Attacks always fire side waves; Trident focuses them to pierce.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Attacks always fire side waves."
+   },
+   {
+    "slot": "2",
+    "change": "Focuses side waves so they pierce; no longer affects Tidal Surge."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Poseidon",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "precision",
+  "godId": "rama",
+  "name": "Aspect of Precision",
+  "summary": "Astral Strike is always active but attacks are slow and arrows must be reloaded.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Always active; much lower attack speed; reloads when empty."
+   },
+   {
+    "slot": "2",
+    "change": "Arrows are not consumed while active."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Rama",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "thickbark",
+  "godId": "ratatoskr",
+  "name": "Aspect of the Thickbark",
+  "summary": "Tier-3 acorns change: Dart knocks back, Flurry gains charges and healing, Acorn Blast fires more acorns.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Briskberry: knocks back and marks gods to explode."
+   },
+   {
+    "slot": "2",
+    "change": "Ashwhorl: two charges, Protections and healing."
+   },
+   {
+    "slot": "3",
+    "change": "Thistlethorn: five acorns and a debuff."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ratatoskr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "rakshasa-king",
+  "godId": "ravana",
+  "name": "Aspect of the Rakshasa King",
+  "summary": "Combo stacks to 999; the ultimate becomes an activator for enhanced abilities.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Combo stacks up to 999."
+   },
+   {
+    "slot": "4",
+    "change": "Replaced by an activator for enhanced abilities that consume Combo for a shield."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ravana",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "devourer",
+  "godId": "scylla",
+  "name": "Aspect of the Devourer",
+  "summary": "Abilities restore Mana; the ultimate needs full Mana but can fire three times.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Non-ultimate abilities give Mana when they deal damage."
+   },
+   {
+    "slot": "4",
+    "change": "Needs full Mana and consumes it; fires up to three times; no speed."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Scylla",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "prey",
+  "godId": "sobek",
+  "name": "Aspect of Prey",
+  "summary": "Charge Prey passes through targets and knocks them forward; Sickening Strike is tuned for jungle monsters.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Passes through everyone, knocks them forward and scales harder."
+   },
+   {
+    "slot": "3",
+    "change": "More damage to jungle monsters; cooldown reduction from monsters."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Sobek",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]
