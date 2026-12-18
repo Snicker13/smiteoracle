@@ -110,7 +110,7 @@ describe('roster', () => {
 
 describe('secondary pages', () => {
   it('renders tier lists per role with aspect configurations as separate entries', async () => {
-    renderAt('/tier-lists?role=support&aspect=with');
+    renderAt('/tier-lists?role=support&aspect=with&source=editorial');
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Tier lists' })).toBeInTheDocument());
     expect(screen.getByText('Aspect of Thermotherapy')).toBeInTheDocument();
     expect(screen.queryByText('No Aspect')).not.toBeInTheDocument();

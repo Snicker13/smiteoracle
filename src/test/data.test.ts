@@ -201,3 +201,25 @@ describe("Sama's builds", () => {
     expect(myBuildsFor('achilles', 'none', 'jungle', sample)).toHaveLength(0);
   });
 });
+
+describe('ranked tier list', () => {
+  const god = (games: number, winRate: number) => ({ games, winRate, lo: 0, hi: 1, pickRate: 0.1, roles: { jungle: { games, winRate, lo: 0, hi: 1, share: 1, aspects: [], starters: [], relics: [], core: [], matchups: [] } } });
+  const make = (rows: [string, number, number][]) => ({
+    source: { name: 'smitebrain', url: 'https://smitebrain.com' } as never,
+    gods: Object.fromEntries(rows.map(([id, g, w]) => [id, god(g, w)])),
+  });
+  it('gives every role an S tier and ranks by sample-adjusted win rate', async () => {
+    const { rankRole } = await import('../lib/rankedTiers');
+    const rows: [string, number, number][] = Array.from({ length: 20 }, (_, i) => [`g${i}`, 500, 0.45 + i * 0.006]);
+    const { entries } = rankRole(make(rows), 'jungle');
+    expect(entries.filter((e) => e.tier === 'S').map((e) => e.godId)).toEqual(['g19', 'g18']);
+    expect(entries.at(-1)!.tier).toBe('D');
+  });
+  it('does not let a tiny lucky sample beat a big strong one', async () => {
+    const { rankRole } = await import('../lib/rankedTiers');
+    const rows: [string, number, number][] = [['big', 1800, 0.56], ['lucky', 60, 0.62], ['tiny', 20, 0.9], ...Array.from({ length: 10 }, (_, i) => [`g${i}`, 800, 0.5] as [string, number, number])];
+    const { entries, unranked } = rankRole(make(rows), 'jungle');
+    expect(entries[0].godId).toBe('big');
+    expect(unranked).toEqual(['tiny']);
+  });
+});
