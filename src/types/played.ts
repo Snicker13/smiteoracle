@@ -42,8 +42,24 @@ export interface PlayedStarterBuild {
   wins: number;
   winRate: number;
   demigodBuilds: number;
-  slots: { position: number; of: number; picks: PlayedPick[] }[]; // picks[0] is the chosen item
+  slots: PlayedSlot[];
+  paths?: PlayedPath[]; // the same starter split by first item, most played first
   relics: PlayedPick[];
+}
+
+export interface PlayedSlot {
+  position: number;
+  of: number;
+  picks: PlayedPick[]; // picks[0] is the chosen item
+}
+
+/** Builds with the same starter and the same first item. */
+export interface PlayedPath {
+  first: PlayedRef;
+  builds: number;
+  wins: number;
+  winRate: number;
+  slots: PlayedSlot[];
 }
 
 export interface PlayedRole extends PlayedRate {

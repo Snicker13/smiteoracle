@@ -31,6 +31,8 @@ type KeptBuild = { playedOn: string; patch: string; role: string; result: 'win' 
 type Bulk = { data: { god: string; builds: KeptBuild[] }[]; meta: { names: Record<string, string> } };
 const BUILD_RANKS = ['master', 'demigod'] as const;
 const MIN_STARTER_BUILDS = 5;
+const MIN_PATH_BUILDS = 3; // a build path (same starter and same first item) needs at least this many games
+const MAX_PATHS = 4;
 const BULK_PAUSE_MS = 3000; // the bulk route allows 30 requests per minute
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -123,21 +125,16 @@ async function main() {
     process.stdout.write(`kept builds: ${role} done\n`);
   }
   const ref = (id: string) => { const slug = itemBySbId.get(id) ?? slugify(names[id] ?? ''); return { ...(items.has(slug) ? { itemId: slug } : {}), name: names[id] ?? id }; };
-  const groupByStarter = (list: { b: KeptBuild; demigod: boolean }[]) => {
-    const byStarter = new Map<string, typeof list>();
-    for (const x of list) {
-      const st = x.b.equipment.find((e) => e.slot === 'starter');
-      if (!st) continue;
-      const base = baseOf(st.item);
-      byStarter.set(base, [...(byStarter.get(base) ?? []), x]);
-    }
-    return [...byStarter.entries()]
-      .filter(([, g]) => g.length >= MIN_STARTER_BUILDS)
-      .sort((a, b) => b[1].length - a[1].length)
-      .map(([starter, g]) => {
-        const chosen = new Set<string>();
-        const slots = [];
+  const consensus = (g: { b: KeptBuild; demigod: boolean }[], fixedFirst?: string) => {
+    const chosen = new Set<string>();
+    const slots = [];
         for (let pos = 1; pos <= 6; pos++) {
+          if (pos === 1 && fixedFirst) {
+            const of = g.filter(({ b }) => b.equipment.some((q) => q.slot === 'core' && q.position === 1 && q.tier === 3)).length;
+            chosen.add(fixedFirst);
+            slots.push({ position: 1, of, picks: [{ ...ref(fixedFirst), count: g.length }] });
+            continue;
+          }
           const count = new Map<string, number>();
           let of = 0;
           for (const { b } of g) {
@@ -151,6 +148,28 @@ async function main() {
           chosen.add(ranked[0][0]);
           slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n })) });
         }
+    return slots;
+  };
+  const groupByStarter = (list: { b: KeptBuild; demigod: boolean }[]) => {
+    const byStarter = new Map<string, typeof list>();
+    for (const x of list) {
+      const st = x.b.equipment.find((e) => e.slot === 'starter');
+      if (!st) continue;
+      const base = baseOf(st.item);
+      byStarter.set(base, [...(byStarter.get(base) ?? []), x]);
+    }
+    return [...byStarter.entries()]
+      .filter(([, g]) => g.length >= MIN_STARTER_BUILDS)
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(([starter, g]) => {
+        const slots = consensus(g);
+        const firstItem = (b: KeptBuild) => b.equipment.find((q) => q.slot === 'core' && q.position === 1 && q.tier === 3)?.item;
+        const byFirst = new Map<string, typeof g>();
+        for (const x of g) { const f = firstItem(x.b); if (f) byFirst.set(f, [...(byFirst.get(f) ?? []), x]); }
+        const paths = [...byFirst.entries()].filter(([, pg]) => pg.length >= MIN_PATH_BUILDS).sort((a, b) => b[1].length - a[1].length).slice(0, MAX_PATHS).map(([f, pg]) => {
+          const w = pg.filter((x) => x.b.result === 'win').length;
+          return { first: ref(f), builds: pg.length, wins: w, winRate: r4(w / pg.length), slots: consensus(pg, f) };
+        });
         const relicCount = new Map<string, number>();
         for (const { b } of g) for (const e of b.equipment) if (e.slot === 'relic') relicCount.set(e.item, (relicCount.get(e.item) ?? 0) + 1);
         const wins = g.filter((x) => x.b.result === 'win').length;
@@ -161,6 +180,7 @@ async function main() {
           winRate: r4(wins / g.length),
           demigodBuilds: g.filter((x) => x.demigod).length,
           slots,
+          paths,
           relics: [...relicCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ ...ref(id), count: n })),
         };
       });

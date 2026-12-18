@@ -1,8 +1,10 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { currentLocation, renderAt } from './render';
 import { withUnratedGod } from './fixtures';
+import { playedFixture } from './playedFixture';
+import { setPlayedForTests } from '../data/played';
 
 const pillar = (name: RegExp) => screen.getByRole('button', { name });
 
@@ -177,6 +179,9 @@ describe('official images', () => {
 });
 
 describe('played builds (smitebrain)', () => {
+  beforeEach(() => setPlayedForTests(playedFixture));
+  afterEach(() => setPlayedForTests(undefined));
+
   it('shows what ranked players build, with the smitebrain credit, even for roles without an editorial build', async () => {
     renderAt('/gods/yemoja?aspect=none&role=support&tab=builds');
     expect(await screen.findByRole('region', { name: 'Played build' })).toBeInTheDocument();
@@ -211,6 +216,19 @@ describe('played builds (smitebrain)', () => {
     expect(screen.getByText(/recent Master and above builds started with/)).toBeInTheDocument();
     const editorial = screen.getByText(/own editorial builds/).closest('details')!;
     expect(editorial).not.toHaveAttribute('open');
+  });
+
+  it('splits a starter into build paths by first item', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const ranks = await screen.findByRole('radiogroup', { name: 'Players' });
+    await user.click(within(ranks).getByRole('radio', { name: /Master and above/ }));
+    const starters = screen.getByRole('radiogroup', { name: 'Choose your starter' });
+    await user.click(within(starters).getByRole('radio', { name: /Warrior's Axe/ }));
+    const paths = screen.getByRole('radiogroup', { name: 'Build paths' });
+    expect(within(paths).getAllByRole('radio')).toHaveLength(2);
+    await user.click(within(paths).getByRole('radio', { name: /Runeforged Hammer first/ }));
+    expect(screen.getByText(/Build order: Runeforged Hammer first \(6 games\)/)).toBeInTheDocument();
   });
 
   it("puts Sama's build first on the builds tab", async () => {

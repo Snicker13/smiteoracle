@@ -40,6 +40,7 @@ jobs:
         run: |
           npm run sync-played
           npx tsx scripts/validate-data.ts
+          npm test
           if git diff --quiet -- src/data/played-builds.json; then echo "No change in ranked stats."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -3,7 +3,7 @@ import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { titleCase } from '../lib/format';
 import type { RoleId } from '../types/data';
-import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRef, PlayedRole, PlayedSource, PlayedStarterBuild } from '../types/played';
+import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRef, PlayedRole, PlayedSlot, PlayedSource, PlayedStarterBuild } from '../types/played';
 import { GodPortrait } from './GodPortrait';
 import { ItemIcon } from './ItemIcon';
 import { Chip } from './ui';
@@ -96,30 +96,54 @@ function RefIcon({ r, size = 44, showName = true }: { r: PlayedRef; size?: numbe
   return item ? <ItemIcon item={item} size={size} showName={showName} /> : <span className="flex h-11 min-w-20 items-center justify-center rounded border border-rim px-1 text-center text-xs text-mist">{r.name}</span>;
 }
 
+function SlotRow({ slots }: { slots: PlayedSlot[] }) {
+  return (
+    <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-4">
+      {slots.map((slot) => {
+        const [main, ...alts] = slot.picks;
+        return (
+          <li key={slot.position} className="flex w-28 flex-col items-center gap-1 text-center">
+            <span className="num text-xs text-gold-soft">Item {slot.position}</span>
+            <RefIcon r={main} />
+            <span className="num text-xs text-mist" title={`${main.count} of ${slot.of} builds had ${main.name} in slot ${slot.position}`}>{main.count} of {slot.of}</span>
+            {alts.length > 0 && <span className="text-[0.7rem] leading-tight text-fog">or {alts.map((a) => `${a.name} (${a.count})`).join(', ')}</span>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function StarterBuildView({ sb, tier }: { sb: PlayedStarterBuild; tier: Tier }) {
+  const paths = sb.paths ?? [];
+  const [pi, setPi] = useState(0);
+  const path = paths.length > 1 ? paths[Math.min(pi, paths.length - 1)] : undefined;
   return (
     <div className="space-y-4">
       <p className="num text-sm text-mist">
         {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
         {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
       </p>
+      {paths.length > 1 && (
+        <div>
+          <h4 className="label" id="path-pick">Build paths</h4>
+          <div role="radiogroup" aria-labelledby="path-pick" className="mt-2 flex flex-wrap gap-2">
+            {paths.map((p, i) => {
+              const on = p === path;
+              return (
+                <button key={p.first.name} type="button" role="radio" aria-checked={on} onClick={() => setPi(i)}
+                  className={`flex items-center gap-2 rounded border px-3 py-1.5 text-left text-sm transition-colors ${on ? 'border-ichor bg-ichor/10 text-parchment' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`}>
+                  <span className="font-cond text-[1rem]">{p.first.name} first</span>
+                  <span className="num text-xs text-fog">{p.builds} games · {pct(p.winRate)} won</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div>
-        <h4 className="label">Build order</h4>
-        <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-4">
-          {sb.slots.map((slot) => {
-            const [main, ...alts] = slot.picks;
-            return (
-              <li key={slot.position} className="flex w-28 flex-col items-center gap-1 text-center">
-                <span className="num text-xs text-gold-soft">Item {slot.position}</span>
-                <RefIcon r={main} />
-                <span className="num text-xs text-mist" title={`${main.count} of ${slot.of} builds had ${main.name} in slot ${slot.position}`}>{main.count} of {slot.of}</span>
-                {alts.length > 0 && (
-                  <span className="text-[0.7rem] leading-tight text-fog">or {alts.map((a) => `${a.name} (${a.count})`).join(', ')}</span>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        <h4 className="label">{path ? `Build order: ${path.first.name} first (${path.builds} games)` : 'Build order'}</h4>
+        <SlotRow slots={path ? path.slots : sb.slots} />
       </div>
       {sb.relics.length > 0 && (
         <div>
@@ -177,7 +201,7 @@ function StarterPicker({ role }: { role: PlayedRole }) {
           })}
         </div>
       </div>
-      {cur && <StarterBuildView sb={cur} tier={tier} />}
+      {cur && <StarterBuildView key={`${tier}-${cur.starter.name}`} sb={cur} tier={tier} />}
     </div>
   );
 }
