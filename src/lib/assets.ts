@@ -1,4 +1,4 @@
-// Official god and item icons are Hi-Rez Studios property. SmiteForge does not copy them:
+// Official god and item icons are Hi-Rez Studios property. SmiteOracle does not copy them:
 // it stores only the wiki file names and the browser loads each image from the SMITE 2 Wiki.
 //
 // VITE_OFFICIAL_IMAGES=off   → always use the generated emblems and tiles

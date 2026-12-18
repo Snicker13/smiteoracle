@@ -9,13 +9,13 @@ import { validateDataset } from '../src/lib/validate';
 
 const PATCH_PAGE = 'https://wiki.smite2.com/w/Patch_notes';
 const { meta, builds, matchups, viability, gods } = localDataset;
-const lines: string[] = [`# SmiteForge source check`, ``, `Run: ${new Date().toISOString()}`, `Dataset patch: ${meta.currentPatch}`, ``];
+const lines: string[] = [`# SmiteOracle source check`, ``, `Run: ${new Date().toISOString()}`, `Dataset patch: ${meta.currentPatch}`, ``];
 let status = 0;
 
 const num = (id: string) => Number(id.replace(/\D/g, ''));
 
 try {
-  const res = await fetch(PATCH_PAGE, { headers: { 'User-Agent': 'SmiteForge source check (fan project; weekly)' } });
+  const res = await fetch(PATCH_PAGE, { headers: { 'User-Agent': 'SmiteOracle source check (fan project; weekly)' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
   const found = [...html.matchAll(/SMITE_2_Open_Beta_(\d+)/g)].map((m) => Number(m[1]));

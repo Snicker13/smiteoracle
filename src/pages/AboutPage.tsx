@@ -4,7 +4,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function AboutPage() {
   const { dataset: d } = useData();
-  useDocumentMeta('Data and sources', 'Where SmiteForge data comes from, what is verified and what is editorial.');
+  useDocumentMeta('Data and sources', 'Where SmiteOracle data comes from, what is verified and what is editorial.');
   const full = d.gods.filter((g) => g.detailLevel === 'full');
   const verifiedItems = d.items.filter((i) => i.verification === 'verified').length;
   const rows: [string, string, string][] = [
@@ -15,12 +15,12 @@ export default function AboutPage() {
     ['Role ratings', `${d.viability.length} god × aspect × role ratings`, 'Editorial draft, low to medium confidence'],
     ['Builds', `${d.builds.length} builds`, 'Editorial draft'],
     ['Matchups', `${d.matchups.length} matchups`, 'Editorial draft'],
-    ['Images', `${d.gods.filter((g) => g.image).length} god icons, ${d.items.filter((i) => i.image).length} item icons`, 'Loaded from the SMITE 2 Wiki at view time; not copied into SmiteForge'],
+    ['Images', `${d.gods.filter((g) => g.image).length} god icons, ${d.items.filter((i) => i.image).length} item icons`, 'Loaded from the SMITE 2 Wiki at view time; not copied into SmiteOracle'],
     ['Win rate, pick rate, sample size', 'None', 'No permitted public statistics source exists'],
   ];
   return (
     <div className="max-w-4xl">
-      <PageHeader title="Data and sources" intro="What SmiteForge knows, where it comes from, and how sure we are." />
+      <PageHeader title="Data and sources" intro="What SmiteOracle knows, where it comes from, and how sure we are." />
       <table className="w-full border-collapse text-left text-[0.95rem]">
         <caption className="sr-only">Data coverage</caption>
         <thead><tr className="label"><th className="py-2 font-medium">Data</th><th className="py-2 font-medium">Coverage</th><th className="py-2 font-medium">Status</th></tr></thead>
@@ -32,7 +32,7 @@ export default function AboutPage() {
       </table>
       <h2 className="mt-10 font-display text-2xl">How to read ratings</h2>
       <p className="mt-2 leading-relaxed text-mist">
-        Tiers (S, A, B, C, D, Not recommended) are editorial judgements from reading each kit and aspect. They are not computed from matches. “Insufficient data” means nobody has assessed that configuration; SmiteForge never fills gaps with guesses. Builds are only published for configurations rated C or better.
+        Tiers (S, A, B, C, D, Not recommended) are editorial judgements from reading each kit and aspect. They are not computed from matches. “Insufficient data” means nobody has assessed that configuration; SmiteOracle never fills gaps with guesses. Builds are only published for configurations rated C or better.
       </p>
       <h2 className="mt-8 font-display text-2xl">Sources</h2>
       <ul className="mt-3 space-y-3">
@@ -45,7 +45,7 @@ export default function AboutPage() {
       </ul>
       <h2 className="mt-8 font-display text-2xl">Disclaimer</h2>
       <p className="mt-2 leading-relaxed text-mist">
-        SmiteForge is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games. SMITE and all related names are trademarks of Hi-Rez Studios. God icons and item icons are Hi-Rez property: SmiteForge stores only their file names and your browser loads them from the SMITE 2 Wiki. SmiteForge has no licence for them; if an image is unavailable, a generated emblem is shown instead. Text derived from the SMITE 2 Wiki is shared under CC BY-NC-SA 3.0.
+        SmiteOracle is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games. SMITE and all related names are trademarks of Hi-Rez Studios. God icons and item icons are Hi-Rez property: SmiteOracle stores only their file names and your browser loads them from the SMITE 2 Wiki. SmiteOracle has no licence for them; if an image is unavailable, a generated emblem is shown instead. Text derived from the SMITE 2 Wiki is shared under CC BY-NC-SA 3.0.
       </p>
       <p className="mt-3 text-sm text-fog">Dataset {d.meta.datasetVersion}, last reviewed {d.meta.lastReviewed}.</p>
     </div>

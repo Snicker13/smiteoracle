@@ -82,7 +82,7 @@ export function Layout() {
       <footer className="border-t border-rim/80 bg-deep/60">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 text-sm text-mist sm:px-6 md:grid-cols-[1fr_auto]">
           <p className="max-w-3xl leading-relaxed">
-            SmiteForge is an unofficial fan project and is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games.
+            SmiteOracle is an unofficial fan project and is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games.
             SMITE, god artwork and item icons are property of Hi-Rez Studios; images are shown directly from the{' '}
             <a className="link" href="https://wiki.smite2.com/" target="_blank" rel="noreferrer">SMITE 2 Wiki</a>, whose text is summarised here under CC BY-NC-SA 3.0.
             Tiers, builds and matchups are editorial opinions, not match statistics.

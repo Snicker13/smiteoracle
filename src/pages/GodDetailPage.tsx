@@ -402,7 +402,7 @@ function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspec
     return (
       <InsufficientData title={v ? `No build: rated ${TIER_LABEL[v.tier].toLowerCase()}` : 'Insufficient data'}>
         {v
-          ? 'SmiteForge does not publish builds for setups that are off-meta, not recommended or unassessed. Pick a role with a rating of C or better above.'
+          ? 'SmiteOracle does not publish builds for setups that are off-meta, not recommended or unassessed. Pick a role with a rating of C or better above.'
           : 'This configuration has not been assessed yet.'}
       </InsufficientData>
     );

@@ -1,10 +1,10 @@
-# SmiteForge (live at https://smiteoracle.pages.dev)
+# SmiteOracle (live at https://smiteoracle.pages.dev)
 
 An unofficial SMITE 2 companion built around one idea: **god × aspect × role**. Every god is rated separately in all five Conquest roles, with and without each aspect, and every viable setup gets its own build, ability order and matchups.
 
 Static React app. No backend, no accounts, no ads, no paid services. Runs on Cloudflare Pages' free plan at €0/month.
 
-> SmiteForge is a fan project and is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games. SMITE is a trademark of Hi-Rez Studios.
+> SmiteOracle is a fan project and is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games. SMITE is a trademark of Hi-Rez Studios.
 
 ---
 
@@ -73,11 +73,11 @@ The workflow sets `VITE_BASE=/<repo>/` so links work under the sub-path, and cop
 
 ## Free deployment on Cloudflare Pages (alternative)
 
-Cloudflare Pages' Free plan (checked 18 Dec 2026): 500 builds per month, one build at a time, 20-minute build timeout, 20,000 files per site, 25 MiB per file, unlimited static requests and bandwidth. SmiteForge builds in seconds and produces about 25 files. No credit card is needed.
+Cloudflare Pages' Free plan (checked 18 Dec 2026): 500 builds per month, one build at a time, 20-minute build timeout, 20,000 files per site, 25 MiB per file, unlimited static requests and bandwidth. SmiteOracle builds in seconds and produces about 25 files. No credit card is needed.
 
 1. **Create the repository**
    ```bash
-   git init && git add . && git commit -m "SmiteForge"
+   git init && git add . && git commit -m "SmiteOracle"
    git branch -M main
    git remote add origin https://github.com/<you>/smiteforge.git
    git push -u origin main
@@ -172,9 +172,9 @@ Manual fallback: run `npm run check-sources` locally, read the report, edit JSON
 
 ## Sources, licensing and assets
 
-- **SMITE 2 Wiki** (https://wiki.smite2.com), the official community wiki supported by Hi-Rez. Text is CC BY-NC-SA 3.0. SmiteForge summarises kits, aspects and item effects in its own words and keeps the site non-commercial. Derived data in `src/data/` should be treated as CC BY-NC-SA 3.0. The wiki's robots.txt disallows `api.php` and raw page exports, so the source check reads only the normal patch-notes page.
-- **Statistics:** SMITE 2 has no public match-data API. The legacy Hi-Rez SMITE API needs approved developer credentials and covers SMITE 1. Tracker.gg shows SMITE 2 stats under a partnership but offers no public SMITE 2 API. SmiteForge therefore shows "insufficient data" for win rate, pick rate and sample size everywhere.
-- **Artwork (read this before going public):** all 98 god icons and 177 item icons are shown, but they are Hi-Rez Studios property and SmiteForge has **no licence** for them. The repository stores only their wiki file names (`image` in `gods.json` / `items.json`); each visitor's browser loads the picture directly from `https://wiki.smite2.com/images/`. Nothing is copied into the repo or the Cloudflare deployment. Risks to know: Hi-Rez could ask you to remove them, and the wiki could block outside sites from loading its images. If an image does not load, the generated emblem or tile appears automatically.
+- **SMITE 2 Wiki** (https://wiki.smite2.com), the official community wiki supported by Hi-Rez. Text is CC BY-NC-SA 3.0. SmiteOracle summarises kits, aspects and item effects in its own words and keeps the site non-commercial. Derived data in `src/data/` should be treated as CC BY-NC-SA 3.0. The wiki's robots.txt disallows `api.php` and raw page exports, so the source check reads only the normal patch-notes page.
+- **Statistics:** SMITE 2 has no public match-data API. The legacy Hi-Rez SMITE API needs approved developer credentials and covers SMITE 1. Tracker.gg shows SMITE 2 stats under a partnership but offers no public SMITE 2 API. SmiteOracle therefore shows "insufficient data" for win rate, pick rate and sample size everywhere.
+- **Artwork (read this before going public):** all 98 god icons and 177 item icons are shown, but they are Hi-Rez Studios property and SmiteOracle has **no licence** for them. The repository stores only their wiki file names (`image` in `gods.json` / `items.json`); each visitor's browser loads the picture directly from `https://wiki.smite2.com/images/`. Nothing is copied into the repo or the Cloudflare deployment. Risks to know: Hi-Rez could ask you to remove them, and the wiki could block outside sites from loading its images. If an image does not load, the generated emblem or tile appears automatically.
   - Turn images off: set `VITE_OFFICIAL_IMAGES=off` in Cloudflare's environment variables and redeploy.
   - Self-host (only with permission, for example through the Hi-Rez Artisans Program): put the files in `public/assets/` under the same names and set `VITE_ASSET_BASE=/assets/`.
   - New god or item, or the wiki renamed a file: run `npm run sync-images`, then `npm run validate`.

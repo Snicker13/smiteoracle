@@ -3,7 +3,7 @@
 // downloads or stores the images. The site loads them from the wiki at runtime.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const UA = { 'User-Agent': 'SmiteForge image-name sync (fan project; run manually)' };
+const UA = { 'User-Agent': 'SmiteOracle image-name sync (fan project; run manually)' };
 const norm = (s: string) => s.replace(/[’‘]/g, "'").trim().toLowerCase();
 const decode = (s: string) => {
   const t = s.replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');

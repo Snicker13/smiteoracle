@@ -25,7 +25,7 @@ export default function PatchNotesPage() {
 
   return (
     <>
-      <PageHeader title="Patch notes" intro="Short summaries in our own words with links to the complete notes. SmiteForge data is checked against the current patch; anything checked on an older patch is flagged where it appears." />
+      <PageHeader title="Patch notes" intro="Short summaries in our own words with links to the complete notes. SmiteOracle data is checked against the current patch; anything checked on an older patch is flagged where it appears." />
       <div className="panel mb-6 p-4 text-[0.95rem]">
         Current data patch: <b className="text-gold-soft">{meta.currentPatch}, {meta.currentPatchName}</b> ({meta.currentPatchDate}).{' '}
         {stale ? `${stale} ratings, builds or matchups were last checked on an older patch.` : 'All ratings, builds and matchups were checked on this patch.'}
