@@ -1727,5 +1727,844 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "cerberus",
+  "sourceUrl": "https://wiki.smite2.com/w/Cerberus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Spirit of Death",
+    "summary": "Steals part of every heal that nearby enemy gods receive; severed souls make him steal more."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Paralyzing Spit",
+    "summary": "Charged venom spit through enemies and walls; a full charge stuns.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Ghastly Breath",
+    "summary": "Channelled breath cone with stacking slows.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Soul Expulsion",
+    "summary": "Leap that severs souls; killing a soul heals him and lowers the cooldown.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Stygian Torment",
+    "summary": "Lifts every nearby enemy god, severs their souls and pulls them in front of him.",
+    "damage": "magical",
+    "cc": [
+     "knockup",
+     "push"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "cernunnos",
+  "sourceUrl": "https://wiki.smite2.com/w/Cernunnos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Heavy Glaive",
+    "summary": "Attacks deal bonus damage to enemies in melee range."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Shifter Of Seasons",
+    "summary": "Cycle four seasons that add effects to his attacks: damage over time, mixed damage, a blind or a slow.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "blind"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Bramble Blast",
+    "summary": "Bramble shot that explodes into a damaging area and roots.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Horn Charge",
+    "summary": "Dash through every enemy in a line.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "The Wild Hunt",
+    "summary": "Area polymorph that silences, disarms and slows enemy gods.",
+    "damage": "physical",
+    "cc": [
+     "disarm",
+     "slow",
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "chaac",
+  "sourceUrl": "https://wiki.smite2.com/w/Chaac",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Overflow",
+    "summary": "After five successful attacks his next ability is free, has a shorter cooldown and heals him.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Thunder Strike",
+    "summary": "Throw his axe into an area; it stays deployed to empower Torrent and Rain Dance.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Torrent",
+    "summary": "Spin that grants Protections per enemy hit; teleports to the deployed axe first.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Rain Dance",
+    "summary": "Rainstorm that heals him and slows enemies, doubled at the deployed axe.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Storm Call",
+    "summary": "Charge his axe while CC-immune, then blast an area with a knock-up and silence.",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "charon",
+  "sourceUrl": "https://wiki.smite2.com/w/Charon",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Ferryman of Souls",
+    "summary": "Collects coins for gold and soul stacks; allies can pay him to ferry with him for speed.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Spectral Surge",
+    "summary": "Soul that slows, then explodes on a god to silence the area.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "cc"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Damnation",
+    "summary": "Area that marks enemy gods, slowing their attacks; allies hitting them gain shields.",
+    "damage": "magical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Swift Voyage",
+    "summary": "Charging boat dash that roots enemies it hits.",
+    "damage": "magical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Summon Styx",
+    "summary": "Huge wave across the battlefield that fears enemies and gives allies Protections and speed.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "buff"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "chiron",
+  "sourceUrl": "https://wiki.smite2.com/w/Chiron",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Herbal Medicine",
+    "summary": "Gains poultice charges; casting an ability throws one to heal the most injured ally nearby.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Training Exercise",
+    "summary": "Constellation that grants allies CC immunity, then explodes.",
+    "damage": "physical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Masterful Shot",
+    "summary": "Mark enemies to lower their Physical Protections, then fire seeking arrows at every mark.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Giddyup!",
+    "summary": "Dash that knocks back minions and lets him keep attacking.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Centaurus",
+    "summary": "Become a constellation and fire three long-range arrows through walls.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "chronos",
+  "sourceUrl": "https://wiki.smite2.com/w/Chronos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Time Lord",
+    "summary": "Gains Intelligence stacks over time, up to a cap late in the match."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Time Rift",
+    "summary": "Rift that damages an area and grows stronger with every god hit.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Accelerate",
+    "summary": "Speed and attack speed; the wheel of time adds a bonus when it stops.",
+    "damage": "magical",
+    "tags": [
+     "mobility",
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Stop Time",
+    "summary": "Gears through walls that slow attack speed and ramp into a stun.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Rewind",
+    "summary": "Rewind to an earlier position, restoring Health and Mana and resetting cooldowns.",
+    "damage": "none"
+   }
+  ]
+ },
+ {
+  "godId": "cu-chulainn",
+  "sourceUrl": "https://wiki.smite2.com/w/Cu_Chulainn",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Berserk",
+    "summary": "Builds Rage instead of Mana; at high Rage he goes Berserk with Strength, a shield and a second set of abilities."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Barbed Spear",
+    "summary": "Spear thrust that cuts healing (Berserk: slam that roots).",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Vent Anger",
+    "summary": "Steam that damages nearby enemies and grants speed.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Salmon's Leap",
+    "summary": "Leap slam through walls (Berserk: charge that stuns).",
+    "damage": "physical",
+    "cc": [
+     "stun",
+     "knockup"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Spear of Mortal Pain",
+    "summary": "Spinning knock-up around him (Berserk: war cry that trembles).",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "tremble"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "da-ji",
+  "sourceUrl": "https://wiki.smite2.com/w/Da_Ji",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Torture Blades",
+    "summary": "Attacks and abilities make enemies bleed; bleeds stack without limit."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Horrible Burns",
+    "summary": "Empowered attack that slows and burns; burning hits on gods grow its damage.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "One Thousand Cuts",
+    "summary": "Channelled four-hit cone with speed and damage reduction from behind.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Trickster Spirit",
+    "summary": "Teleport to a target character or ward, damaging around her.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Paolao",
+    "summary": "Rise on her Paolao and fire three chains that cripple and pull enemies in.",
+    "damage": "physical",
+    "cc": [
+     "push",
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "danzaburou",
+  "sourceUrl": "https://wiki.smite2.com/w/Danzaburou",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Dishonest Duplication",
+    "summary": "Attacks have a chance to spawn a clone that fights for him."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Fool's Gold",
+    "summary": "Three money bags that roll out and explode.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Alluring Spirits",
+    "summary": "Drink to heal over time, then throw the bottle to taunt an area.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Tanuki Trickery",
+    "summary": "Field with speed and slow immunity; leaving it turns him into a leaf while decoys run.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Uproarious Rocket",
+    "summary": "Fire a homing rocket or ride it himself; stuns the first god hit.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "discordia",
+  "sourceUrl": "https://wiki.smite2.com/w/Discordia",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Contest of Gods",
+    "summary": "The highest-damage god on her team gets a Strength and Intelligence buff; kills and assists give her random buffs.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Unruly Magic",
+    "summary": "Orb that explodes and splits into bouncing projectiles.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Strife",
+    "summary": "Area that roots a single enemy or drives several into madness.",
+    "damage": "magical",
+    "cc": [
+     "root",
+     "cc"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Erratic Behavior",
+    "summary": "Leap into a field that grants stealth, speed and cooldown reduction.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Golden Apple of Discord",
+    "summary": "Golden Apple that explodes and spreads madness; also cripples and trembles.",
+    "damage": "magical",
+    "cc": [
+     "tremble",
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "eset",
+  "sourceUrl": "https://wiki.smite2.com/w/Eset",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Funeral Rites",
+    "summary": "Gains Funeral Rites stacks for regen; every third attack is empowered."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Wing Gust",
+    "summary": "Four projectiles that knock back and root.",
+    "damage": "magical",
+    "cc": [
+     "knockback",
+     "root"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Spirit Ball",
+    "summary": "Spirit ball she can detonate early for a stun.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Dispel Magic",
+    "summary": "Silence and slow an area; hitting three gods shields her.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Circle of Protection",
+    "summary": "Circle of Protection that heals allies, then explodes for damage.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ganesha",
+  "sourceUrl": "https://wiki.smite2.com/w/Ganesha",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Good Fortune",
+    "summary": "His kills go to the nearest allied god; he takes assist gold and a bonus instead.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Turn of Fate",
+    "summary": "Curse that gives nearby allies stacks for each enemy hit.",
+    "damage": "magical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Ohm",
+    "summary": "Lotus channel that silences enemies in front and boosts allies' Protections.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ],
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Remove Obstacles",
+    "summary": "Dash that stops on gods and stuns, then knocks up.",
+    "damage": "magical",
+    "cc": [
+     "stun",
+     "knockup"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Dharmic Pillars",
+    "summary": "Four pillars; enemies crossing the fields between them are damaged, slowed and lose Protections.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "geb",
+  "sourceUrl": "https://wiki.smite2.com/w/Geb",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Hard as Rock",
+    "summary": "Can't lose more than 20% of max Health to one hit and takes less damage from attacks and crits."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Roll Out",
+    "summary": "Charge that stops on the first god hit with a knock-up.",
+    "damage": "magical",
+    "cc": [
+     "knockup",
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Shock Wave",
+    "summary": "Cone shock wave that knocks up.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Stone Shield",
+    "summary": "Shield for himself or an ally that also cleanses CC.",
+    "damage": "none",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Cataclysm",
+    "summary": "CC-immune earth split that pulls and stuns, with extra damage based on current Health.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "gilgamesh",
+  "sourceUrl": "https://wiki.smite2.com/w/Gilgamesh",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Epic of Gilgamesh",
+    "summary": "Sun-forged attacks and abilities stack effects that end in a knock-back.",
+    "cc": [
+     "knockback"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Sun-forged Scimitar",
+    "summary": "Empowered attacks that scale with his max Health and heal him.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Drop Kick",
+    "summary": "Drop kick that knocks enemies forward into a stun if they hit something.",
+    "damage": "physical",
+    "cc": [
+     "knockback",
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Hero's Advance",
+    "summary": "Leap to a beacon; allies running toward it gain speed.",
+    "damage": "physical",
+    "tags": [
+     "mobility",
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Winds of Shamash",
+    "summary": "Ring of wind that traps, pulls, slows and roots enemies.",
+    "damage": "physical",
+    "cc": [
+     "push",
+     "root",
+     "slow"
+    ]
+   }
+  ]
  }
 ]

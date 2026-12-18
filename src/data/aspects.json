@@ -634,5 +634,317 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
+ },
+ {
+  "id": "souls",
+  "godId": "cerberus",
+  "name": "Aspect of Souls",
+  "summary": "Soul kills lengthen his breath instead of healing; the ultimate becomes a plain area knock-up.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "Ticks one extra time per 3 god souls killed."
+   },
+   {
+    "slot": "3",
+    "change": "Soul kills no longer heal."
+   },
+   {
+    "slot": "4",
+    "change": "Knocks up nearby gods without the pull."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Cerberus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "strife",
+  "godId": "cernunnos",
+  "name": "Aspect of Strife",
+  "summary": "Melee, cleaving attacks with stronger season effects and a cooldown-refunding dash.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Attacks become melee and hit everything in front of him."
+   },
+   {
+    "slot": "1",
+    "change": "Season effects are stronger and apply to every enemy hit."
+   },
+   {
+    "slot": "3",
+    "change": "Hitting a god or jungle monster lowers the cooldown and applies the season."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Cernunnos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "fulmination",
+  "godId": "chaac",
+  "name": "Aspect of Fulmination",
+  "summary": "Rain Dance damages and weakens enemies instead of healing him.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "Deals damage, slows, lowers enemy attack speed and cuts healing; no heal."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Chaac",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "tollkeeper",
+  "godId": "charon",
+  "name": "Aspect of the Tollkeeper",
+  "summary": "Turns Charon into a damage dealer: orbiting souls and auto-collected coins.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Coins in assist range are pulled to him."
+   },
+   {
+    "slot": "1",
+    "change": "No silence."
+   },
+   {
+    "slot": "2",
+    "change": "No attack-speed slow or shield; an orbiting soul deals damage when he hits that god."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Charon",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "heroic-tutor",
+  "godId": "chiron",
+  "name": "Aspect of the Heroic Tutor",
+  "summary": "Marks focus on one target, echoing part of all damage it takes; buffs allies through Training Exercise.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Allies in the area gain Strength and Intelligence."
+   },
+   {
+    "slot": "2",
+    "change": "Marks one target only and repeats 10% of damage dealt to it."
+   },
+   {
+    "slot": "4",
+    "change": "Arrows also slow."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Chiron",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "relativity",
+  "godId": "chronos",
+  "name": "Aspect of Relativity",
+  "summary": "Swaps the Intelligence stacks for a Time Field that buffs allies when he casts.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Persistent Time Field: allies inside gain bonuses on his casts."
+   },
+   {
+    "slot": "1",
+    "change": "God hits lower his cooldowns."
+   },
+   {
+    "slot": "2",
+    "change": "Allies in the field gain speed and Protections."
+   },
+   {
+    "slot": "4",
+    "change": "Also affects allies in the field."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Chronos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "warped",
+  "godId": "cu-chulainn",
+  "name": "Aspect of the Warped",
+  "summary": "Starts Berserk and can become Warped at full Rage, then crashes back to a weakened human form.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Starts Berserk; at 100 Rage becomes Warped and loses Rage over time; returns to human form with lower Protections and damage."
+   },
+   {
+    "slot": "2",
+    "change": "Costs Rage while Berserk; free and stronger while Warped."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Cu_Chulainn",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "ferocity",
+  "godId": "da-ji",
+  "name": "Aspect of Ferocity",
+  "summary": "Attack-based Da Ji: lifesteal, attack-speed scaling cuts and an attack-speed buff.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Short lifesteal buff instead of the burn."
+   },
+   {
+    "slot": "2",
+    "change": "Two swings that speed up at attack-speed thresholds and proc attack items."
+   },
+   {
+    "slot": "3",
+    "change": "Less damage; grants attack speed."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Da_Ji",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "fellowship",
+  "godId": "danzaburou",
+  "name": "Aspect of Fellowship",
+  "summary": "Alluring Spirits spawns two clones; all clones hit harder and take less damage.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "No bottle or taunt; spawns two clones."
+   },
+   {
+    "slot": "passive",
+    "change": "Clones deal more damage and take less damage."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Danzaburou",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "gilded-victor",
+  "godId": "discordia",
+  "name": "Aspect of the Gilded Victor",
+  "summary": "Attack-based Discordia: returning orbs empower her attacks.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Only gives her bonus attack damage from Intelligence."
+   },
+   {
+    "slot": "1",
+    "change": "Returns instead of exploding and empowers her next attacks."
+   },
+   {
+    "slot": "3",
+    "change": "Grants attack speed and damage instead of stealth."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Discordia",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "lifewarden",
+  "godId": "eset",
+  "name": "Aspect of the Lifewarden",
+  "summary": "Shields allies without needing hits and links them for heals.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "Shields allies without an enemy hit and applies Transference."
+   },
+   {
+    "slot": "1",
+    "change": "Less damage scaling; gives allies speed and heals allies with Transference."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Eset",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "triumphant",
+  "godId": "ganesha",
+  "name": "Aspect of the Triumphant",
+  "summary": "Ohm deals damage and speeds allies; god kills give him permanent cooldown reduction.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "Damages enemies and grants allies speed instead of silencing."
+   },
+   {
+    "slot": "passive",
+    "change": "No longer gives kills away; god kills give permanent cooldown reduction."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ganesha",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "calamity",
+  "godId": "geb",
+  "name": "Aspect of Calamity",
+  "summary": "Ranged, piercing attacks that crit; turns Geb into an attack carry with a knock-back ultimate.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Slow ranged attacks that pierce."
+   },
+   {
+    "slot": "2",
+    "change": "Circular, crits, procs on-hit effects and grants attack speed."
+   },
+   {
+    "slot": "3",
+    "change": "Self only; buffs attack damage."
+   },
+   {
+    "slot": "4",
+    "change": "Knocks back instead of stunning."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Geb",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "shamash",
+  "godId": "gilgamesh",
+  "name": "Aspect of Shamash",
+  "summary": "Winds of Shamash becomes a basic ability wall that transforms based on his next cast.",
+  "changes": [
+   {
+    "slot": "4",
+    "change": "No longer an ultimate; a wind wall that ignites, solidifies or launches allies and grants attack speed, tenacity or pathfinding."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Gilgamesh",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]
