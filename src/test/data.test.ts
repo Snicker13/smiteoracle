@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'vitest';
+import { localDataset } from '../data/index';
+import { createDataSource } from '../data/provider';
+import { validateDataset } from '../lib/validate';
+import { buildTotals } from '../lib/buildMath';
+import { aspectOnlyRoles, defaultRole, resolveConfig, roleAfterAspectChange, roleCells } from '../lib/config';
+import { filterRoster, DEFAULT_FILTERS } from '../lib/roster';
+import { recommendPicks, analyzeTeam } from '../lib/analysis';
+import { matchupsFor, sectionMatchups } from '../lib/matchups';
+import { isOutdated } from '../lib/outdated';
+import type { Dataset } from '../types/data';
+
+const ds = createDataSource(localDataset);
+const clone = (): Dataset => JSON.parse(JSON.stringify(localDataset));
+
+describe('dataset integrity', () => {
+  it('passes validation with no errors', () => {
+    const r = validateDataset(localDataset);
+    expect(r.errors).toEqual([]);
+  });
+  it('matches the wiki playable count and patch metadata', () => {
+    expect(localDataset.gods).toHaveLength(98);
+    expect(localDataset.patches.map((p) => p.id)).toContain(localDataset.meta.currentPatch);
+  });
+  it('has an image file name for every god and item', () => {
+    expect(localDataset.gods.filter((g) => !g.image)).toEqual([]);
+    expect(localDataset.items.filter((i) => !i.image)).toEqual([]);
+  });
+  it('contains no win rate, pick rate or sample size anywhere', () => {
+    for (const list of [localDataset.viability, localDataset.builds, localDataset.matchups]) for (const e of list) expect(e.stats).toBeNull();
+    expect(localDataset.viability.every((v) => v.recommendationType === 'editorial')).toBe(true);
+  });
+  it('detects broken item references, duplicate configurations and builds for unviable setups', () => {
+    const bad = clone();
+    bad.builds[0].core[0] = 'not-an-item';
+    bad.viability.push({ ...bad.viability[0] });
+    bad.builds.push({ ...bad.builds[0], id: 'ra-jungle', roleId: 'jungle', core: [...localDataset.builds[0].core] });
+    bad.matchups[0].counterItems = ['ghost-item'];
+    const r = validateDataset(bad);
+    expect(r.errors.some((e) => e.includes('unknown item not-an-item'))).toBe(true);
+    expect(r.errors.some((e) => e.includes('duplicate configuration'))).toBe(true);
+    expect(r.errors.some((e) => e.includes('builds are only allowed for S–C'))).toBe(true);
+    expect(r.errors.some((e) => e.includes('ghost-item'))).toBe(true);
+  });
+  it('rejects statistical claims without a citable dataset', () => {
+    const bad = clone();
+    bad.viability[0].recommendationType = 'statistical';
+    expect(validateDataset(bad).errors.some((e) => e.includes('statistical recommendation without stats'))).toBe(true);
+  });
+  it('requires every role for every aspect of a full-detail god', () => {
+    const bad = clone();
+    bad.viability = bad.viability.filter((v) => !(v.godId === 'thor' && v.aspectId === 'thunderstruck' && v.roleId === 'mid'));
+    expect(validateDataset(bad).errors).toContain('viability missing for thor/thunderstruck/mid');
+  });
+});
+
+describe('god × aspect × role configuration', () => {
+  it('rates all five roles independently per aspect', () => {
+    const base = roleCells(ds, 'ra', 'none').map((c) => c.tier);
+    const aspect = roleCells(ds, 'ra', 'thermotherapy').map((c) => c.tier);
+    expect(base).toHaveLength(5);
+    expect(base).not.toEqual(aspect);
+  });
+  it('defaults to the highest-rated role', () => {
+    expect(defaultRole(ds, 'ra', 'none')).toBe('mid');
+    expect(defaultRole(ds, 'ra', 'thermotherapy')).toBe('support');
+    expect(defaultRole(ds, 'zeus', 'none')).toBe('mid'); // unrated: falls back to wiki role
+  });
+  it('keeps the role on aspect change when viable, otherwise explains the switch', () => {
+    expect(roleAfterAspectChange(ds, 'thor', 'thunderstruck', 'jungle')).toEqual({ roleId: 'jungle', notice: null });
+    const r = roleAfterAspectChange(ds, 'ra', 'thermotherapy', 'mid');
+    expect(r.roleId).toBe('support');
+    expect(r.notice).toMatch(/Mid is rated "Off-meta" with Aspect of Thermotherapy/);
+  });
+  it('falls back to No Aspect for unknown aspects in URLs', () => {
+    const r = resolveConfig(ds, 'ra', { aspect: 'made-up', role: 'mid' });
+    expect(r.aspectId).toBe('none');
+    expect(r.aspectNotice).toMatch(/not a known aspect/);
+  });
+  it('uses different builds per role and per aspect', () => {
+    const a = ds.builds('thor', 'none', 'jungle').map((b) => b.id);
+    const b = ds.builds('thor', 'none', 'solo').map((b) => b.id);
+    const c = ds.builds('thor', 'thunderstruck', 'solo').map((b) => b.id);
+    expect(a).not.toEqual(b);
+    expect(b).not.toEqual(c);
+    expect(ds.builds('ra', 'none', 'jungle')).toEqual([]);
+  });
+  it('uses different matchups per role and aspect', () => {
+    const jungle = matchupsFor(ds, 'thor', 'none', 'jungle').map((m) => m.id);
+    const solo = matchupsFor(ds, 'thor', 'none', 'solo').map((m) => m.id);
+    expect(jungle.length).toBeGreaterThan(0);
+    expect(jungle).not.toEqual(solo);
+    const wind = sectionMatchups(matchupsFor(ds, 'neith', 'wind', 'carry')).counters.map((m) => m.opponentGodId);
+    const base = sectionMatchups(matchupsFor(ds, 'neith', 'none', 'carry')).counters.map((m) => m.opponentGodId);
+    expect(wind).toContain('bellona');
+    expect(base).not.toContain('bellona');
+  });
+  it('finds roles that only an aspect unlocks', () => {
+    const loki = aspectOnlyRoles(ds, 'loki');
+    expect(loki).toEqual(expect.arrayContaining([expect.objectContaining({ roleId: 'support', aspectId: 'agony' })]));
+  });
+});
+
+describe('roster filters', () => {
+  it('includes aspect-dependent viable gods in role filters only when enabled', () => {
+    const withAspects = filterRoster(ds, { ...DEFAULT_FILTERS, role: 'support' }).map((r) => r.god.id);
+    const without = filterRoster(ds, { ...DEFAULT_FILTERS, role: 'support', includeAspects: false }).map((r) => r.god.id);
+    expect(withAspects).toContain('loki');
+    expect(without).not.toContain('loki');
+    const lokiRow = filterRoster(ds, { ...DEFAULT_FILTERS, role: 'support' }).find((r) => r.god.id === 'loki')!;
+    expect(lokiRow.match?.aspectId).toBe('agony');
+  });
+  it('hides off-meta picks unless asked', () => {
+    expect(filterRoster(ds, { ...DEFAULT_FILTERS, role: 'solo' }).some((r) => r.god.id === 'ra')).toBe(false);
+    expect(filterRoster(ds, { ...DEFAULT_FILTERS, role: 'solo', includeOffMeta: true }).some((r) => r.god.id === 'ra')).toBe(true);
+  });
+  it('searches and sorts', () => {
+    expect(filterRoster(ds, { ...DEFAULT_FILTERS, q: 'norse' }).every((r) => r.god.pantheon === 'Norse')).toBe(true);
+    const za = filterRoster(ds, { ...DEFAULT_FILTERS, sort: 'za' });
+    expect(za[0].god.name >= za[za.length - 1].god.name).toBe(true);
+  });
+});
+
+describe('build math', () => {
+  it('sums starter and item costs and raw stats', () => {
+    const b = ds.builds('neith', 'none', 'carry')[0];
+    const t = buildTotals(ds, b);
+    const expected = [b.starter, ...b.core].reduce((s, id) => s + (ds.item(id)!.cost ?? 0), 0);
+    expect(t.totalCost).toBe(expected);
+    expect(t.stats.attackSpeed.value).toBe(100); // 10 + 20 + 25 + 45
+    expect(t.statsComplete).toBe(true);
+  });
+  it('keeps flat and percentage penetration separate', () => {
+    const b = ds.builds('loki', 'none', 'jungle')[0];
+    const t = buildTotals(ds, b);
+    expect(t.stats['penetration%'].unit).toBe('%');
+    expect(t.stats.penetration.unit).toBe('');
+  });
+});
+
+describe('counter picks and team analysis', () => {
+  it('explains every score and discloses missing matchup data', () => {
+    const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'ra', roleId: 'mid' }, { godId: 'zeus' }], allies: [], includeAspects: true });
+    const loki = recs.find((r) => r.godId === 'loki' && r.aspectId === 'none')!;
+    expect(loki.reasons.some((r) => r.startsWith('Highly favorable vs Ra'))).toBe(true);
+    expect(loki.missing).toContain('Zeus');
+  });
+  it('does not suggest gods already picked', () => {
+    const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'thor' }], allies: [], includeAspects: true });
+    expect(recs.some((r) => r.godId === 'thor')).toBe(false);
+  });
+  it('analyses role coverage and damage mix', () => {
+    const a = analyzeTeam(ds, [
+      { roleId: 'solo', godId: 'bellona', aspectId: 'none' },
+      { roleId: 'jungle', godId: 'thor', aspectId: 'none' },
+      { roleId: 'mid', godId: 'ra', aspectId: 'none' },
+      { roleId: 'carry', godId: 'neith', aspectId: 'none' },
+      { roleId: 'support', godId: 'zeus', aspectId: 'none' },
+    ]);
+    expect(a.filled).toBe(5);
+    expect(a.magical).toBe(2);
+    expect(a.unassessed).toEqual(['Zeus (support)']);
+  });
+});
+
+describe('patch freshness', () => {
+  it('flags entries checked on an older patch', () => {
+    expect(isOutdated({ patch: 'OB49' }, localDataset.meta)).toBe(true);
+    expect(isOutdated({ patch: 'OB50' }, localDataset.meta)).toBe(false);
+  });
+});

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "ymir-none-neith-none",
+  "a": {
+   "godId": "ymir",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "neith",
+   "aspectId": "none",
+   "roleId": "carry"
+  },
+  "strength": 2,
+  "explanation": "Walls trap targets for Spirit Arrow roots and World Weaver.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-thermotherapy-neith-any",
+  "a": {
+   "godId": "ra",
+   "aspectId": "thermotherapy",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "neith",
+   "aspectId": "*",
+   "roleId": "carry"
+  },
+  "strength": 2,
+  "explanation": "Attached Solar Blessing keeps Neith in fights; roots protect the healer.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-vindication-neith-wind",
+  "a": {
+   "godId": "bellona",
+   "aspectId": "vindication",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "neith",
+   "aspectId": "wind",
+   "roleId": "carry"
+  },
+  "strength": 3,
+  "explanation": "Shared block stacks protect an attack-speed carry who must stand in range.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-ymir-none",
+  "a": {
+   "godId": "thor",
+   "aspectId": "*",
+   "roleId": "jungle"
+  },
+  "b": {
+   "godId": "ymir",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "strength": 2,
+  "explanation": "Tectonic Rift and Ice Wall chain into long lockdowns.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-neith-any",
+  "a": {
+   "godId": "loki",
+   "aspectId": "agony",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "neith",
+   "aspectId": "*",
+   "roleId": "carry"
+  },
+  "strength": 1,
+  "explanation": "Agonizing Visions mitigation keeps Neith alive in trades.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-ymir-none",
+  "a": {
+   "godId": "loki",
+   "aspectId": "none",
+   "roleId": "jungle"
+  },
+  "b": {
+   "godId": "ymir",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "strength": 2,
+  "explanation": "Ice Wall blocks escapes after Assassinate.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ }
+]

@@ -1,0 +1,366 @@
+[
+ {
+  "godId": "ra",
+  "sourceUrl": "https://wiki.smite2.com/w/Ra",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Speed of Light",
+    "summary": "Each ability cast grants stacking movement speed (5% per stack, up to 3, for 15s).",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Magical projectile that stops at the first enemy or a wall.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Celestial Beam",
+    "summary": "Line of light that damages every enemy it crosses and passes through walls.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Divine Light",
+    "summary": "Slows nearby enemies over time, then explodes; enemies facing Ra are slowed harder and blinded. Attacks fire solar rays for a while.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "blind"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Solar Blessing",
+    "summary": "Pillar that damages enemies, heals allies and grants Strength, Intelligence and Protections to allied gods inside.",
+    "damage": "magical",
+    "tags": [
+     "heal",
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Searing Pain",
+    "summary": "Long-range beam through walls with bonus true damage based on the target's max Health.",
+    "damage": "mixed"
+   }
+  ]
+ },
+ {
+  "godId": "ymir",
+  "sourceUrl": "https://wiki.smite2.com/w/Ymir",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Frostbite",
+    "summary": "Abilities that damage or crowd-control apply Frostbite: the target takes more attack damage from Ymir, deals less to him and attacks slower."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Magical cone attack on the enemy in front of Ymir.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Ice Wall",
+    "summary": "Raises a wall that knocks enemies back and blocks all characters; can be ended early. Cast at your feet to launch yourself forward.",
+    "cc": [
+     "knockback"
+    ],
+    "damage": "none",
+    "tags": [
+     "wall",
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Glacial Strike",
+    "summary": "Slam that sends a moving ice field forward, dealing magical damage and slowing; Ymir is slowed while casting.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Frost Breath",
+    "summary": "Cone of ice that damages and stuns; Ymir is rooted while casting. Stun lasts longer with item Protections.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Shards of Ice",
+    "summary": "Channelled aura that slows nearby enemies and erupts after up to 3s; can be released early for less damage. CC-immune but rooted while channelling.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "neith",
+  "sourceUrl": "https://wiki.smite2.com/w/Neith",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Broken Weave",
+    "summary": "Abilities create or detonate Weaves; detonations deal physical damage, root nearby enemies and grant stacking Attack Speed and Intelligence.",
+    "cc": [
+     "root"
+    ],
+    "damage": "physical"
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical projectile.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Spirit Arrow",
+    "summary": "Arrow that passes through enemies and walls, detonates Weaves and roots enemies it damages.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Unravel",
+    "summary": "Area damage that creates a Weave and heals Neith per enemy hit (more per god).",
+    "damage": "physical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Back Flip",
+    "summary": "Damages and slows enemies in front, then leaps backwards; can cross walls when there is a landing spot.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "World Weaver",
+    "summary": "Global arrow that locks onto an enemy god, ignores obstacles and stuns for 1s; full damage needs a 2s channel.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "loki",
+  "sourceUrl": "https://wiki.smite2.com/w/Loki",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Behind You",
+    "summary": "Hits from behind deal bonus damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Vanish",
+    "summary": "Turns Loki invisible with bonus movement speed; the next attack makes the target bleed. Hard CC breaks stealth.",
+    "damage": "physical",
+    "tags": [
+     "stealth",
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Agonizing Visions",
+    "summary": "Summons a damaging vision near enemies; enemies hit four times are blinded and deal less damage.",
+    "damage": "physical",
+    "cc": [
+     "blind"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Flurry Strike",
+    "summary": "Channelled cone of daggers that repeatedly damages and slows; the last hit hits harder and slows more.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Assassinate",
+    "summary": "Teleports to a target area and strikes twice: the first hit crowd-controls enemies in the area, the second stuns enemies in front.",
+    "damage": "physical",
+    "cc": [
+     "cc",
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "bellona",
+  "sourceUrl": "https://wiki.smite2.com/w/Bellona",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Master of War",
+    "summary": "Basic attacks that hit or are hit add movement speed stacks, with extra bonuses depending on the current weapon.",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack whose weapon depends on the last ability used.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Shield Bash",
+    "summary": "Dash with the shield that damages and slows; hitting gods builds block stacks that absorb god attacks and reflect some damage.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Bludgeon",
+    "summary": "Hammer spin around Bellona followed by a slam in a line; attacks become area attacks.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Scourge",
+    "summary": "Lash that damages and disarms; attacks become healing attacks.",
+    "damage": "physical",
+    "cc": [
+     "disarm"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Eagle's Rally",
+    "summary": "Leap that plants a flag, damaging and stunning enemies; the flag buffs Bellona and allies with Strength, Intelligence and Protections. CC-immune during the leap.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "buff",
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "thor",
+  "sourceUrl": "https://wiki.smite2.com/w/Thor",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Warrior's Madness",
+    "summary": "Gains Strength per nearby enemy god. Berserker Barrage and Anvil of Dawn grant Thunderstruck: bonus physical damage that chains to up to 2 enemies."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical cone attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Mjolnir's Attunement",
+    "summary": "Boomerang hammer that damages everything it crosses; recast to teleport to the hammer.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Tectonic Rift",
+    "summary": "Fissure wall that blocks movement (not projectiles) and stuns enemies it hits for about 1.2–1.4s.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "wall"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Berserker Barrage",
+    "summary": "Spin that damages around Thor, finished by a cone attack; immune to displacement while channelling.",
+    "damage": "physical"
+   },
+   {
+    "slot": "4",
+    "name": "Anvil of Dawn",
+    "summary": "Flies to a chosen spot, damaging and stunning enemies for 1.5s on landing. CC-immune while flying.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ }
+]

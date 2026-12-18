@@ -1,0 +1,198 @@
+[
+ {
+  "id": "thermotherapy",
+  "godId": "ra",
+  "name": "Aspect of Thermotherapy",
+  "summary": "Trades damage for healing and ally buffs.",
+  "sourceUrl": "https://wiki.smite2.com/w/Ra",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Less damage; now grants Speed of Light to allies it passes."
+   },
+   {
+    "slot": "2",
+    "change": "No longer fires Solar Rays."
+   },
+   {
+    "slot": "3",
+    "change": "No damage scaling; can be attached to an allied god."
+   },
+   {
+    "slot": "4",
+    "change": "No damage scaling; heals Ra and allies it hits."
+   }
+  ]
+ },
+ {
+  "id": "shattering",
+  "godId": "ymir",
+  "name": "Aspect of Shattering",
+  "summary": "Attacks apply Frostbite and abilities punish Frostbitten enemies.",
+  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_50",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "introducedPatch": "OB50",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Basic attacks apply Frostbite; abilities deal bonus damage to Frostbitten enemies."
+   },
+   {
+    "slot": "1",
+    "change": "Becomes a leap instead of a wall."
+   },
+   {
+    "slot": "2",
+    "change": "Becomes ranged ice slams."
+   },
+   {
+    "slot": "3",
+    "change": "Slows instead of stunning."
+   },
+   {
+    "slot": "4",
+    "change": "Becomes a detonating field."
+   }
+  ]
+ },
+ {
+  "id": "wind",
+  "godId": "neith",
+  "name": "Aspect of Wind",
+  "summary": "Swaps Weave roots for a much larger attack-speed buff.",
+  "sourceUrl": "https://wiki.smite2.com/w/Neith",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Detonations no longer root. Buff lasts 15s instead of 30s but gives 15% Attack Speed per stack (up to 6) instead of 4% (up to 3)."
+   },
+   {
+    "slot": "4",
+    "change": "Firing World Weaver grants Broken Weave stacks."
+   }
+  ]
+ },
+ {
+  "id": "agony",
+  "godId": "loki",
+  "name": "Aspect of Agony",
+  "summary": "Gives up stealth for ally protection and tank scaling.",
+  "sourceUrl": "https://wiki.smite2.com/w/Loki",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "No stealth; the next attack blinds instead of causing bleed."
+   },
+   {
+    "slot": "2",
+    "change": "Can be cast on allies to give damage mitigation; also slows enemies."
+   },
+   {
+    "slot": "passive",
+    "change": "Bonus damage scales with Loki's Health and Protections instead of a flat percentage."
+   }
+  ]
+ },
+ {
+  "id": "vindication",
+  "godId": "bellona",
+  "name": "Aspect of Vindication",
+  "summary": "Shares block stacks and healing with nearby allies.",
+  "sourceUrl": "https://wiki.smite2.com/w/Bellona",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Each block stack also gives nearby allies (6m) a block stack."
+   },
+   {
+    "slot": "2",
+    "change": "Spin only; the slam bonus is removed."
+   },
+   {
+    "slot": "3",
+    "change": "Attack healing also heals nearby allied gods (6m)."
+   }
+  ]
+ },
+ {
+  "id": "thunderstruck",
+  "godId": "thor",
+  "name": "Aspect of Thunderstruck",
+  "summary": "Always-on Thunderstruck with sustain; trades Strength scaling for Protections.",
+  "sourceUrl": "https://wiki.smite2.com/w/Thor",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Thunderstruck is always active but chains for less; three procs on a god heal Thor and slow and tremble the target. Grants Protections instead of Strength per enemy."
+   },
+   {
+    "slot": "1",
+    "change": "Loses bonus return damage; lower scaling."
+   },
+   {
+    "slot": "2",
+    "change": "No damage scaling."
+   },
+   {
+    "slot": "3",
+    "change": "Lower Strength scaling on spin and cone."
+   }
+  ]
+ },
+ {
+  "id": "spirits",
+  "godId": "kuzenbo",
+  "name": "Aspect of Spirits",
+  "summary": "Replaces mitigation and reflection with orbiting and thrown Kappa spirits.",
+  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_46",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB46",
+  "verification": "partial",
+  "introducedPatch": "OB46",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Water Bowl spawns orbiting Kappa Spirits instead of granting Damage Mitigation."
+   },
+   {
+    "slot": "2",
+    "change": "Shell Spikes throws Spirit Kappas instead of reflecting damage."
+   }
+  ]
+ },
+ {
+  "id": "last-call",
+  "godId": "maman-brigitte",
+  "name": "Aspect of the Last Call",
+  "summary": "Turns her attacks into ranged dagger throws.",
+  "sourceUrl": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_50",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "partial",
+  "introducedPatch": "OB50",
+  "availableFrom": "2026-12-18",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Basic attacks become ranged dagger throws."
+   }
+  ]
+ }
+]

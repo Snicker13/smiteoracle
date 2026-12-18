@@ -1,0 +1,7 @@
+[
+  { "id": "solo", "name": "Solo", "short": "SOL", "description": "Side lane bruiser or tank who holds the long lane alone." },
+  { "id": "jungle", "name": "Jungle", "short": "JNG", "description": "Clears camps, ganks lanes and leads objective control." },
+  { "id": "mid", "name": "Mid", "short": "MID", "description": "Middle lane damage dealer focused on wave clear and rotations." },
+  { "id": "carry", "name": "Carry", "short": "ADC", "description": "Duo lane damage dealer who scales into the late game." },
+  { "id": "support", "name": "Support", "short": "SUP", "description": "Duo lane protector who provides vision, peel and engage." }
+]

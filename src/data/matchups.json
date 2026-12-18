@@ -1,0 +1,1025 @@
+[
+ {
+  "id": "bellona-any-solo-vs-thor-any-solo-lane",
+  "godId": "bellona",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Thor can teleport out of Bellona's range, but Scourge's disarm and block stacks win the trades he commits to.",
+  "abilitiesToWatch": [
+   "Mjolnir's Attunement",
+   "Tectonic Rift"
+  ],
+  "counterplay": "Hold Scourge until Thor commits with Mjolnir; build block stacks before the trade.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-solo-vs-bellona-any-solo-lane",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Thor's mobility lets him pick his trades, but extended fights favour Bellona's sustain and disarm.",
+  "abilitiesToWatch": [
+   "Scourge",
+   "Shield Bash"
+  ],
+  "counterplay": "Trade in short bursts and leave before Scourge healing turns the fight.",
+  "counterItems": [
+   "spirit-robe",
+   "pharaohs-curse"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-none-solo-vs-ymir-none-solo-lane",
+  "godId": "bellona",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Attack healing and block stacks outlast Ymir's modest damage; his stun is the main threat.",
+  "abilitiesToWatch": [
+   "Frost Breath",
+   "Ice Wall"
+  ],
+  "counterplay": "Bait Frost Breath before committing.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-solo-vs-bellona-any-solo-lane",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Bellona's sustain outlasts Ymir's low lane damage, and Scourge disarms his attacks.",
+  "abilitiesToWatch": [
+   "Scourge",
+   "Eagle's Rally"
+  ],
+  "counterplay": "Clear the wave and avoid long trades; wall her away when she dashes in.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-solo-vs-bellona-any-solo-lane",
+  "godId": "loki",
+  "aspectId": "agony",
+  "roleId": "solo",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Bellona's disarm and attack healing win the attack trades that Aspect of Agony relies on.",
+  "abilitiesToWatch": [
+   "Scourge",
+   "Shield Bash"
+  ],
+  "counterplay": "Blind her before she builds block stacks, then disengage.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-any-solo-vs-loki-agony-solo-lane",
+  "godId": "bellona",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "loki",
+  "opponentAspectId": "agony",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Without stealth Loki cannot dodge trades, and Scourge out-sustains him.",
+  "abilitiesToWatch": [
+   "Agonizing Visions"
+  ],
+  "counterplay": "Fight outside his visions to avoid the blind.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-thunderstruck-solo-vs-ymir-none-solo-lane",
+  "godId": "thor",
+  "aspectId": "thunderstruck",
+  "roleId": "solo",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Thor's teleport and flight cross Ice Wall, and Thunderstruck healing outlasts Ymir's damage.",
+  "abilitiesToWatch": [
+   "Frost Breath"
+  ],
+  "counterplay": "Do not channel Berserker Barrage inside Frost Breath range.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-solo-vs-thor-any-solo-lane",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Thor can teleport over walls and is immune to CC during Anvil of Dawn.",
+  "abilitiesToWatch": [
+   "Mjolnir's Attunement",
+   "Anvil of Dawn"
+  ],
+  "counterplay": "Save Frost Breath for after he lands; wall behind him, not in front.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-shattering-solo-vs-thor-any-solo-lane",
+  "godId": "ymir",
+  "aspectId": "shattering",
+  "roleId": "solo",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "The leap and ranged slams let Ymir trade back; too new to say more.",
+  "abilitiesToWatch": [
+   "Tectonic Rift"
+  ],
+  "counterplay": "Trade with ranged slams and avoid the stun wall.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-solo-vs-loki-agony-solo-lane",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "loki",
+  "opponentAspectId": "agony",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Two stuns and more mobility let Thor control trades against a Loki without stealth.",
+  "abilitiesToWatch": [
+   "Agonizing Visions"
+  ],
+  "counterplay": "Stun him out of Flurry Strike.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-solo-vs-thor-any-solo-lane",
+  "godId": "loki",
+  "aspectId": "agony",
+  "roleId": "solo",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Thor out-trades with two stuns and escapes with Mjolnir.",
+  "abilitiesToWatch": [
+   "Tectonic Rift",
+   "Anvil of Dawn"
+  ],
+  "counterplay": "Hold Assassinate to answer his landing.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-vs-neith-none-mid-lane",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "neith",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Both poke from long range through walls; Neith's root punishes Ra's lack of a dash, Ra out-clears her.",
+  "abilitiesToWatch": [
+   "Spirit Arrow",
+   "World Weaver"
+  ],
+  "counterplay": "Stand away from Weaves and clear from max range.",
+  "counterItems": [
+   "spirit-robe",
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-mid-vs-ra-none-mid-lane",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Ra out-clears her waves, but roots set up kills on an immobile target.",
+  "abilitiesToWatch": [
+   "Celestial Beam",
+   "Divine Light"
+  ],
+  "counterplay": "Do not face Ra during Divine Light; root him into your jungler.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-thor-any-jungle-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "strong-counter",
+  "explanation": "Thor's hard CC breaks stealth and his mobility answers Loki's ganks.",
+  "abilitiesToWatch": [
+   "Tectonic Rift",
+   "Anvil of Dawn"
+  ],
+  "counterplay": "Gank before he reaches level 5 and avoid fighting near walls.",
+  "counterItems": [
+   "spirit-robe",
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-jungle-vs-loki-none-jungle-jungle",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "jungle",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "favorable",
+  "explanation": "Hard CC breaks Loki's stealth, and two stuns lock him once he commits.",
+  "abilitiesToWatch": [
+   "Vanish",
+   "Assassinate"
+  ],
+  "counterplay": "Hold Tectonic Rift until Loki reveals himself.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-bellona-none-jungle-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "strong-counter",
+  "explanation": "Block stacks absorb Loki's attacks and Scourge disarms him.",
+  "abilitiesToWatch": [
+   "Scourge",
+   "Shield Bash"
+  ],
+  "counterplay": "Pick her off only when she has no block stacks.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-none-jungle-vs-loki-none-jungle-jungle",
+  "godId": "bellona",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "favorable",
+  "explanation": "Durability and the disarm survive Loki's burst.",
+  "abilitiesToWatch": [
+   "Assassinate",
+   "Flurry Strike"
+  ],
+  "counterplay": "Disarm him as soon as he lands.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-none-jungle-vs-bellona-none-jungle-jungle",
+  "godId": "thor",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "even",
+  "explanation": "Thor is faster to ganks, Bellona wins head-on fights.",
+  "abilitiesToWatch": [
+   "Scourge"
+  ],
+  "counterplay": "Avoid long fights; gank lanes she is not covering.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-none-jungle-vs-thor-any-jungle-jungle",
+  "godId": "bellona",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "even",
+  "explanation": "Bellona wins head-on, Thor out-rotates her.",
+  "abilitiesToWatch": [
+   "Anvil of Dawn"
+  ],
+  "counterplay": "Ward the paths Thor uses for flank Anvils.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-ra-none-mid-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "jungle",
+  "rating": "highly-favorable",
+  "explanation": "Ra has no dash, so a stealth approach plus Assassinate usually lands.",
+  "abilitiesToWatch": [
+   "Divine Light"
+  ],
+  "counterplay": "Approach from behind to avoid the blind; face away from Divine Light.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-vs-loki-none-jungle-jungle",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "strong-counter",
+  "explanation": "Without a dash Ra relies on Divine Light's slow and blind to survive Loki's dive.",
+  "abilitiesToWatch": [
+   "Vanish",
+   "Assassinate"
+  ],
+  "counterplay": "Face Loki when casting Divine Light; buy Purification or Blink for his ultimate.",
+  "counterItems": [
+   "spirit-robe",
+   "purification-beads",
+   "blink-rune"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-thermotherapy-support-vs-loki-none-jungle-jungle",
+  "godId": "ra",
+  "aspectId": "thermotherapy",
+  "roleId": "support",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "hard-counter",
+  "explanation": "A healer without hard CC is Loki's ideal target.",
+  "abilitiesToWatch": [
+   "Vanish",
+   "Assassinate"
+  ],
+  "counterplay": "Stay next to your tank; ward duo-lane entrances.",
+  "counterItems": [
+   "spirit-robe",
+   "phantom-shell"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-ra-thermotherapy-support-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "ra",
+  "opponentAspectId": "thermotherapy",
+  "opponentRoleId": "support",
+  "context": "jungle",
+  "rating": "highly-favorable",
+  "explanation": "The healing support has no hard CC to peel for herself.",
+  "abilitiesToWatch": [
+   "Celestial Beam"
+  ],
+  "counterplay": "Kill the healer first in skirmishes.",
+  "counterItems": [
+   "divine-ruin"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-vs-ymir-none-support-teamfight",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "support",
+  "context": "teamfight",
+  "rating": "strong-counter",
+  "explanation": "Ice Wall can cut Ra off from his team, and he has no dash to escape.",
+  "abilitiesToWatch": [
+   "Ice Wall",
+   "Frost Breath"
+  ],
+  "counterplay": "Stay behind your front line and keep Blink Rune for walls.",
+  "counterItems": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-support-vs-ra-any-mid-teamfight",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "ra",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "teamfight",
+  "rating": "favorable",
+  "explanation": "Walls isolate the immobile Ra in team fights.",
+  "abilitiesToWatch": [
+   "Searing Pain"
+  ],
+  "counterplay": "Wall him off from his team, then stun.",
+  "counterItems": [
+   "stone-of-binding"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-jungle-vs-ra-none-mid-teamfight",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "jungle",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "teamfight",
+  "rating": "highly-favorable",
+  "explanation": "Anvil of Dawn and Mjolnir reach Ra wherever he stands.",
+  "abilitiesToWatch": [
+   "Divine Light"
+  ],
+  "counterplay": "Land after Divine Light is used.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-vs-thor-any-jungle-teamfight",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "jungle",
+  "context": "teamfight",
+  "rating": "hard-counter",
+  "explanation": "Thor reaches the back line with two movement tools and two stuns.",
+  "abilitiesToWatch": [
+   "Anvil of Dawn",
+   "Tectonic Rift"
+  ],
+  "counterplay": "Keep Purification for the Anvil stun and stand behind your tank.",
+  "counterItems": [
+   "purification-beads",
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-vs-thor-any-jungle-teamfight",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "jungle",
+  "context": "teamfight",
+  "rating": "strong-counter",
+  "explanation": "Thor dives back lines; Back Flip is Neith's only escape.",
+  "abilitiesToWatch": [
+   "Anvil of Dawn",
+   "Mjolnir's Attunement"
+  ],
+  "counterplay": "Save Back Flip for after he lands.",
+  "counterItems": [
+   "spirit-robe",
+   "blink-rune"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-jungle-vs-neith-any-carry-teamfight",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "jungle",
+  "opponentGodId": "neith",
+  "opponentAspectId": "*",
+  "opponentRoleId": "carry",
+  "context": "teamfight",
+  "rating": "favorable",
+  "explanation": "Thor's mobility reaches Neith despite her root.",
+  "abilitiesToWatch": [
+   "Spirit Arrow",
+   "Back Flip"
+  ],
+  "counterplay": "Wait for Back Flip before committing Anvil.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-any-carry-vs-ymir-none-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "*",
+  "roleId": "carry",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Ice Wall can block Back Flip, and Frost Breath sets up kills.",
+  "abilitiesToWatch": [
+   "Ice Wall",
+   "Frost Breath"
+  ],
+  "counterplay": "Stay at max range and respect wall range.",
+  "counterItems": [
+   "spirit-robe",
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-support-vs-neith-any-carry-duo-lane",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "*",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "Walls trap the enemy Neith when she oversteps.",
+  "abilitiesToWatch": [
+   "Back Flip",
+   "Spirit Arrow"
+  ],
+  "counterplay": "Wall behind her, then stun.",
+  "counterItems": [
+   "stone-of-binding"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-vs-ra-thermotherapy-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "opponentGodId": "ra",
+  "opponentAspectId": "thermotherapy",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "The enemy healer has no hard CC, so roots go unanswered.",
+  "abilitiesToWatch": [
+   "Solar Blessing"
+  ],
+  "counterplay": "Root and focus the target receiving Solar Blessing.",
+  "counterItems": [
+   "divine-ruin"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-thermotherapy-support-vs-neith-any-carry-duo-lane",
+  "godId": "ra",
+  "aspectId": "thermotherapy",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "*",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Neith's roots punish a support with no hard CC.",
+  "abilitiesToWatch": [
+   "Spirit Arrow",
+   "World Weaver"
+  ],
+  "counterplay": "Keep your carry topped up and avoid Weaves.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-wind-carry-vs-bellona-vindication-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "wind",
+  "roleId": "carry",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "vindication",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Shared block stacks absorb basic attacks, which is where Aspect of Wind puts Neith's damage.",
+  "abilitiesToWatch": [
+   "Shield Bash",
+   "Scourge"
+  ],
+  "counterplay": "Make the enemy spend block stacks before trading.",
+  "counterItems": [
+   "the-executioner"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-vs-bellona-vindication-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "vindication",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "even",
+  "explanation": "Block stacks absorb her attacks, but roots still trade well.",
+  "abilitiesToWatch": [
+   "Shield Bash"
+  ],
+  "counterplay": "Root before attacking.",
+  "counterItems": [
+   "the-executioner"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-vindication-support-vs-neith-wind-carry-duo-lane",
+  "godId": "bellona",
+  "aspectId": "vindication",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "wind",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "Your block stacks blunt her attack-speed damage.",
+  "abilitiesToWatch": [
+   "World Weaver"
+  ],
+  "counterplay": "Keep block stacks up on your carry.",
+  "counterItems": [
+   "spectral-armor",
+   "pharaohs-curse"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-support-vs-neith-any-carry-duo-lane",
+  "godId": "loki",
+  "aspectId": "agony",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "*",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "Blinds blunt her basic attacks and Assassinate reaches her.",
+  "abilitiesToWatch": [
+   "Back Flip"
+  ],
+  "counterplay": "Assassinate after Back Flip.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-any-carry-vs-loki-agony-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "*",
+  "roleId": "carry",
+  "opponentGodId": "loki",
+  "opponentAspectId": "agony",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Blinds stop her attacks during trades.",
+  "abilitiesToWatch": [
+   "Agonizing Visions",
+   "Assassinate"
+  ],
+  "counterplay": "Leave the vision area; trade with abilities while blinded.",
+  "counterItems": [
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ }
+]

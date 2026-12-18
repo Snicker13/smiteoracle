@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-hash
+reports
+*.log
+.DS_Store
+*.tsbuildinfo

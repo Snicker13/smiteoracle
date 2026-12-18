@@ -1,0 +1,40 @@
+[
+  {
+    "id": "OB50", "name": "Protector of the Dead Update", "date": "2026-12-15",
+    "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_50", "officialUrl": null,
+    "summary": [
+      "Maman Brigitte joins as a Classic God; her Aspect of the Last Call arrives on 18 December.",
+      "Ymir gains the Aspect of Shattering, which reworks his kit around Frostbite damage.",
+      "Broad item tuning: several Intelligence and support items buffed, Sundering Echo and The Cosmic Horror nerfed, Totem of Death reworked."
+    ],
+    "newGods": ["maman-brigitte"], "newAspects": ["shattering", "last-call"],
+    "godChanges": {
+      "buffs": ["cu-chulainn", "ganesha", "hachiman", "ix-chel", "jormungandr", "kuzenbo", "mercury", "ne-zha", "nemesis", "princess-bari"],
+      "nerfs": ["bastet", "hel", "izanami", "loki", "nox", "sol", "thanatos"],
+      "other": ["aladdin", "chiron", "fenrir", "gilgamesh"]
+    },
+    "itemChanges": {
+      "buffs": ["bowl-drum", "damaru", "eye-of-the-storm", "book-of-thoth", "circes-hexstone", "death-metal", "doom-orb", "heartwood-charm", "lifebinder", "oracle-staff", "ragnaroks-wake", "scepter-of-dominion", "shield-splitter", "soul-locket"],
+      "nerfs": ["the-cosmic-horror", "sundering-echo"],
+      "other": ["totem-of-death", "bloodforge", "xibalban-effigy"]
+    }
+  },
+  { "id": "OB49", "name": "The Vigilant Update", "date": "2026-12-01", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_49", "officialUrl": null, "summary": null, "newGods": ["heimdallr"], "newAspects": [] },
+  { "id": "OB48", "name": "Sleeping Giant Update", "date": "2026-11-17", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_48", "officialUrl": null, "summary": null, "newGods": ["kumbhakarna"], "newAspects": [] },
+  { "id": "OB47", "name": "The Night Update", "date": "2026-11-03", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_47", "officialUrl": null, "summary": null, "newGods": ["nox"], "newAspects": [] },
+  {
+    "id": "OB46", "name": "King Kappa Update", "date": "2026-10-20",
+    "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_46", "officialUrl": null,
+    "summary": [
+      "Kuzenbo joins as a Classic God; his Aspect of Spirits followed on 23 October.",
+      "Aspect tuning for Chiron, Hachiman, Thor and Chronos.",
+      "Jungle role passive now gives less flat damage to monsters but adds ability damage against them."
+    ],
+    "newGods": ["kuzenbo"], "newAspects": ["spirits"],
+    "godChanges": { "buffs": ["hachiman"], "nerfs": ["thor", "chronos"], "other": ["chiron"] },
+    "itemChanges": { "buffs": [], "nerfs": [], "other": ["devourers-gauntlet", "sanguine-lash", "eye-of-the-storm", "eros-bow", "midgardian-mail", "alchemist-coat", "xibalban-effigy", "riptalon"] }
+  },
+  { "id": "OB45", "name": "Goddess Of Victory Update", "date": "2026-10-06", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_45", "officialUrl": null, "summary": null, "newGods": ["nike"], "newAspects": [] },
+  { "id": "OB44", "name": "Goddess of the Underworld Update", "date": "2026-09-22", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_44", "officialUrl": null, "summary": null, "newGods": ["hel"], "newAspects": [] },
+  { "id": "OB43", "name": "Lord Of the Eight Banners Update", "date": "2026-09-08", "url": "https://wiki.smite2.com/w/SMITE_2_Open_Beta_43", "officialUrl": null, "summary": null, "newGods": ["hachiman"], "newAspects": [] }
+]

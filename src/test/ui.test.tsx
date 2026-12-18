@@ -1,0 +1,157 @@
+import { act, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { currentLocation, renderAt } from './render';
+
+const pillar = (name: RegExp) => screen.getByRole('button', { name });
+
+describe('god detail page', () => {
+  it('restores god, aspect, role and tab from a shared URL', async () => {
+    renderAt('/gods/neith?aspect=wind&role=carry&tab=builds');
+    expect(screen.getByRole('radio', { name: 'Aspect of Wind' })).toHaveAttribute('aria-checked', 'true');
+    expect(pillar(/^Carry:/)).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('tab', { name: 'Builds' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('heading', { name: 'Attack speed' })).toBeInTheDocument();
+  });
+
+  it('changes builds when the role changes', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?role=jungle&tab=builds');
+    expect(screen.getByRole('heading', { name: 'Burst ganker' })).toBeInTheDocument();
+    await user.click(pillar(/^Solo:/));
+    expect(screen.queryByRole('heading', { name: 'Burst ganker' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bruiser' })).toBeInTheDocument();
+    expect(currentLocation).toContain('role=solo');
+  });
+
+  it('changes matchups when the role changes', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?role=jungle&tab=matchups');
+    const counters = screen.getByRole('region', { name: 'Strong against' });
+    expect(within(counters).getByText('Loki')).toBeInTheDocument();
+    await user.click(pillar(/^Solo:/));
+    expect(within(screen.getByRole('region', { name: 'Strong against' })).getByText('Loki')).toBeInTheDocument();
+    expect(screen.getByText(/Two stuns and more mobility let Thor control trades/)).toBeInTheDocument();
+  });
+
+  it('updates role viability and builds when the aspect changes, moving off an unsupported role', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/ra?role=mid&tab=builds');
+    expect(pillar(/^Support: Situational/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Intelligence burst' })).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
+    expect(pillar(/^Support: Strong/)).toHaveAttribute('aria-pressed', 'true');
+    expect(pillar(/^Mid: Off-meta/)).toBeInTheDocument();
+    expect(screen.getByText(/Mid is rated "Off-meta" with Aspect of Thermotherapy/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Healer' })).toBeInTheDocument();
+    expect(currentLocation).toContain('aspect=thermotherapy');
+    await user.click(screen.getByRole('button', { name: 'Show Mid anyway' }));
+    expect(pillar(/^Mid:/)).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/No build: rated off-meta/)).toBeInTheDocument();
+  });
+
+  it('keeps the role when it is viable with the new aspect', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?role=jungle');
+    await user.click(screen.getByRole('radio', { name: 'Aspect of Thunderstruck' }));
+    expect(pillar(/^Jungle:/)).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByText(/is shown instead/)).not.toBeInTheDocument();
+  });
+
+  it('warns on unsupported configurations instead of inventing builds', () => {
+    renderAt('/gods/ra?role=jungle&tab=builds');
+    expect(screen.getAllByText(/Not recommended/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/No competitive build is offered/)).toBeInTheDocument();
+    expect(screen.getByText(/No build: rated not recommended/)).toBeInTheDocument();
+  });
+
+  it('shows insufficient data for gods without a reviewed guide and never shows percentages', () => {
+    const { container } = renderAt('/gods/zeus');
+    expect(screen.getAllByRole('button', { name: /Insufficient data/ })).toHaveLength(5);
+    expect(screen.getByText(/No editorial assessment exists/)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/win rate \d/i);
+  });
+
+  it('shows a not-found page for unknown gods', () => {
+    renderAt('/gods/not-a-god');
+    expect(screen.getByRole('heading', { name: 'Nothing here' })).toBeInTheDocument();
+  });
+});
+
+describe('roster', () => {
+  it('filters by role including aspect-only configurations', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods');
+    await user.click(screen.getByRole('button', { name: 'Support' }));
+    expect(screen.getByText('with Aspect of Agony')).toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'Count aspect-only roles' }));
+    expect(screen.queryByText('with Aspect of Agony')).not.toBeInTheDocument();
+  });
+
+  it('searches instantly', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods');
+    await user.type(screen.getByRole('searchbox', { name: 'Search gods' }), 'ymir');
+    expect(screen.getByText(/1 of 98 gods/)).toBeInTheDocument();
+  });
+
+  it('stores favorites in localStorage', async () => {
+    const user = userEvent.setup();
+    localStorage.clear();
+    renderAt('/gods?q=loki');
+    await user.click(screen.getByRole('button', { name: 'Add Loki to favorites' }));
+    expect(JSON.parse(localStorage.getItem('smiteforge:favorites')!)).toEqual(['loki']);
+  });
+});
+
+describe('secondary pages', () => {
+  it('renders tier lists per role with aspect configurations as separate entries', async () => {
+    renderAt('/tier-lists?role=support&aspect=with');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Tier lists' })).toBeInTheDocument());
+    expect(screen.getByText('Aspect of Thermotherapy')).toBeInTheDocument();
+    expect(screen.queryByText('No Aspect')).not.toBeInTheDocument();
+  });
+
+  it('renders the item database and patch notes', async () => {
+    renderAt('/items');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Items' })).toBeInTheDocument());
+    expect(screen.getAllByText('Book of Thoth').length).toBeGreaterThan(0);
+    await act(async () => {});
+  });
+
+  it('restores a team from the URL', async () => {
+    renderAt('/team-builder?solo=bellona:none&support=ymir:none');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Analysis' })).toBeInTheDocument());
+    expect(screen.getByText('2 / 5')).toBeInTheDocument();
+  });
+});
+
+describe('navigation', () => {
+  it('moves between pages from a god page without crashing', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/ra?role=mid');
+    await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
+    for (const name of ['Builds', 'Tier lists', 'Counter picks', 'Compare', 'Team builder', 'Items', 'Patch notes', 'Gods', 'Home']) {
+      await user.click(within(nav).getByRole('link', { name }));
+      await waitFor(() => expect(screen.queryByText('This page failed to load')).not.toBeInTheDocument());
+      await waitFor(() => expect(screen.queryByRole('status', { name: '' })?.textContent ?? '').not.toBe('Loading…'));
+    }
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/One god/);
+  });
+});
+
+describe('official images', () => {
+  it('shows wiki god and item icons, falling back to generated art when one fails', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    renderAt('/gods/neith?role=carry&tab=builds');
+    const portrait = screen.getByRole('img', { name: 'Neith' });
+    expect(portrait).toHaveAttribute('src', expect.stringMatching(/^https:\/\/wiki\.smite2\.com\/images\/T_Neith/));
+    const qin = screen.getAllByRole('button', { name: "Qin's Blade" })[0].querySelector('img')!;
+    expect(qin.getAttribute('src')).toContain('wiki.smite2.com/images/');
+    fireEvent.error(portrait);
+    expect(screen.getByRole('img', { name: 'Neith emblem' })).toBeInTheDocument();
+    fireEvent.error(qin);
+    expect(screen.getAllByRole('button', { name: "Qin's Blade" })[0].querySelector('svg')).not.toBeNull();
+  });
+});

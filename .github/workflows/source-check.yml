@@ -1,0 +1,42 @@
+# Weekly check for new SMITE 2 patches. Never edits data: it uploads a report and,
+# when a new patch appears, opens an issue so a maintainer reviews builds and matchups.
+# Public repositories get free GitHub-hosted minutes; one short run a week stays far
+# inside private-repository free quotas too.
+name: Source check
+on:
+  schedule:
+    - cron: '17 6 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: check
+        run: |
+          set +e
+          npm run --silent check-sources
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-check
+          path: reports/source-check.md
+      - if: steps.check.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue list --label patch-review --state open --json number --jq 'length' | grep -q '^0$' || exit 0
+          gh label create patch-review --color D9B45A --force
+          gh issue create --title "New SMITE 2 patch: review data" --label patch-review --body-file reports/source-check.md
+      - if: steps.check.outputs.code == '1'
+        run: echo "::error::Data validation failed, see report" && exit 1

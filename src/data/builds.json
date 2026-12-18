@@ -1,0 +1,1298 @@
+[
+ {
+  "id": "ra-none-mid-burst",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Intelligence burst",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "chronos-pendant",
+   "obsidian-shard",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [
+   {
+    "itemId": "divine-ruin",
+    "replaces": "chronos-pendant",
+    "when": "Enemy team has heavy healing: buy it second instead of later."
+   },
+   {
+    "itemId": "spirit-robe",
+    "replaces": "divine-ruin",
+    "when": "You are focused by divers with hard CC."
+   }
+  ],
+  "itemNotes": {
+   "book-of-thoth": "Mana and stacking Intelligence fuel early beam spam.",
+   "soul-reaver": "Health-based damage on each god's first ability hit suits Searing Pain picks.",
+   "chronos-pendant": "Cooldown rate means more Celestial Beams per fight.",
+   "obsidian-shard": "Penetration once enemies buy Magical Protection.",
+   "rod-of-tahuti": "Multiplies item Intelligence late.",
+   "divine-ruin": "Anti-heal slot."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Celestial Beam for wave clear; take Divine Light early for self-peel."
+  },
+  "phases": {
+   "early": "Clear with Celestial Beam and keep distance; Divine Light answers early jungle ganks.",
+   "mid": "Rotate with Searing Pain to side lanes and secure objectives with poke.",
+   "late": "Stay behind the front line and sweep fights with beams through walls.",
+   "powerSpikes": [
+    "Book of Thoth evolved",
+    "Ultimate at level 5",
+    "Third item"
+   ]
+  },
+  "summary": "Editorial draft for wall-piercing poke Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-antiheal",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Early anti-heal",
+  "archetype": "anti-heal",
+  "isRecommended": false,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "book-of-thoth",
+   "divine-ruin",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "divine-ruin": "Bought second against sustain-heavy teams."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Same order as the main build."
+  },
+  "phases": {
+   "early": "Same as the main build.",
+   "mid": "Apply anti-heal with your first beam in every fight.",
+   "late": "Unchanged.",
+   "powerSpikes": [
+    "Divine Ruin completed"
+   ]
+  },
+  "summary": "Alternative for teams with strong healing.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-thermotherapy-support-heal",
+  "godId": "ra",
+  "aspectId": "thermotherapy",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "stone-of-binding"
+  ],
+  "situational": [
+   {
+    "itemId": "spectral-armor",
+    "replaces": "stone-of-binding",
+    "when": "Enemy carry builds critical strikes."
+   }
+  ],
+  "itemNotes": {
+   "rod-of-asclepius": "Extra healing on allies who are missing Health.",
+   "lifebinder": "More healing and an extra heal-and-shield through its active.",
+   "gauntlet-of-thebes": "Health for a support that stays in fights.",
+   "spirit-robe": "Survive the divers who will target you.",
+   "pharaohs-curse": "Active slows attack speed of enemies diving your carry."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Solar Blessing first: it carries most of the healing."
+  },
+  "phases": {
+   "early": "Attach Solar Blessing to your carry during trades and ward the duo lane.",
+   "mid": "Speed up rotations with Celestial Beam and keep vision on objectives.",
+   "late": "Save Searing Pain to heal the whole team mid-fight.",
+   "powerSpikes": [
+    "Rod of Asclepius",
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft: maximise ally healing.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-support-tank",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Front-line tank",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [
+   {
+    "itemId": "breastplate-of-valor",
+    "replaces": "spectral-armor",
+    "when": "You need more cooldown rate for walls and stuns."
+   }
+  ],
+  "itemNotes": {
+   "stone-of-binding": "Frost Breath stun lowers enemy Protections for your team.",
+   "spirit-robe": "Protections also lengthen Frost Breath stun.",
+   "mystical-mail": "Damage while channelling Shards of Ice."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Frost Breath scales with Protections; walls are utility."
+  },
+  "phases": {
+   "early": "Zone the enemy duo with Ice Wall and threaten Frost Breath on overextensions.",
+   "mid": "Roam with your jungler; walls make ganks hard to escape.",
+   "late": "Wall the enemy back line off and channel the ultimate in the middle.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Stone of Binding",
+    "Spirit Robe"
+   ]
+  },
+  "summary": "Editorial draft for zone-and-peel support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-solo-bruiser",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Protective solo",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "gladiators-shield": "Adds ability damage from Protections.",
+   "breastplate-of-valor": "Cooldown rate for more walls and stuns."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "firstLevels": [
+    "2",
+    "3",
+    "1"
+   ],
+   "note": "Glacial Strike for wave clear early."
+  },
+  "phases": {
+   "early": "Clear with Glacial Strike, trade with Frost Breath when the enemy steps up.",
+   "mid": "Join fights through Ice Wall leaps.",
+   "late": "Front-line and peel.",
+   "powerSpikes": [
+    "Warrior's Axe heal online",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for a durable Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-shattering-solo-draft",
+  "godId": "ymir",
+  "aspectId": "shattering",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Frostbite duelist (draft)",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "gladiators-shield",
+   "breastplate-of-valor",
+   "mystical-mail",
+   "spirit-robe",
+   "spectral-armor",
+   "stone-of-binding"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "gladiators-shield": "Protection-based bonus damage on ability casts.",
+   "mystical-mail": "Constant damage while you stick to Frostbitten targets.",
+   "breastplate-of-valor": "Cooldown rate for more ability casts."
+  },
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Ranged ice slams (2) are the main trade tool with this aspect."
+  },
+  "phases": {
+   "early": "Poke with ranged slams and look for Frostbite trades.",
+   "mid": "Duel side lanes.",
+   "late": "Front-line with slows.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Very early draft for an aspect released on 15 Dec 2026. Uses Protection items because Ymir's scaling with this aspect has not been reviewed.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-crit",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical strikes",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [
+   {
+    "itemId": "bloodforge",
+    "replaces": "titans-bane",
+    "when": "You need a shield to survive dives."
+   }
+  ],
+  "itemNotes": {
+   "devourers-gauntlet": "Stacking Strength and lifesteal from farming.",
+   "the-executioner": "Shreds Protections of front-liners.",
+   "qins-blade": "Health-based on-hit damage.",
+   "deathbringer": "Critical damage spike."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Spirit Arrow for roots; Unravel for clear and sustain."
+  },
+  "phases": {
+   "early": "Last-hit with Gilded Arrow marks and root enemies who step up.",
+   "mid": "Use World Weaver to join side-lane fights.",
+   "late": "Attack from max range and keep Back Flip for divers.",
+   "powerSpikes": [
+    "Devourer's Gauntlet stacked",
+    "Deathbringer"
+   ]
+  },
+  "summary": "Editorial draft for basic-attack Neith.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-onhit",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "On-hit",
+  "archetype": "on-hit",
+  "isRecommended": false,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "qins-blade",
+   "odysseus-bow",
+   "the-executioner",
+   "titans-bane",
+   "bloodforge"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "odysseus-bow": "Chain lightning helps clear waves."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Same order as the main build."
+  },
+  "phases": {
+   "early": "Same as the main build.",
+   "mid": "Push waves faster with Odysseus' Bow.",
+   "late": "Same as the main build.",
+   "powerSpikes": [
+    "Odysseus' Bow"
+   ]
+  },
+  "summary": "Alternative without critical items.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-mid-ability",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Ability damage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bluestone-pendant",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "the-crusher",
+   "heartseeker",
+   "titans-bane",
+   "bloodforge"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "jotunns-revenge": "Cooldowns refresh after takedowns.",
+   "heartseeker": "Max-Health damage on ability hits."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Spirit Arrow max for range and roots."
+  },
+  "phases": {
+   "early": "Clear with Unravel and Spirit Arrow.",
+   "mid": "Pressure side lanes with World Weaver.",
+   "late": "Root targets for your team.",
+   "powerSpikes": [
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft for ability-focused Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-wind-carry-attackspeed",
+  "godId": "neith",
+  "aspectId": "wind",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Attack speed",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "qins-blade",
+   "the-executioner",
+   "odysseus-bow",
+   "deathbringer",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "qins-blade": "High attack speed multiplies its on-hit damage.",
+   "odysseus-bow": "More procs with Wind stacks."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Unravel creates Weaves to stack the buff quickly."
+  },
+  "phases": {
+   "early": "Keep stacks up while farming.",
+   "mid": "Fire World Weaver before fights to refill stacks.",
+   "late": "Attack inside the 15s window.",
+   "powerSpikes": [
+    "Six Wind stacks plus Qin's Blade"
+   ]
+  },
+  "summary": "Editorial draft for Aspect of Wind.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-assassin",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [
+   {
+    "itemId": "arondight",
+    "replaces": "the-crusher",
+    "when": "Enemies split up and you need vision for picks."
+   }
+  ],
+  "itemNotes": {
+   "hydras-lament": "Empowered attack after every ability.",
+   "jotunns-revenge": "Cooldowns refresh after takedowns.",
+   "bloodforge": "Shield after diving."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Vanish first for early invades."
+  },
+  "phases": {
+   "early": "Clear quickly and gank from stealth at level 5.",
+   "mid": "Pick off rotating mids and supports.",
+   "late": "Wait for key cooldowns before diving.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft for stealth Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-support-tank",
+  "godId": "loki",
+  "aspectId": "agony",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Protective diver",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "breastplate-of-valor",
+   "spirit-robe",
+   "pharaohs-curse",
+   "mystical-mail",
+   "stone-of-binding"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "gauntlet-of-thebes": "Health boosts Behind You damage with this aspect.",
+   "breastplate-of-valor": "More Agonizing Visions casts."
+  },
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Agonizing Visions protects allies and slows enemies."
+  },
+  "phases": {
+   "early": "Shield your carry during trades.",
+   "mid": "Roam with Assassinate.",
+   "late": "Blind enemy carries and protect your back line.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Two tank items"
+   ]
+  },
+  "summary": "Editorial draft for Aspect of Agony support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-agony-solo-bruiser",
+  "godId": "loki",
+  "aspectId": "agony",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Health bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "hydras-lament",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "gladiators-shield": "Protections also add ability damage."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "firstLevels": [
+    "3",
+    "2",
+    "1"
+   ],
+   "note": "Flurry Strike for clear and trades."
+  },
+  "phases": {
+   "early": "Win attack trades with blinds.",
+   "mid": "Rotate with Assassinate.",
+   "late": "Front-line diver.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-none-solo-bruiser",
+  "godId": "bellona",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "hydras-lament",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [
+   {
+    "itemId": "pharaohs-curse",
+    "replaces": "spectral-armor",
+    "when": "The enemy relies on shields or attack speed."
+   }
+  ],
+  "itemNotes": {
+   "breastplate-of-valor": "Cooldown rate for weapon swapping.",
+   "gladiators-shield": "Ability damage from Protections.",
+   "hydras-lament": "Empowered attacks after weapon swaps."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Scourge for sustain and disarm, Shield Bash for blocks."
+  },
+  "phases": {
+   "early": "Trade with block stacks; disarm attackers.",
+   "mid": "Teleport or rotate to plant the flag at objectives.",
+   "late": "Front-line and peel with disarm.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Solo Bellona.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-none-jungle-bruiser",
+  "godId": "bellona",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Jungle bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "jotunns-revenge": "Takedowns refresh the flag."
+  },
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Bludgeon for camp clear."
+  },
+  "phases": {
+   "early": "Clear with Bludgeon area attacks.",
+   "mid": "Gank with Shield Bash and the flag stun.",
+   "late": "Front-line and disarm carries.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-vindication-support",
+  "godId": "bellona",
+  "aspectId": "vindication",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Shared blocks",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor",
+   "mystical-mail",
+   "stone-of-binding"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "spectral-armor": "Pairs with shared block stacks against attack-based carries."
+  },
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Shield Bash spreads block stacks to allies."
+  },
+  "phases": {
+   "early": "Stay within 6m of your carry so blocks and healing reach them.",
+   "mid": "Engage with Eagle's Rally.",
+   "late": "Peel with disarm.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft for Aspect of Vindication.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-vindication-solo",
+  "godId": "bellona",
+  "aspectId": "vindication",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Team bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor",
+   "stone-of-binding"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Shield Bash then Scourge."
+  },
+  "phases": {
+   "early": "Trade with block stacks.",
+   "mid": "Group for objectives.",
+   "late": "Share healing in fights.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-none-jungle-burst",
+  "godId": "thor",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Burst ganker",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "arondight",
+   "heartseeker",
+   "titans-bane",
+   "bloodforge"
+  ],
+  "situational": [
+   {
+    "itemId": "spirit-robe",
+    "replaces": "bloodforge",
+    "when": "You keep dying after diving."
+   }
+  ],
+  "itemNotes": {
+   "arondight": "Reveals and speeds up for ganks.",
+   "jotunns-revenge": "More Anvils after takedowns."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Mjolnir first for clear and mobility."
+  },
+  "phases": {
+   "early": "Full clear, gank at level 5 with Anvil of Dawn.",
+   "mid": "Use Tectonic Rift to trap targets for lanes.",
+   "late": "Dive back lines after key CC is used.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Arondight"
+   ]
+  },
+  "summary": "Editorial draft for burst Jungle Thor.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-none-solo-bruiser",
+  "godId": "thor",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "hydras-lament",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Berserker Barrage for wave clear."
+  },
+  "phases": {
+   "early": "Clear with Barrage, trade with Mjolnir.",
+   "mid": "Rotate with Anvil.",
+   "late": "Front-line.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-thunderstruck-solo-tank",
+  "godId": "thor",
+  "aspectId": "thunderstruck",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Thunderstruck tank",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "spectral-armor",
+   "mystical-mail",
+   "stone-of-binding"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "stone-of-binding": "Two stuns shred enemy Protections.",
+   "mystical-mail": "Damage while proccing Thunderstruck."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "firstLevels": [
+    "3",
+    "2",
+    "1"
+   ],
+   "note": "Barrage procs Thunderstruck most often."
+  },
+  "phases": {
+   "early": "Proc Thunderstruck three times per trade to heal.",
+   "mid": "Group with stuns.",
+   "late": "Front-line and trap with Tectonic Rift.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Aspect of Thunderstruck.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-thunderstruck-jungle",
+  "godId": "thor",
+  "aspectId": "thunderstruck",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Durable ganker",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Mjolnir for early mobility."
+  },
+  "phases": {
+   "early": "Clear and gank with stuns.",
+   "mid": "Secure objectives with sustain.",
+   "late": "Front-line diver.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ }
+]
