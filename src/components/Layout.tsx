@@ -18,12 +18,12 @@ export const NAV = [
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="SmiteForge home">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="SmiteOracle home">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 6 54 19v26L32 58 10 45V19z" fill="#0d1426" stroke="#d9b45a" strokeWidth="3" />
         <path d="M23 41l9-20 9 20M26.5 34h11" fill="none" stroke="#f0d28a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-display text-xl tracking-wide text-parchment">SmiteForge</span>
+      <span className="font-display text-xl tracking-wide text-parchment">SmiteOracle</span>
     </Link>
   );
 }

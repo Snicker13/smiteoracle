@@ -45,15 +45,8 @@ export function HomePage() {
 
   return (
     <div className="space-y-14">
-      <section className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <h1 className="font-display text-5xl leading-[1.05] text-parchment sm:text-6xl lg:text-7xl">
-            One god,<br />five roles,<br />every aspect.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist">
-            Pick a god and see how it fares in Solo, Jungle, Mid, Carry and Support, with and without its aspects. Each setup gets its own build, ability order and counters.
-          </p>
-        </div>
+      <h1 className="sr-only">SmiteOracle: SMITE 2 roles, builds and counters</h1>
+      <section aria-label="Dataset">
         <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-rim bg-rim text-center">
           {[
             [dataset.gods.length, 'playable gods'],

@@ -137,7 +137,7 @@ describe('navigation', () => {
       await waitFor(() => expect(screen.queryByText('This page failed to load')).not.toBeInTheDocument());
       await waitFor(() => expect(screen.queryByRole('status', { name: '' })?.textContent ?? '').not.toBe('Loading…'));
     }
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/One god/);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/SmiteOracle/);
   });
 });
 
