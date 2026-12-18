@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { currentLocation, renderAt } from './render';
+import { withUnratedGod } from './fixtures';
 
 const pillar = (name: RegExp) => screen.getByRole('button', { name });
 
@@ -66,7 +67,7 @@ describe('god detail page', () => {
   });
 
   it('shows insufficient data for gods without a reviewed guide and never shows percentages', () => {
-    const { container } = renderAt('/gods/agni');
+    const { container } = renderAt('/gods/agni', withUnratedGod('agni'));
     expect(screen.getAllByRole('button', { name: /Insufficient data/ })).toHaveLength(5);
     expect(screen.getByText(/No editorial assessment exists/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /SmiteSource/ })).toHaveAttribute('href', 'https://smitesource.com/god/agni');

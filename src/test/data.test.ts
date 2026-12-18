@@ -9,6 +9,7 @@ import { recommendPicks, analyzeTeam } from '../lib/analysis';
 import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
 import type { Dataset } from '../types/data';
+import { withUnratedGod } from './fixtures';
 
 const ds = createDataSource(localDataset);
 const clone = (): Dataset => JSON.parse(JSON.stringify(localDataset));
@@ -140,7 +141,7 @@ describe('build math', () => {
 
 describe('counter picks and team analysis', () => {
   it('explains every score and discloses missing matchup data', () => {
-    const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'ra', roleId: 'mid' }, { godId: 'agni' }], allies: [], includeAspects: true });
+    const recs = recommendPicks(createDataSource(withUnratedGod('agni')), { role: 'jungle', enemies: [{ godId: 'ra', roleId: 'mid' }, { godId: 'agni' }], allies: [], includeAspects: true });
     const loki = recs.find((r) => r.godId === 'loki' && r.aspectId === 'none')!;
     expect(loki.reasons.some((r) => r.startsWith('Highly favorable vs Ra'))).toBe(true);
     expect(loki.missing).toContain('Agni');
@@ -150,7 +151,7 @@ describe('counter picks and team analysis', () => {
     expect(recs.some((r) => r.godId === 'thor')).toBe(false);
   });
   it('analyses role coverage and damage mix', () => {
-    const a = analyzeTeam(ds, [
+    const a = analyzeTeam(createDataSource(withUnratedGod('agni')), [
       { roleId: 'solo', godId: 'bellona', aspectId: 'none' },
       { roleId: 'jungle', godId: 'thor', aspectId: 'none' },
       { roleId: 'mid', godId: 'ra', aspectId: 'none' },
