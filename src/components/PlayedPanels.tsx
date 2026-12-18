@@ -153,12 +153,47 @@ function PickWithAlts({ label, picks, total }: { label: string; picks: PlayedPic
   );
 }
 
-const POTIONS = ['health-potion', 'mana-potion', 'multi-potion'];
+/** Conquest starting gold, from the official SMITE 2 update notes (Closed Alpha 1: raised from 750 to 1250). */
+export const STARTING_GOLD = 1250;
 
-/** What to buy at the start: starter, relic, curio and potions. */
-function StartLoadout({ sb }: { sb: PlayedStarterBuild }) {
+function Opening({ title, when, ids, starterCost }: { title: string; when: string; ids: string[]; starterCost: number }) {
+  const ds = useData();
+  const items = ids.map((id) => ds.item(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const spent = starterCost + items.reduce((a, i) => a + (i.cost ?? 0), 0);
+  const counts = new Map<string, number>();
+  for (const i of items) counts.set(i.id, (counts.get(i.id) ?? 0) + 1);
+  return (
+    <div className="rounded border border-rim/70 p-3">
+      <p className="font-cond text-[1.05rem] text-parchment">{title}</p>
+      <div className="mt-2 flex flex-wrap items-end gap-3">
+        {[...counts.entries()].map(([id, n]) => {
+          const it = ds.item(id)!;
+          return (
+            <span key={id} className="flex flex-col items-center gap-0.5">
+              <ItemIcon item={it} size={36} />
+              <span className="num text-xs text-mist">{n > 1 ? `${n}× ` : ''}{it.name}</span>
+            </span>
+          );
+        })}
+      </div>
+      <p className="num mt-2 text-xs text-fog">Starter {starterCost} + {spent - starterCost} = {spent} of {STARTING_GOLD} gold{STARTING_GOLD - spent > 0 ? `, ${STARTING_GOLD - spent} left for your next part` : ''}.</p>
+      <p className="mt-1 text-sm text-mist">{when}</p>
+    </div>
+  );
+}
+
+/** What to buy at the start: starter, relic, curio, and an opening with real prices. */
+function StartLoadout({ sb, godId, roleId }: { sb: PlayedStarterBuild; godId: string; roleId: RoleId }) {
   const ds = useData();
   const starter = sb.starter.itemId ? ds.item(sb.starter.itemId) : undefined;
+  const starterCost = starter?.cost ?? 600;
+  const left = STARTING_GOLD - starterCost;
+  const magical = ds.god(godId)?.damageType === 'magical';
+  const first = sb.slots[0]?.picks[0];
+  const part = first?.parts?.map((p) => (p.itemId ? ds.item(p.itemId) : undefined)).find((it) => it && (it.cost ?? 9999) + 150 <= left);
+  const potionsA = magical ? ['health-potion', 'mana-potion', 'multi-potion'] : ['health-potion', 'health-potion', 'multi-potion'];
+  const potionsB = magical ? ['mana-potion', 'multi-potion'] : ['multi-potion', 'multi-potion'];
+  const sustainRole = roleId === 'solo' || roleId === 'support';
   return (
     <section className="rounded border border-rim p-4" aria-label="Start of the game">
       <h4 className="font-cond text-lg text-gold-soft">Start of the game</h4>
@@ -170,17 +205,32 @@ function StartLoadout({ sb }: { sb: PlayedStarterBuild }) {
             <p className="font-cond text-[1.05rem] leading-tight">{sb.starter.name}{starter?.cost ? <span className="num text-xs text-fog"> {starter.cost} gold</span> : null}</p>
           </div>
         </div>
-        <PickWithAlts label="Relic" picks={sb.relics} total={sb.builds} />
-        <PickWithAlts label="Curio" picks={sb.curios ?? []} total={sb.builds} />
+        <PickWithAlts label="Relic (free)" picks={sb.relics} total={sb.builds} />
+        <PickWithAlts label="Curio (free)" picks={sb.curios ?? []} total={sb.builds} />
         <div>
-          <p className="label">Potions</p>
-          <div className="mt-1 flex gap-2">
-            {POTIONS.map((id) => { const it = ds.item(id); return it ? <ItemIcon key={id} item={it} size={36} /> : null; })}
+          <p className="label">With the {left} gold left, pick one opening</p>
+          <div className="mt-2 grid gap-2">
+            {part && (
+              <Opening
+                title={`${sustainRole ? 'Option' : 'Recommended'}: early power`}
+                ids={[part.id, ...potionsA]}
+                starterCost={starterCost}
+                when={`${part.name} starts your first item, ${first!.name}. Better if you ${roleId === 'jungle' ? 'clear camps and gank early' : 'want to win early trades'}.`}
+              />
+            )}
+            <Opening
+              title={`${sustainRole || !part ? 'Recommended' : 'Option'}: lane sustain`}
+              ids={['health-chalice', ...potionsB]}
+              starterCost={starterCost}
+              when="The Chalice heals like 3 Health Potions and refills every time you go back to base, so it pays for itself after a few trips. Better for long lanes with lots of poke."
+            />
           </div>
-          <p className="mt-1 text-sm text-mist">Spend the gold left after your starter on potions (50 gold each, up to 3 of each): Health Potions for lane sustain, a Mana Potion if you run low on mana, Multi Potions for a bit of both.</p>
         </div>
       </div>
-      <p className="mt-3 text-xs text-fog">Starter, relic and curio: what players with this starter took. Potions are a general tip; match data doesn&apos;t record them.</p>
+      <p className="mt-3 text-xs text-fog">
+        Starter, relic and curio: what players with this starter took. The openings are SmiteOracle&apos;s suggestion with real prices ({STARTING_GOLD} starting gold per the official update notes); match data doesn&apos;t record the first purchase.
+        {magical ? ' Mana Potion included because magical gods tend to run low on mana in lane.' : ''}
+      </p>
     </section>
   );
 }
@@ -233,7 +283,7 @@ function StarterBuildView({ sb, tier, godId, aspectId, roleId }: { sb: PlayedSta
         {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
       </p>
       <div className="grid gap-3 md:grid-cols-2">
-        <StartLoadout sb={sb} />
+        <StartLoadout sb={sb} godId={godId} roleId={roleId} />
         <SkillOrder godId={godId} aspectId={aspectId} roleId={roleId} />
       </div>
       <div>

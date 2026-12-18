@@ -244,8 +244,14 @@ describe('played builds (smitebrain)', () => {
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const start = await screen.findByRole('region', { name: 'Start of the game' });
     expect(within(start).getByText('Starter')).toBeInTheDocument();
-    expect(within(start).getByText('Relic')).toBeInTheDocument();
-    expect(within(start).getByRole('button', { name: 'Health Potion' })).toBeInTheDocument();
+    expect(within(start).getByText('Relic (free)')).toBeInTheDocument();
+    // Bluestone Pendant costs 600, so 650 is left: Shield (300) + 2 Health + 1 Multi, or Chalice (400) + 2 Multi
+    expect(within(start).getByText(/With the 650 gold left/)).toBeInTheDocument();
+    expect(within(start).getByRole('button', { name: 'Shield' })).toBeInTheDocument();
+    expect(within(start).getByText(/Starter 600 \+ 450 = 1050 of 1250 gold, 200 left/)).toBeInTheDocument();
+    expect(within(start).getByRole('button', { name: 'Health Chalice' })).toBeInTheDocument();
+    expect(within(start).getByText(/Starter 600 \+ 500 = 1100 of 1250 gold, 150 left/)).toBeInTheDocument();
+    expect(within(start).getByText(/Recommended: lane sustain/)).toBeInTheDocument(); // solo: sustain is the default pick
     const skills = screen.getByRole('region', { name: 'Skill order' });
     expect(within(skills).getByText(/Levels 1–3:/)).toBeInTheDocument();
     expect(within(skills).getByText(/Fatal Strike/)).toBeInTheDocument();

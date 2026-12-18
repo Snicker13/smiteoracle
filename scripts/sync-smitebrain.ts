@@ -54,7 +54,20 @@ async function main() {
   const items = new Set(readJson<{ id: string }[]>('items.json').map((i) => i.id));
   const aspects = readJson<{ id: string; godId: string; name: string }[]>('aspects.json');
 
-  const sbItems = (await get<{ data: { id: string; slug: string; upgradeOf?: string | null; stats?: { stat: string }[] | null; keywords?: string[] | null; type?: string }[] }>('/items')).data;
+  const sbItems = (await get<{ data: { id: string; slug: string; upgradeOf?: string | null; stats?: { stat: string }[] | null; keywords?: string[] | null; type?: string; tier?: number | null; buildsFrom?: string[] | null }[] }>('/items')).data;
+  const sbById = new Map(sbItems.map((x) => [x.id, x]));
+  /** Tier-1 parts an item is built from (through tier 2), in recipe order. */
+  const tier1Of = (id: string): string[] => {
+    const outIds: string[] = [];
+    const walk = (x: string, depth: number) => {
+      for (const c of sbById.get(x)?.buildsFrom ?? []) {
+        if (sbById.get(c)?.tier === 1) { if (!outIds.includes(c)) outIds.push(c); }
+        else if (depth < 3) walk(c, depth + 1);
+      }
+    };
+    walk(id, 0);
+    return outIds;
+  };
   // Short tags describing what an item is for; the site turns them into its own advice text.
   const tagsOf = new Map<string, string[]>();
   for (const it of sbItems) {
@@ -178,7 +191,7 @@ async function main() {
           const ranked = [...count.entries()].filter(([id]) => !chosen.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
           if (!ranked.length) break;
           chosen.add(ranked[0][0]);
-          slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n, tags: tagsOf.get(id) ?? [], magEnemies: avg(mags.get(id) ?? []) })) });
+          slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n, tags: tagsOf.get(id) ?? [], magEnemies: avg(mags.get(id) ?? []), ...(pos === 1 ? { parts: tier1Of(id).map(ref) } : {}) })) });
         }
     return slots;
   };

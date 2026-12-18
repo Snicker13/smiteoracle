@@ -52,3 +52,7 @@ export const playedFixture: PlayedData = {
     },
   },
 };
+
+// Recipe parts for the first item of the default (Demigod, Bluestone) view.
+const firstPick = playedFixture.gods.achilles.roles.solo!.starterBuildsTop![0].slots[0].picks[0];
+firstPick.parts = [{ itemId: 'shield', name: 'Shield' }, { itemId: 'rune', name: 'Rune' }];

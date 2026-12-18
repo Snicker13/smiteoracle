@@ -7,7 +7,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { STAT_LABELS } from '../lib/format';
 import type { ItemCategory } from '../types/data';
 
-const CATS: ItemCategory[] = ['starter', 'upgraded-starter', 'offensive', 'defensive', 'hybrid', 'relic', 'curio'];
+const CATS: ItemCategory[] = ['starter', 'upgraded-starter', 'component', 'offensive', 'defensive', 'hybrid', 'relic', 'curio', 'consumable'];
 
 export default function ItemsPage() {
   const ds = useData();

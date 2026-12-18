@@ -35,6 +35,7 @@ export interface PlayedPick extends PlayedRef {
   count: number;
   tags?: string[]; // what the item is for, e.g. prot-magical, anti-heal
   magEnemies?: number | null; // average magical gods on the enemy team when this item was taken here
+  parts?: PlayedRef[]; // tier-1 parts (first item only), in recipe order
 }
 
 /** Consensus build from recent individual ranked builds that started with the same item. */
