@@ -14325,5 +14325,1829 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "sol-none-mid",
+  "godId": "sol",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Stellar Burst first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Heat-fuelled poke and a strong escape.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sol as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sol-none-carry",
+  "godId": "sol",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Magical carry",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "the-executioner",
+   "soul-reaver",
+   "obsidian-shard",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Stellar Burst first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Keep Heat up with attacks and Stellar Burst, heal in Radiance and dodge ganks with Disapparate.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sol as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sol-conflagration-mid",
+  "godId": "sol",
+  "aspectId": "conflagration",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Conflagration burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Stellar Burst first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Conflagration turns her into an ability-focused burst mage.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sol with Aspect of Conflagration as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sun-wukong-none-solo",
+  "godId": "sun-wukong",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max The Magic Cudgel first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Pick the animal form for the range, slow with Master's Will, and use Somersault Cloud to reset a fight.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sun Wukong as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sun-wukong-none-jungle",
+  "godId": "sun-wukong",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Jungle bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max The Magic Cudgel first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Transformations give strong gank options.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sun Wukong as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sun-wukong-transformation-solo",
+  "godId": "sun-wukong",
+  "aspectId": "transformation",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Transformation bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max The Magic Cudgel first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Transformation commits to one form for a sharper strength.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sun Wukong with Aspect of Transformation as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sun-wukong-transformation-jungle",
+  "godId": "sun-wukong",
+  "aspectId": "transformation",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Transformation jungle bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max The Magic Cudgel first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sun Wukong with Aspect of Transformation as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "susano-none-jungle",
+  "godId": "susano",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Storm Kata first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Jet Stream in, pull with Wind Siphon, finish with Storm Kata and charge Typhoon for teamfights.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Susano as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "susano-storm-front-jungle",
+  "godId": "susano",
+  "aspectId": "storm-front",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "the Storm Front assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Storm Kata first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Storm Front adds team buffs and a vortex ultimate.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Susano with Aspect of the Storm Front as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sylvanus-none-support",
+  "godId": "sylvanus",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Max Verdant Growth first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Root with Verdant Growth, pull with Nature's Grasp and keep wisps on your carry.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sylvanus as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sylvanus-grovers-wrath-mid",
+  "godId": "sylvanus",
+  "aspectId": "grovers-wrath",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Grover's Wrath burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Max Verdant Growth first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sylvanus with Aspect of Grover's Wrath as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "sylvanus-grovers-wrath-support",
+  "godId": "sylvanus",
+  "aspectId": "grovers-wrath",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Grover's Wrath healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Max Verdant Growth first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Grover's Wrath trades healing for damage.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Sylvanus with Aspect of Grover's Wrath as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thanatos-none-jungle",
+  "godId": "thanatos",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death Scythe first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Watch for executable enemies, silence with Soul Reap and dive with Hovering Death.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Thanatos as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thanatos-reaping-solo",
+  "godId": "thanatos",
+  "aspectId": "reaping",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Reaping bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death Scythe first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Reaping makes him a scaling bruiser.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Thanatos with Aspect of Reaping as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thanatos-reaping-jungle",
+  "godId": "thanatos",
+  "aspectId": "reaping",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Reaping assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death Scythe first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Thanatos with Aspect of Reaping as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "the-morrigan-none-mid",
+  "godId": "the-morrigan",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Dark Omen first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Mark with Dark Omen, stun with Deadly Aspects, then copy the most impactful ultimate on the field.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for The Morrigan as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "the-morrigan-mischief-mid",
+  "godId": "the-morrigan",
+  "aspectId": "mischief",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Mischief burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Dark Omen first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Mischief trades stealth for clone swaps.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for The Morrigan with Aspect of Mischief as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "tsukuyomi-none-jungle",
+  "godId": "tsukuyomi",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Dark Moon Shuriken first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Stick the shuriken, dash in, disarm with Kusarigama and fire Piercing Moonlight.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Tsukuyomi as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "tsukuyomi-mangetsu-jungle",
+  "godId": "tsukuyomi",
+  "aspectId": "mangetsu",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Mangetsu assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Dark Moon Shuriken first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Mangetsu is more burst-focused with less mobility.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Tsukuyomi with Aspect of Mangetsu as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ullr-none-jungle",
+  "godId": "ullr",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Bladed Arrow first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Axe stance stun and leap give him gank tools.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ullr as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ullr-none-carry",
+  "godId": "ullr",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Bladed Arrow first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Use bow stance to poke, switch to axes to stun and leap on targets.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ullr as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "vulcan-none-mid",
+  "godId": "vulcan",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Backfire first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Place Inferno Cannon to hold the lane, knock enemies with Magma Bomb and snipe with Earthshaker.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Vulcan as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "vulcan-fortification-mid",
+  "godId": "vulcan",
+  "aspectId": "fortification",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Fortification burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Backfire first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Fortification is safer and slower.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Vulcan with Aspect of Fortification as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xbalanque-none-carry",
+  "godId": "xbalanque",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Poison Darts first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Stack the passive, slow with Poison Darts and use Darkest of Nights to blind the enemy team.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xbalanque as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xbalanque-nightstalker-mid",
+  "godId": "xbalanque",
+  "aspectId": "nightstalker",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "the Nightstalker ability damage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bluestone-pendant",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "heartseeker",
+   "the-crusher",
+   "titans-bane",
+   "bloodforge"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Poison Darts first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Nightstalker is an ability-burst version.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xbalanque with Aspect of the Nightstalker as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xbalanque-nightstalker-carry",
+  "godId": "xbalanque",
+  "aspectId": "nightstalker",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "the Nightstalker critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Poison Darts first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xbalanque with Aspect of the Nightstalker as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xing-tian-none-solo",
+  "godId": "xing-tian",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Tank solo",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Hook Slam first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Sustain and Protections win long lane trades.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xing Tian as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xing-tian-none-support",
+  "godId": "xing-tian",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Hook Slam first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Leap in with Sky-Cutting Axe, Hook Slam to root and throw enemies into your team with the ultimate.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xing Tian as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xing-tian-relentless-spite-solo",
+  "godId": "xing-tian",
+  "aspectId": "relentless-spite",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Relentless Spite tank solo",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Hook Slam first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Relentless Spite is more aggressive and less durable.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xing Tian with Aspect of Relentless Spite as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "xing-tian-relentless-spite-support",
+  "godId": "xing-tian",
+  "aspectId": "relentless-spite",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Relentless Spite front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Hook Slam first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Xing Tian with Aspect of Relentless Spite as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "yemoja-none-support",
+  "godId": "yemoja",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Mending Waters first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Heal allies with attacks and Mending Waters, stun with Moonstrike and wall off enemies with River's Rebuke.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Yemoja as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "yemoja-downpour-mid",
+  "godId": "yemoja",
+  "aspectId": "downpour",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Downpour burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Mending Waters first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Downpour turns her into a damage mage with walls.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Yemoja with Aspect of Downpour as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]

@@ -1650,5 +1650,245 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
+ },
+ {
+  "id": "conflagration",
+  "godId": "sol",
+  "name": "Aspect of Conflagration",
+  "summary": "Heat gives Intelligence and ability damage instead of attack stats; Radiance is placed at range.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Heat gives Intelligence, and ability damage at full Heat; no attack stats."
+   },
+   {
+    "slot": "1",
+    "change": "Placed at a target location and lasts longer."
+   },
+   {
+    "slot": "2",
+    "change": "Relays a burst on retraction."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Sol",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "transformation",
+  "godId": "sun-wukong",
+  "name": "Aspect of Transformation",
+  "summary": "72 Transformations locks one animal form for extra bonuses until he uses the cloud.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "Shorter cooldown; locks the form. Ox: Master's Will knocks up. Tiger: Cudgel stacks attack speed. Eagle: bonus mobility."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Sun_Wukong",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "storm-front",
+  "godId": "susano",
+  "name": "Aspect of the Storm Front",
+  "summary": "Jet Stream attaches to allies for crit and speed; Typhoon pulls instead of damaging over time.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Less damage, more effects."
+   },
+   {
+    "slot": "3",
+    "change": "Attaches to allied gods, giving crit chance and speed."
+   },
+   {
+    "slot": "4",
+    "change": "Vortexes enemies instead of damage over time."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Susano",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "grovers-wrath",
+  "godId": "sylvanus",
+  "name": "Aspect of Grover's Wrath",
+  "summary": "More damage and attack speed, much weaker heals and a slowing tether on Nature's Grasp.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "More damage to targets he debuffed."
+   },
+   {
+    "slot": "2",
+    "change": "Heals and Protections reduced by 40%."
+   },
+   {
+    "slot": "3",
+    "change": "Tethers instead: damage, slow and haste."
+   },
+   {
+    "slot": "4",
+    "change": "Knock-up reduced."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Sylvanus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "reaping",
+  "godId": "thanatos",
+  "name": "Aspect of Reaping",
+  "summary": "Kills give permanent max Health; Soul Reap hits harder and heals.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "No heal; permanent max Health instead."
+   },
+   {
+    "slot": "3",
+    "change": "Bonus damage and healing based on max Health."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Thanatos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "mischief",
+  "godId": "the-morrigan",
+  "name": "Aspect of Mischief",
+  "summary": "Confusion swaps positions with her clone instead of stealthing.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "No stealth; refire swaps places with the clone."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/The_Morrigan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "mangetsu",
+  "godId": "tsukuyomi",
+  "name": "Aspect of Mangetsu",
+  "summary": "Mangetsu ranged attacks, a non-sticking shuriken and a single heavy area hit ultimate.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Ranged attacks are Mangetsu."
+   },
+   {
+    "slot": "1",
+    "change": "No longer sticks to gods."
+   },
+   {
+    "slot": "4",
+    "change": "Hits each target once for major area damage, then returns."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Tsukuyomi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "fortification",
+  "godId": "vulcan",
+  "name": "Aspect of Fortification",
+  "summary": "Turrets grant Protections and regen; less damage on Backfire and Magma Bomb.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "Standing near a turret gives him and it Protections and Health regen."
+   },
+   {
+    "slot": "1",
+    "change": "Lower damage scaling."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Vulcan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "nightstalker",
+  "godId": "xbalanque",
+  "name": "Aspect of the Nightstalker",
+  "summary": "Ability-based: Bola fires three projectiles and the ultimate resets Poison Darts.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "No toggle; three ability-based projectiles."
+   },
+   {
+    "slot": "2",
+    "change": "Needs fewer hits for full damage."
+   },
+   {
+    "slot": "4",
+    "change": "Resets Poison Darts and boosts ability damage."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Xbalanque",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "relentless-spite",
+  "godId": "xing-tian",
+  "name": "Aspect of Relentless Spite",
+  "summary": "Spite replaces regen; no Protections on the leap; the ultimate can be ranked earlier.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "No regen or temporary Health; uses Spite."
+   },
+   {
+    "slot": "3",
+    "change": "No Protections."
+   },
+   {
+    "slot": "4",
+    "change": "Can be ranked earlier."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Xing_Tian",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "downpour",
+  "godId": "yemoja",
+  "name": "Aspect of Downpour",
+  "summary": "Mending Waters bounces on enemies for damage and Intelligence; Moonstrike no longer stuns.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "Bounces on enemy gods, dealing damage and giving her Intelligence; no ally healing."
+   },
+   {
+    "slot": "1",
+    "change": "No stun; more Intelligence scaling."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Yemoja",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]

@@ -4987,5 +4987,694 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "sol",
+  "sourceUrl": "https://wiki.smite2.com/w/Sol",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Unstable Manifestation",
+    "summary": "Attacks and abilities build Heat for bonus stats; Heat decays when she stops fighting."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Radiance",
+    "summary": "Pool of flames that heals her over time for missing Health.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Stellar Burst",
+    "summary": "Next attack fires an exploding projectile that retracts back to her.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Disapparate",
+    "summary": "CC-immune, untargetable dash that passes through everything and leaves a fire trail.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Supernova",
+    "summary": "Eight strikes along a target area she can move.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "sun-wukong",
+  "sourceUrl": "https://wiki.smite2.com/w/Sun_Wukong",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Undefeated Body",
+    "summary": "High Health gives Strength and Protections; dropping low spawns a clone."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "The Magic Cudgel",
+    "summary": "Cudgel slam down a line.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Master's Will",
+    "summary": "Strike around him that slows enemies.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "72 Transformations",
+    "summary": "Transform into an Ox, Tiger or Eagle based on distance, each with its own CC.",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "knockback",
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Somersault Cloud",
+    "summary": "Rise into a stealthed, healing cloud while a clone fights for him, then land anywhere nearby.",
+    "damage": "physical",
+    "tags": [
+     "mobility",
+     "heal"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "susano",
+  "sourceUrl": "https://wiki.smite2.com/w/Susano",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Storm's Edge",
+    "summary": "After each ability his next attack adds Storm's Edge stacks: Strength shred, then slow, then more damage taken.",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Storm Kata",
+    "summary": "Three quick strikes, the last a dash through enemies.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Wind Siphon",
+    "summary": "Wind cone that pulls enemies in front of him.",
+    "damage": "physical",
+    "cc": [
+     "push"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Jet Stream",
+    "summary": "Gust that creates a whirlwind; reactivate to dash to it.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Typhoon",
+    "summary": "Growing typhoon that he can send forward on refire.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "sylvanus",
+  "sourceUrl": "https://wiki.smite2.com/w/Sylvanus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Nature's Bounty",
+    "summary": "Ability hits drop seed pods that restore Mana and lower cooldowns."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Verdant Growth",
+    "summary": "Pod that shreds Protections and roots.",
+    "damage": "magical",
+    "cc": [
+     "root"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Wisps",
+    "summary": "Wisps that heal allies or damage enemies over time.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Nature's Grasp",
+    "summary": "Vine that stuns and pulls the first enemy god.",
+    "damage": "magical",
+    "cc": [
+     "stun",
+     "push"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Wrath of Terra",
+    "summary": "Slam that knocks up an area and damages it over time.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "thanatos",
+  "sourceUrl": "https://wiki.smite2.com/w/Thanatos",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Harvester of Souls",
+    "summary": "Gains Health instead of Mana from kills; can see executable enemies.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Death Scythe",
+    "summary": "Scythe that slows the first target hit.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Scent of Death",
+    "summary": "Slow immunity and speed with execute-scaled bonus damage.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Soul Reap",
+    "summary": "Cone slash that silences.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Hovering Death",
+    "summary": "CC-immune flight, then a dive anywhere in range that stuns and executes low gods.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "the-morrigan",
+  "sourceUrl": "https://wiki.smite2.com/w/The_Morrigan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Doomsayer",
+    "summary": "Third attack in her chain explodes for damage over time."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Deadly Aspects",
+    "summary": "Charge, then release a stunning blast in front of her.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Dark Omen",
+    "summary": "Wave through walls that marks enemies for bonus damage.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Confusion",
+    "summary": "Stealth with a phantom clone.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Changeling",
+    "summary": "Transform into any god in the match and use their kit and items for ten seconds.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "tsukuyomi",
+  "sourceUrl": "https://wiki.smite2.com/w/Tsukuyomi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Shingetsu & Mangetsu",
+    "summary": "Damaging enemies empowers his tonfas: one cleaves and restores Mana, the other deals bonus damage and heals.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Dark Moon Shuriken",
+    "summary": "Shuriken that sticks to the first god hit; recast to dash to it.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Kusarigama",
+    "summary": "Multistage attack that disarms, stuns or knocks up.",
+    "damage": "physical",
+    "cc": [
+     "disarm",
+     "stun",
+     "knockup"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Silver Moon Caltrops",
+    "summary": "Caltrops that slow and make his attacks ranged.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Piercing Moonlight",
+    "summary": "CC-immune volley of four piercing moonlight beams that mark gods.",
+    "damage": "physical"
+   }
+  ]
+ },
+ {
+  "godId": "ullr",
+  "sourceUrl": "https://wiki.smite2.com/w/Ullr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Weapon Master",
+    "summary": "Abilities in one stance lower cooldowns in the other."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Bladed Arrow",
+    "summary": "Arrow that pierces enemies (axe stance: thrown axe that stuns).",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Expose Weakness",
+    "summary": "Attack speed buff that persists across stances.",
+    "damage": "physical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Hail of Arrows",
+    "summary": "Volley that slows (axe stance: leap).",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Wield Axes",
+    "summary": "Switch between bow and axe stance and cleanse disarms.",
+    "damage": "none"
+   }
+  ]
+ },
+ {
+  "godId": "vulcan",
+  "sourceUrl": "https://wiki.smite2.com/w/Vulcan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Master Craftsman",
+    "summary": "Mods at set levels change his abilities; ability hits on gods give speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Backfire",
+    "summary": "Projectile that dashes him back and marks the first god hit.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Inferno Cannon",
+    "summary": "Turret that shoots at enemies in front of it.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Magma Bomb",
+    "summary": "Bomb that knocks enemies away from the explosion.",
+    "damage": "magical",
+    "cc": [
+     "knockback"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Earthshaker",
+    "summary": "Long-range missile that trembles and hits harder at distance.",
+    "damage": "magical",
+    "cc": [
+     "tremble"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "xbalanque",
+  "sourceUrl": "https://wiki.smite2.com/w/Xbalanque",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Dead of Night",
+    "summary": "Damage to gods gives stacks of Strength or Intelligence, with extra buffs at 3 and 6."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Branching Bola",
+    "summary": "Toggle that empowers attacks and splits them on hit.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Poison Darts",
+    "summary": "Fifteen poison darts in a cone that slow.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Rising Jaguar",
+    "summary": "Dash and rise into the air, then fire darts.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Darkest of Nights",
+    "summary": "Shroud enemy gods in darkness they cannot see out of while his attacks get stronger.",
+    "damage": "physical",
+    "cc": [
+     "blind",
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "xing-tian",
+  "sourceUrl": "https://wiki.smite2.com/w/Xing_Tian",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Smouldering Rage",
+    "summary": "Ability hits give stacks of regen and temporary max Health.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Furious Roar",
+    "summary": "Line roar that weakens attack damage and burns.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Hook Slam",
+    "summary": "Upward axe slam that knocks up, then roots.",
+    "damage": "magical",
+    "cc": [
+     "knockup",
+     "root"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Sky-Cutting Axe",
+    "summary": "Leap that grants Protections.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Whirlwind of Rage and Steel",
+    "summary": "Wind-up spin that grabs nearby enemies and throws them.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "yemoja",
+  "sourceUrl": "https://wiki.smite2.com/w/Yemoja",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Omi",
+    "summary": "Her water attacks and abilities can hit allies to heal them.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Bouncing Bubble",
+    "summary": "Bouncing bubble that slows, then becomes Moonstrike, which stuns.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Mending Waters",
+    "summary": "Wave that bounces between allies, healing and shielding them.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Riptide",
+    "summary": "Water ring that knocks back anyone entering it.",
+    "damage": "magical",
+    "cc": [
+     "knockback",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "River's Rebuke",
+    "summary": "Two walls of water that block movement and projectiles, then crash down to tremble.",
+    "damage": "magical",
+    "cc": [
+     "tremble",
+     "slow"
+    ]
+   }
+  ]
  }
 ]
