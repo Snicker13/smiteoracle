@@ -1,4 +1,4 @@
-# SmiteForge
+# SmiteForge (live at https://smiteoracle.pages.dev)
 
 An unofficial SMITE 2 companion built around one idea: **god × aspect × role**. Every god is rated separately in all five Conquest roles, with and without each aspect, and every viable setup gets its own build, ability order and matchups.
 
@@ -49,7 +49,20 @@ npm run sync-images    # refresh god/item image file names from the wiki list pa
 
 ---
 
-## Free deployment on GitHub Pages (simplest)
+## Live site: smiteoracle.pages.dev (how this repository deploys)
+
+Pushing to `main` is the whole deployment:
+
+1. `.github/workflows/build-site.yml` runs the tests, builds the site and force-pushes the finished files to the `site` branch.
+2. The Cloudflare Pages project **smiteoracle** runs `deploy/cloudflare-worker.js` as its `_worker.js`. It serves files from the `site` branch (via raw.githubusercontent.com), returns `index.html` for page routes so direct links work, and caches responses at Cloudflare's edge (hashed assets for a year, everything else for 2 minutes).
+
+New builds are live within a few minutes of the action finishing (GitHub's raw file cache can add up to about 5 minutes). No API tokens or secrets are stored anywhere.
+
+To change the worker, upload `deploy/cloudflare-worker.js` again as a Pages deployment (`_worker.js` plus an empty manifest), for example with the Cloudflare connector or `wrangler pages deploy`.
+
+Limits: every request runs the worker, which counts against the Workers free plan (100,000 requests per day, roughly 10,000 page views). If the site outgrows that, connect the repository to Cloudflare Pages with Git integration instead (below).
+
+## Free deployment on GitHub Pages (alternative)
 
 1. Create an empty **public** repository on GitHub, for example `smiteforge` (no README).
 2. Push this project to its `main` branch.

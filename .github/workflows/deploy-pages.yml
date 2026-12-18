@@ -1,9 +1,7 @@
-# Free hosting on GitHub Pages at https://<user>.github.io/<repo>/
-# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
-name: Deploy to GitHub Pages
+# Optional: GitHub Pages at https://<user>.github.io/<repo>/. Run it manually from the Actions tab
+# after Settings → Pages → Source: "GitHub Actions". The live site is smiteoracle.pages.dev (build-site.yml).
+name: Deploy to GitHub Pages (optional)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
