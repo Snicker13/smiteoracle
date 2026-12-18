@@ -33,11 +33,14 @@ export interface PlayedRef {
 
 export interface PlayedPick extends PlayedRef {
   count: number;
+  tags?: string[]; // what the item is for, e.g. prot-magical, anti-heal
+  magEnemies?: number | null; // average magical gods on the enemy team when this item was taken here
 }
 
 /** Consensus build from recent individual ranked builds that started with the same item. */
 export interface PlayedStarterBuild {
   starter: PlayedRef;
+  magEnemies?: number | null; // average magical gods on the enemy team in these games
   builds: number;
   wins: number;
   winRate: number;

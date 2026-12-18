@@ -218,17 +218,17 @@ describe('played builds (smitebrain)', () => {
     expect(editorial).not.toHaveAttribute('open');
   });
 
-  it('splits a starter into build paths by first item', async () => {
+  it('recommends 2-3 items per slot and says when to take which', async () => {
     const user = userEvent.setup();
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const ranks = await screen.findByRole('radiogroup', { name: 'Players' });
     await user.click(within(ranks).getByRole('radio', { name: /Master and above/ }));
-    const starters = screen.getByRole('radiogroup', { name: 'Choose your starter' });
-    await user.click(within(starters).getByRole('radio', { name: /Warrior's Axe/ }));
-    const paths = screen.getByRole('radiogroup', { name: 'Build paths' });
-    expect(within(paths).getAllByRole('radio')).toHaveLength(2);
-    await user.click(within(paths).getByRole('radio', { name: /Runeforged Hammer first/ }));
-    expect(screen.getByText(/Build order: Runeforged Hammer first \(6 games\)/)).toBeInTheDocument();
+    await user.click(within(screen.getByRole('radiogroup', { name: 'Choose your starter' })).getByRole('radio', { name: /Warrior's Axe/ }));
+    const slot2 = screen.getByRole('listitem', { name: 'Item 2' });
+    expect(within(slot2).getByText("Against magical damage take Genji's Guard, against physical damage take Gladiator's Shield.")).toBeInTheDocument();
+    expect(within(slot2).getByText(/Magical protection\. Take it against mages/)).toBeInTheDocument();
+    expect(within(slot2).getByText(/took it more against magical teams/)).toBeInTheDocument();
+    expect(within(slot2).queryByText("Freya's Tears")).toBeNull(); // bought only once: not offered
   });
 
   it('hides builds under 50% win rate unless the filter is switched off', async () => {

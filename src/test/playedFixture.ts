@@ -27,7 +27,15 @@ export const playedFixture: PlayedData = {
           ],
           starterBuilds: [
             {
-              starter: axe, builds: 30, wins: 15, winRate: 0.5, demigodBuilds: 16, slots: slots(30, ['shifters-shield', "Shifter's Shield"]), relics: [],
+              starter: axe, builds: 30, wins: 15, winRate: 0.5, demigodBuilds: 16, relics: [], magEnemies: 2.2,
+              slots: [
+                { position: 1, of: 30, picks: [{ itemId: 'runeforged-hammer', name: 'Runeforged Hammer', count: 12, tags: ['health', 'strength'], magEnemies: 2.2 }] },
+                { position: 2, of: 30, picks: [
+                  { itemId: 'gladiators-shield', name: "Gladiator's Shield", count: 9, tags: ['prot-physical', 'cooldown', 'health'], magEnemies: 1.5 },
+                  { itemId: 'genjis-guard', name: "Genji's Guard", count: 7, tags: ['prot-magical', 'cooldown'], magEnemies: 3.1 },
+                  { itemId: 'freyas-tears', name: "Freya's Tears", count: 1, tags: ['prot-both'], magEnemies: 2 },
+                ] },
+              ],
               paths: [
                 { first: { itemId: 'shifters-shield', name: "Shifter's Shield" }, builds: 10, wins: 5, winRate: 0.5, slots: slots(10, ['shifters-shield', "Shifter's Shield"], ['freyas-tears', "Freya's Tears"]) },
                 { first: { itemId: 'runeforged-hammer', name: 'Runeforged Hammer' }, builds: 6, wins: 4, winRate: 0.6667, slots: slots(6, ['runeforged-hammer', 'Runeforged Hammer'], ['gladiators-shield', "Gladiator's Shield"]) },

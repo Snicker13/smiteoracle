@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { titleCase } from '../lib/format';
+import { adviceFor, evidenceFor, slotHint } from '../lib/itemAdvice';
 import type { RoleId } from '../types/data';
 import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRef, PlayedRole, PlayedSlot, PlayedSource, PlayedStarterBuild } from '../types/played';
 import { GodPortrait } from './GodPortrait';
@@ -98,17 +99,37 @@ function RefIcon({ r, size = 44, showName = true }: { r: PlayedRef; size?: numbe
   return item ? <ItemIcon item={item} size={size} showName={showName} /> : <span className="flex h-11 min-w-20 items-center justify-center rounded border border-rim px-1 text-center text-xs text-mist">{r.name}</span>;
 }
 
-function SlotRow({ slots }: { slots: PlayedSlot[] }) {
+/** One card per item slot: 2-3 options and when to take each. */
+function SlotOptions({ slots, groupMag }: { slots: PlayedSlot[]; groupMag?: number | null }) {
   return (
-    <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-4">
+    <ol className="grid gap-3 md:grid-cols-2">
       {slots.map((slot) => {
-        const [main, ...alts] = slot.picks;
+        const options = slot.picks.filter((p, i) => i === 0 || p.count >= 2).slice(0, 3);
+        const hint = options.length > 1 ? slotHint(options) : null;
         return (
-          <li key={slot.position} className="flex w-28 flex-col items-center gap-1 text-center">
-            <span className="num text-xs text-gold-soft">Item {slot.position}</span>
-            <RefIcon r={main} />
-            <span className="num text-xs text-mist" title={`${main.count} of ${slot.of} builds had ${main.name} in slot ${slot.position}`}>{main.count} of {slot.of}</span>
-            {alts.length > 0 && <span className="text-[0.7rem] leading-tight text-fog">or {alts.map((a) => `${a.name} (${a.count})`).join(', ')}</span>}
+          <li key={slot.position} className="rounded border border-rim p-3" aria-label={`Item ${slot.position}`}>
+            <div className="flex items-baseline justify-between gap-2">
+              <h5 className="font-cond text-lg text-gold-soft">Item {slot.position}</h5>
+              <span className="num text-xs text-fog">{slot.of} builds</span>
+            </div>
+            {hint && <p className="mt-1 text-sm text-parchment">{hint}</p>}
+            <ul className="mt-2 space-y-3">
+              {options.map((p, i) => {
+                const ev = evidenceFor(p, groupMag);
+                return (
+                  <li key={p.name} className="flex gap-3">
+                    <RefIcon r={p} size={40} showName={false} />
+                    <div className="min-w-0">
+                      <p className="font-cond text-[1.05rem] leading-tight">
+                        {p.name} <span className="num text-xs text-fog">{i === 0 ? 'most picked, ' : ''}{p.count} of {slot.of}</span>
+                      </p>
+                      <p className="text-sm text-mist">{adviceFor(p)}</p>
+                      {ev && <p className="text-xs text-fog">{ev}</p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </li>
         );
       })}
@@ -116,36 +137,16 @@ function SlotRow({ slots }: { slots: PlayedSlot[] }) {
   );
 }
 
-function StarterBuildView({ sb, tier, onlyWinning }: { sb: PlayedStarterBuild; tier: Tier; onlyWinning: boolean }) {
-  const paths = onlyWinning ? winning(sb.paths) : sb.paths ?? [];
-  const [pi, setPi] = useState(0);
-  const path = paths.length > 1 || (paths.length === 1 && onlyWinning && (sb.paths?.length ?? 0) > 1) ? paths[Math.min(pi, paths.length - 1)] : undefined;
+function StarterBuildView({ sb, tier }: { sb: PlayedStarterBuild; tier: Tier; onlyWinning?: boolean }) {
   return (
     <div className="space-y-4">
       <p className="num text-sm text-mist">
         {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
         {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
       </p>
-      {paths.length > 1 && (
-        <div>
-          <h4 className="label" id="path-pick">Build paths</h4>
-          <div role="radiogroup" aria-labelledby="path-pick" className="mt-2 flex flex-wrap gap-2">
-            {paths.map((p, i) => {
-              const on = p === path;
-              return (
-                <button key={p.first.name} type="button" role="radio" aria-checked={on} onClick={() => setPi(i)}
-                  className={`flex items-center gap-2 rounded border px-3 py-1.5 text-left text-sm transition-colors ${on ? 'border-ichor bg-ichor/10 text-parchment' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`}>
-                  <span className="font-cond text-[1rem]">{p.first.name} first</span>
-                  <span className="num text-xs text-fog">{p.builds} games · {pct(p.winRate)} won</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
       <div>
-        <h4 className="label">{path ? `Build order: ${path.first.name} first (${path.builds} games)` : 'Build order'}</h4>
-        <SlotRow slots={path ? path.slots : sb.slots} />
+        <h4 className="label mb-2">Recommended items, slot by slot</h4>
+        <SlotOptions slots={sb.slots} groupMag={sb.magEnemies} />
       </div>
       {sb.relics.length > 0 && (
         <div>
@@ -278,7 +279,7 @@ export function PlayedBuild({ godId, roleId }: { godId: string; roleId: RoleId }
       <StarterPicker key={`${godId}-${roleId}`} role={role} />
       {role.starterBuilds?.length ? (
         <p className="text-xs text-fog">
-          Each item slot shows the most common item there among builds with that starter, skipping items already listed. Slot order is the order items sit in the inventory, which normally follows the buying order.
+          Each slot lists the items players with this starter bought there most often (at least twice), with when to take which. The advice comes from what each item does; enemy-team numbers are shown only where the difference is clear. Slot order is inventory order, which normally follows the buying order.
         </p>
       ) : null}
       <details className="group">

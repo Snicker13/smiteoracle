@@ -50,11 +50,38 @@ const r4 = (n: number) => Math.round(n * 10000) / 10000;
 const aspectKey = (s: string) => s.toLowerCase().replace(/^aspect of (the )?/, '').replace(/[^a-z]/g, '');
 
 async function main() {
-  const gods = readJson<{ id: string }[]>('gods.json');
+  const gods = readJson<{ id: string; damageType?: string }[]>('gods.json');
   const items = new Set(readJson<{ id: string }[]>('items.json').map((i) => i.id));
   const aspects = readJson<{ id: string; godId: string; name: string }[]>('aspects.json');
 
-  const sbItems = (await get<{ data: { id: string; slug: string; upgradeOf?: string | null }[] }>('/items')).data;
+  const sbItems = (await get<{ data: { id: string; slug: string; upgradeOf?: string | null; stats?: { stat: string }[] | null; keywords?: string[] | null; type?: string }[] }>('/items')).data;
+  // Short tags describing what an item is for; the site turns them into its own advice text.
+  const tagsOf = new Map<string, string[]>();
+  for (const it of sbItems) {
+    const st = new Set((it.stats ?? []).map((x) => x.stat));
+    const kw = new Set(it.keywords ?? []);
+    const has = (...k: string[]) => k.some((x) => st.has(x));
+    const t: string[] = [];
+    const phys = has('physicalProtection', 'physicalProtectionItem');
+    const mag = has('magicalProtection', 'magicalProtectionItem');
+    if ((phys && mag) || kw.has('omni protect')) t.push('prot-both');
+    else if (phys) t.push('prot-physical');
+    else if (mag) t.push('prot-magical');
+    if (kw.has('heal reduction') || kw.has('anti lifesteal')) t.push('anti-heal');
+    if (kw.has('anti tank') || has('magicalPenetration', 'physicalPenetration') || kw.has('penetration')) t.push('penetration');
+    if (has('critChance') || kw.has('critical')) t.push('crit');
+    if (has('attackSpeed')) t.push('attack-speed');
+    if (has('lifesteal')) t.push('lifesteal');
+    if (has('cooldownRate')) t.push('cooldown');
+    if (has('tenacity') || kw.has('anti cc') || kw.has('cc immunity')) t.push('tenacity');
+    if (kw.has('anti critical')) t.push('anti-crit');
+    if (kw.has('anti shield')) t.push('anti-shield');
+    if (kw.has('active items')) t.push('active');
+    if (has('health')) t.push('health');
+    if (has('strength', 'attackDamage')) t.push('strength');
+    if (has('intelligence')) t.push('intelligence');
+    tagsOf.set(it.id, t);
+  }
   const baseOf = (id: string): string => { let cur = id; for (let i = 0; i < 3; i++) { const up = sbItems.find((x) => x.id === cur)?.upgradeOf; if (!up) break; cur = up; } return cur; };
   const itemBySbId = new Map(sbItems.map((i) => [i.id, i.slug]));
   const sbGods = (await get<{ data: { id: string; slug: string }[] }>('/gods')).data;
@@ -124,6 +151,9 @@ async function main() {
     }
     process.stdout.write(`kept builds: ${role} done\n`);
   }
+  const ourGods = new Map(gods.map((g) => [g.id, g]));
+  const magEnemies = (b: KeptBuild) => b.opponents.filter((o) => ourGods.get(godBySbId.get(o) ?? '')?.damageType === 'magical').length;
+  const avg = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, c) => a + c, 0) / xs.length) * 100) / 100 : null);
   const ref = (id: string) => { const slug = itemBySbId.get(id) ?? slugify(names[id] ?? ''); return { ...(items.has(slug) ? { itemId: slug } : {}), name: names[id] ?? id }; };
   const consensus = (g: { b: KeptBuild; demigod: boolean }[], fixedFirst?: string) => {
     const chosen = new Set<string>();
@@ -136,17 +166,19 @@ async function main() {
             continue;
           }
           const count = new Map<string, number>();
+          const mags = new Map<string, number[]>();
           let of = 0;
           for (const { b } of g) {
             const e = b.equipment.find((q) => q.slot === 'core' && q.position === pos);
             if (!e || e.tier !== 3) continue; // skip empty slots and unfinished tier-1/2 parts
             of++;
             count.set(e.item, (count.get(e.item) ?? 0) + 1);
+            mags.set(e.item, [...(mags.get(e.item) ?? []), magEnemies(b)]);
           }
           const ranked = [...count.entries()].filter(([id]) => !chosen.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
           if (!ranked.length) break;
           chosen.add(ranked[0][0]);
-          slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n })) });
+          slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n, tags: tagsOf.get(id) ?? [], magEnemies: avg(mags.get(id) ?? []) })) });
         }
     return slots;
   };
@@ -175,6 +207,7 @@ async function main() {
         const wins = g.filter((x) => x.b.result === 'win').length;
         return {
           starter: ref(starter),
+          magEnemies: avg(g.map((x) => magEnemies(x.b))),
           builds: g.length,
           wins,
           winRate: r4(wins / g.length),
