@@ -7713,5 +7713,2171 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "guan-yu-none-solo",
+  "godId": "guan-yu",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Conviction first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Dash in with Warrior's Will, steal Protections with Taolu Assault and heal through trades with Conviction.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Guan Yu as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "guan-yu-none-support",
+  "godId": "guan-yu",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Conviction first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Group heals and a stun charge support a carry well.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Guan Yu as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "guan-yu-general-support",
+  "godId": "guan-yu",
+  "aspectId": "general",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "the General healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Conviction first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "General turns his heals into a full support toolkit.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Guan Yu with Aspect of the General as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hachiman-none-carry",
+  "godId": "hachiman",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Eagle Eye first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Poke with Eagle Eye, buff fights with Heavenly Banner and use Iaijutsu to stun or reposition.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hachiman as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hachiman-steel-wind-carry",
+  "godId": "hachiman",
+  "aspectId": "steel-wind",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "the Steel Wind critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Eagle Eye first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Steel Wind adds aggressive repositioning at the cost of range.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hachiman with Aspect of the Steel Wind as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hades-none-solo",
+  "godId": "hades",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Tank solo",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death From Below first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Blight enemies, leap in with Death From Below, silence and fear them, then vortex the group with Pillar of Agony.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hades as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hades-none-mid",
+  "godId": "hades",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death From Below first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Vortex and silence offer strong area control.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hades as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hades-none-support",
+  "godId": "hades",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Death From Below first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Silence, fear and ally heals work in the duo lane.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hades as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "heimdallr-none-carry",
+  "godId": "heimdallr",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Piercing Sight first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Keep enemies in vision for damage, set Bifrost fragments for escape, and banish a priority target.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Heimdallr as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "heimdallr-vigilance-solo",
+  "godId": "heimdallr",
+  "aspectId": "vigilance",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Vigilance bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Piercing Sight first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Vigilance turns him into a durable melee frontliner with a pull.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Heimdallr with Aspect of Vigilance as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "heimdallr-vigilance-support",
+  "godId": "heimdallr",
+  "aspectId": "vigilance",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Vigilance front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Piercing Sight first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Pull, knock-back and banish give support utility.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Heimdallr with Aspect of Vigilance as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hel-none-mid",
+  "godId": "hel",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Decay first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Poke in Dark stance and switch to Light when your team needs healing or a cleanse.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hel as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hel-none-support",
+  "godId": "hel",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Decay first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Light stance heals and cleanses keep a carry alive.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hel as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hel-divergence-mid",
+  "godId": "hel",
+  "aspectId": "divergence",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Divergence burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Decay first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Locking into Dark gives a stronger damage kit and ultimate.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hel with Aspect of Divergence as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hel-divergence-support",
+  "godId": "hel",
+  "aspectId": "divergence",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Divergence healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Decay first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Divergence commits to Light for a stronger healing kit.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hel with Aspect of Divergence as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hercules-none-solo",
+  "godId": "hercules",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Driving Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Pull with Earthbreaker, then Driving Strike enemies into your team; pop Mitigate Wounds in long trades.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hercules as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hercules-none-support",
+  "godId": "hercules",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Driving Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Stun push and pull reposition enemies into his team.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hercules as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hercules-preservation-solo",
+  "godId": "hercules",
+  "aspectId": "preservation",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Preservation bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Driving Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Rotate to fights where your abilities have the most impact.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hercules with Aspect of Preservation as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hercules-preservation-support",
+  "godId": "hercules",
+  "aspectId": "preservation",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Preservation healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Driving Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Preservation makes him a frontline support who heals the team.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hercules with Aspect of Preservation as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "horus-none-solo",
+  "godId": "horus",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Max Updraft first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Knock-up and stun with self-sustain hold a side lane.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Horus as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "horus-none-support",
+  "godId": "horus",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Front-line support",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Max Updraft first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Stun with Fracture, jump to allies in trouble with Protector's Surge and relocate the team with To The Skies!.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Horus as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "horus-falcon-solo",
+  "godId": "horus",
+  "aspectId": "falcon",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "the Falcon bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Max Updraft first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Falcon trades team utility for damage and mobility in a side lane.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Horus with Aspect of the Falcon as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "horus-falcon-jungle",
+  "godId": "horus",
+  "aspectId": "falcon",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "the Falcon jungle bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Max Updraft first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Mobile damage and a knock-up give good ganks.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Horus with Aspect of the Falcon as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hou-yi-none-carry",
+  "godId": "hou-yi",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Ricochet first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Bounce Ricochet off walls for stuns and follow with Sunbreaker; keep Divebomb for escape.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hou Yi as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hou-yi-mark-carry",
+  "godId": "hou-yi",
+  "aspectId": "mark",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "the Mark critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Ricochet first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Mark turns his attacks into bouncing damage for teamfights.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hou Yi with Aspect of the Mark as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hua-mulan-none-solo",
+  "godId": "hua-mulan",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Cross Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Use abilities often to master them, Grapple a target and finish with Divine Mastery.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hua Mulan as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hua-mulan-none-jungle",
+  "godId": "hua-mulan",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Jungle bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Cross Strike first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Grapple and a knock-up ultimate give reliable ganks.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hua Mulan as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hun-batz-none-jungle",
+  "godId": "hun-batz",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Somersault first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Throw Sacred Monkey, teleport in, and drop Fear No Evil on the group.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hun Batz as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hun-batz-disruption-solo",
+  "godId": "hun-batz",
+  "aspectId": "disruption",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Disruption bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Somersault first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Hold the wave and trade when your key abilities are up; back off when they are down.",
+   "mid": "Stun and slows let him bully melee laners.",
+   "late": "Front-line for your team and dive or peel as the fight needs.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hun Batz with Aspect of Disruption as Solo.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hun-batz-disruption-jungle",
+  "godId": "hun-batz",
+  "aspectId": "disruption",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Disruption assassin",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Somersault first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear efficiently and gank as soon as your ultimate unlocks.",
+   "mid": "Disruption adds a stun and slows for more lockdown.",
+   "late": "Track objectives and pick off isolated targets before fights.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Hun Batz with Aspect of Disruption as Jungle.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ishtar-none-carry",
+  "godId": "ishtar",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Imbue Arrows first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Use Spread Shot on waves and Strike Shot on gods; root with Jolt and stun with Blades of Retribution.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ishtar as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ishtar-passionate-storm-carry",
+  "godId": "ishtar",
+  "aspectId": "passionate-storm",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "the Passionate Storm critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Imbue Arrows first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Passionate Storm makes her a constant teamfight shooter.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ishtar with Aspect of the Passionate Storm as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ix-chel-none-mid",
+  "godId": "ix-chel",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Lunar Invocation first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Root with Rainbow Crash, knock up with Lunar Invocation and channel Great End through the fight.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ix Chel as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ix-chel-none-support",
+  "godId": "ix-chel",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Lunar Invocation first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Heals, a root and a knock-up protect a carry.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ix Chel as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ix-chel-mothers-light-support",
+  "godId": "ix-chel",
+  "aspectId": "mothers-light",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "the Mother's Light healer",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Lunar Invocation first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Protect your carry, ward the duo lane and engage when the enemy steps up.",
+   "mid": "Mother's Light is a dedicated healing kit with strong shields.",
+   "late": "Peel for your carry or start fights with your crowd control.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Ix Chel with Aspect of the Mother's Light as Support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "izanami-none-carry",
+  "godId": "izanami",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Sickle Storm first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Pierce waves and enemies with attacks, burst with Sickle Storm and stealth out with Fade Away.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Izanami as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "izanami-sickle-carry",
+  "godId": "izanami",
+  "aspectId": "sickle",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "the Sickle critical carry",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "deathbringer",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Sickle Storm first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Farm safely and trade when your support engages.",
+   "mid": "Sickle trades pierce for burst on wounded targets.",
+   "late": "Fight from max range and hit the closest target without overextending.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Izanami with Aspect of the Sickle as Carry.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "janus-none-mid",
+  "godId": "janus",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Burst mage",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "obsidian-shard",
+   "chronos-pendant",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Max Unstable Vortex first; take the ultimate whenever it is available."
+  },
+  "phases": {
+   "early": "Clear waves safely and punish the enemy mid when they waste key abilities.",
+   "mid": "Set wall portals for rotations, walk through them for empowered abilities and use the global ultimate to join fights.",
+   "late": "Stay behind your front line and land your damage on grouped enemies.",
+   "powerSpikes": [
+    "Ultimate at level 5",
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft for Janus as Mid.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]

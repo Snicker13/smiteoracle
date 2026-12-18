@@ -946,5 +946,241 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
+ },
+ {
+  "id": "general",
+  "godId": "guan-yu",
+  "name": "Aspect of the General",
+  "summary": "Intelligence-based healer version with extra heals and shared Protections.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Fervor grants Intelligence instead of attack speed."
+   },
+   {
+    "slot": "1",
+    "change": "Adds a heal over time and shares Protections stolen by Taolu Assault."
+   },
+   {
+    "slot": "basic",
+    "change": "Loses Strength scaling."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Guan_Yu",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "steel-wind",
+  "godId": "hachiman",
+  "name": "Aspect of the Steel Wind",
+  "summary": "Eagle Eye hits let him dash in for a sweep, with a backward dash after.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "One charge; a hit lets him dash to the target and sweep, then dash back."
+   },
+   {
+    "slot": "basic",
+    "change": "Attacks lose damage over distance; more base Health."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hachiman",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "vigilance",
+  "godId": "heimdallr",
+  "name": "Aspect of Vigilance",
+  "summary": "Protections instead of damage, melee cleaving attacks and a pull on Piercing Sight.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Grants Protections instead of Strength."
+   },
+   {
+    "slot": "basic",
+    "change": "Two cleaving melee hits, then a short projectile."
+   },
+   {
+    "slot": "1",
+    "change": "Knocks enemies toward him."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Heimdallr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "divergence",
+  "godId": "hel",
+  "name": "Aspect of Divergence",
+  "summary": "Fully attuning locks her into one stance for the match, with stronger abilities and a new ultimate.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Dealing damage or healing in combat locks her into Dark or Light for the match."
+   },
+   {
+    "slot": "4",
+    "change": "Replaced by a new ultimate for her locked stance."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hel",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "preservation",
+  "godId": "hercules",
+  "name": "Aspect of Preservation",
+  "summary": "Mitigate Wounds turns into a group heal fuelled by attacks on him and nearby allies.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "No attack speed or damage-based heal; stacks from attacks on him and allies heal nearby allies."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hercules",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "falcon",
+  "godId": "horus",
+  "name": "Aspect of the Falcon",
+  "summary": "More damage: the cleave hits harder, the leap can target enemies, and the ultimate no longer teleports allies.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "No stun; the cleave deals more damage."
+   },
+   {
+    "slot": "3",
+    "change": "Shorter range; can target a location or an enemy."
+   },
+   {
+    "slot": "4",
+    "change": "No ally teleport; bonus damage on landing."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Horus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "mark",
+  "godId": "hou-yi",
+  "name": "Aspect of the Mark",
+  "summary": "Attacks ricochet and spread marks; Ricochet becomes a marking shot.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Attacks ricochet between enemies, with bonus damage to gods per bounce."
+   },
+   {
+    "slot": "1",
+    "change": "No bounce or stun; marks the first hit and spreads existing marks."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hou_Yi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "disruption",
+  "godId": "hun-batz",
+  "name": "Aspect of Disruption",
+  "summary": "Empowered attacks slow and the smash stuns, at the cost of damage.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Empowered attacks slow gods instead of stacking Strength."
+   },
+   {
+    "slot": "2",
+    "change": "Stuns gods but deals less damage."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hun_Batz",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "passionate-storm",
+  "godId": "ishtar",
+  "name": "Aspect of the Passionate Storm",
+  "summary": "Spread shot is always on; Imbue gives attack speed and builds Storm's Kiss.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Spread cone is always active."
+   },
+   {
+    "slot": "1",
+    "change": "No stance swap; grants attack speed and builds Storm's Kiss."
+   },
+   {
+    "slot": "2",
+    "change": "Grants speed per strike."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ishtar",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "mothers-light",
+  "godId": "ix-chel",
+  "name": "Aspect of the Mother's Light",
+  "summary": "Pure healer: no damage on Gleaming Blast and the ultimate, with much stronger heals.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Shields allies and slows enemies; no damage."
+   },
+   {
+    "slot": "2",
+    "change": "Much stronger healing."
+   },
+   {
+    "slot": "4",
+    "change": "No damage; much stronger healing."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ix_Chel",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "sickle",
+  "godId": "izanami",
+  "name": "Aspect of the Sickle",
+  "summary": "Sickle Storm becomes a wounding area; attacks and abilities burst the wounds.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Attacks no longer pierce."
+   },
+   {
+    "slot": "1",
+    "change": "Area damage over time that wounds gods."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Izanami",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]

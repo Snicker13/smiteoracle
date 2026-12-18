@@ -2566,5 +2566,834 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "guan-yu",
+  "sourceUrl": "https://wiki.smite2.com/w/Guan_Yu",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Battle Fervor",
+    "summary": "Gains Fervor stacks from dealing damage for attack speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Conviction",
+    "summary": "Heals himself and nearby allied gods.",
+    "damage": "none",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Warrior's Will",
+    "summary": "Dash that slows; god hits lower his cooldowns.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Taolu Assault",
+    "summary": "Flurry of swings that steals Protections from enemies.",
+    "damage": "physical"
+   },
+   {
+    "slot": "4",
+    "name": "Cavalry Charge",
+    "summary": "CC-immune cavalry charge; the final swing slows and stuns.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hachiman",
+  "sourceUrl": "https://wiki.smite2.com/w/Hachiman",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Master of Arms",
+    "summary": "Attack hits stack attack speed and Mana regeneration."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Eagle Eye",
+    "summary": "Next four attacks become long-range empowered arrows that can crit.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Heavenly Banner",
+    "summary": "Banner that damages an area and buffs his and allies' attack speed.",
+    "damage": "physical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Iaijutsu",
+    "summary": "Dash through enemies, then a sweep that stuns gods hit by both parts.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Mounted Archery",
+    "summary": "CC-immune mounted charge, firing arrows at every enemy god in a cone.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hades",
+  "sourceUrl": "https://wiki.smite2.com/w/Hades",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Blight",
+    "summary": "Attacks and abilities blight enemies, lowering their Strength and Intelligence and empowering his abilities."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Death From Below",
+    "summary": "Leap through the underworld; slows blighted enemies on landing.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Shroud of Darkness",
+    "summary": "Silence cone that also fears blighted enemies.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Devour Souls",
+    "summary": "Damage around him that heals him and sends healing to nearby allies.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Pillar of Agony",
+    "summary": "Rooted channel that drags enemies into a damaging vortex.",
+    "damage": "magical",
+    "cc": [
+     "push"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "heimdallr",
+  "sourceUrl": "https://wiki.smite2.com/w/Heimdallr",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "The Vigilant",
+    "summary": "Gains Strength and attack damage for every enemy god he can see; his crits deal less bonus damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Piercing Sight",
+    "summary": "Throw his sword to reveal an area, then call it down for damage.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Gjallarhorn",
+    "summary": "Channelled horn that slows, then knocks back.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "knockback"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "The Bifrost",
+    "summary": "Place two Bifrost fragments to teleport between them.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Through the Realms",
+    "summary": "Dash that stuns the first god hit and banishes them through the realms.",
+    "damage": "physical",
+    "cc": [
+     "stun",
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hel",
+  "sourceUrl": "https://wiki.smite2.com/w/Hel",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Stance Attunement",
+    "summary": "Stays in one stance to attune: Dark adds damage, Light adds healing."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Decay",
+    "summary": "Dark: damaging orb. Light: heal for allies.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Hinder",
+    "summary": "Area that shreds Protections and slows (Light: cleanse and speed).",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Repulse",
+    "summary": "Burst around her that damages (Light: heals).",
+    "damage": "magical"
+   },
+   {
+    "slot": "4",
+    "name": "Switch Stances",
+    "summary": "Switch between Dark and Light stance; buffs nearby allies.",
+    "damage": "none",
+    "tags": [
+     "buff"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hercules",
+  "sourceUrl": "https://wiki.smite2.com/w/Hercules",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Apotheosis",
+    "summary": "Gains Strength when damaged by enemy gods; ability hits build towards Apotheosis."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Driving Strike",
+    "summary": "Dash that stuns and pushes enemies ahead of him.",
+    "damage": "physical",
+    "cc": [
+     "push",
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Earthbreaker",
+    "summary": "Rift that pulls enemies at the far end toward him.",
+    "damage": "physical",
+    "cc": [
+     "push"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Mitigate Wounds",
+    "summary": "Instant heal with attack speed and Protections, then a second heal based on damage taken.",
+    "damage": "none",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Excavate",
+    "summary": "Boulder that knocks up at the landing spot, then bounces off walls.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "horus",
+  "sourceUrl": "https://wiki.smite2.com/w/Horus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Resolute",
+    "summary": "Gains Protections and CC reduction when damaged, then heals when the stacks expire.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Updraft",
+    "summary": "Updraft that knocks up nearby enemies.",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Fracture",
+    "summary": "Dash that stuns the first god hit, then cleaves.",
+    "damage": "physical",
+    "cc": [
+     "stun",
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Protector's Surge",
+    "summary": "Leap to an ally and heal them and nearby allies.",
+    "damage": "physical",
+    "tags": [
+     "heal",
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "To The Skies!",
+    "summary": "Fly up with nearby allies and teleport to a chosen spot, knocking enemies back.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hou-yi",
+  "sourceUrl": "https://wiki.smite2.com/w/Hou_Yi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Suntouched",
+    "summary": "Losing a quarter of his Health in one hit lowers cooldowns and marks the attacker."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Ricochet",
+    "summary": "Arrow that ricochets off walls and grows stronger with each bounce; can stun.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Mark of the Golden Crow",
+    "summary": "Mark that adds missing-Health damage or stronger effects, including a stun.",
+    "damage": "physical",
+    "cc": [
+     "stun",
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Divebomb",
+    "summary": "Leap and dive onto a target area.",
+    "damage": "physical",
+    "cc": [
+     "knockback",
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Sunbreaker",
+    "summary": "Nine suns over an area that slow; the first sun becomes a wall for Ricochet.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hua-mulan",
+  "sourceUrl": "https://wiki.smite2.com/w/Hua_Mulan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Training Arc",
+    "summary": "Using abilities masters them for permanent stats; Training Grounds gives team-wide speed.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Cross Strike",
+    "summary": "Double sword strike; mastery adds a third strike and permanent attack speed.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Spear Thrust",
+    "summary": "Spear thrust that slows; mastery adds range and permanent Strength.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Grapple",
+    "summary": "Rope arrow that stuns and pulls a god as she dashes in.",
+    "damage": "physical",
+    "cc": [
+     "push",
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Divine Mastery",
+    "summary": "Dash flurry with knock-up and root while gaining Protections.",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "hun-batz",
+  "sourceUrl": "https://wiki.smite2.com/w/Hun_Batz",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Infused Strikes",
+    "summary": "After each ability his next attack hits harder and stacks Strength."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Somersault",
+    "summary": "Leap that slows enemies where he lands.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Overhand Smash",
+    "summary": "Channelled smash that shreds Physical Protections.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Sacred Monkey",
+    "summary": "Bouncing monkey that marks the last enemy hit; reactivate to teleport to it.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Fear No Evil",
+    "summary": "Totem that repeatedly fears and damages enemies around it.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ishtar",
+  "sourceUrl": "https://wiki.smite2.com/w/Ishtar",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Mark of Vengeance",
+    "summary": "Below 75% Health she marks the last god that hit her; a kill or assist on them gives speed and Strength."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Imbue Arrows",
+    "summary": "Switch between three empowered arrow stances: single target, spread or storm.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Rolling Thunder",
+    "summary": "Four lightning strikes in a line; repeated hits mesmerize.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Jolt",
+    "summary": "Dash, then fire an arrow that roots in an area.",
+    "damage": "physical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Blades of Retribution",
+    "summary": "CC-immune volley of five swords that cripple and stun, then recall.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ix-chel",
+  "sourceUrl": "https://wiki.smite2.com/w/Ix_Chel",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Rainbow Weaver",
+    "summary": "Ability hits and ally buffs build stacks; at six her next attack is empowered."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Gleaming Blast",
+    "summary": "Blast that stops on the first god and turns into a second cast; can blind.",
+    "damage": "magical",
+    "cc": [
+     "blind"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Lunar Invocation",
+    "summary": "Delayed explosion that knocks up enemies and heals allies.",
+    "damage": "magical",
+    "cc": [
+     "knockup"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Rainbow Crash",
+    "summary": "Rainbow that roots and splits into pick-up orbs for allies.",
+    "damage": "magical",
+    "cc": [
+     "root"
+    ],
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Great End",
+    "summary": "CC-immune rainbow beam that damages enemies and heals allies.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "izanami",
+  "sourceUrl": "https://wiki.smite2.com/w/Izanami",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Death Draws Nigh",
+    "summary": "Gains penetration and Intelligence for every percent of max Health lost."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Sickle Storm",
+    "summary": "Huge attack speed for six seconds; attacks stop piercing.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Spectral Projection",
+    "summary": "Projection through walls that slows enemies in a line.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Fade Away",
+    "summary": "Stealth leap away, with speed while stealthed.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Dark Portal",
+    "summary": "Portal that silences and slows, with fading damage over time.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "janus",
+  "sourceUrl": "https://wiki.smite2.com/w/Janus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Passages",
+    "summary": "Passing through his portals empowers his next ability."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Portal",
+    "summary": "Portal on a wall for a passage, or on the ground to banish himself and enemies upward.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Unstable Vortex",
+    "summary": "Two linked portal projectiles; enemies hit by both take bonus damage.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Threshold",
+    "summary": "Rift that slows enemies and speeds up allies who cross it.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Through Space and Time",
+    "summary": "Global projectile that opens portals for allies along its path.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
  }
 ]
