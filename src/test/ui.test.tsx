@@ -231,6 +231,15 @@ describe('played builds (smitebrain)', () => {
     expect(screen.getByText(/Build order: Runeforged Hammer first \(6 games\)/)).toBeInTheDocument();
   });
 
+  it('hides builds under 50% win rate unless the filter is switched off', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const starters = await screen.findByRole('radiogroup', { name: 'Choose your starter' });
+    expect(within(starters).queryByRole('radio', { name: /Leather Cowl/ })).toBeNull();
+    await user.click(screen.getByRole('checkbox', { name: /50%\+ win rate/ }));
+    expect(within(screen.getByRole('radiogroup', { name: 'Choose your starter' })).getByRole('radio', { name: /Leather Cowl/ })).toBeInTheDocument();
+  });
+
   it("puts Sama's build first on the builds tab", async () => {
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const mine = await screen.findByRole('region', { name: "Sama's build" });

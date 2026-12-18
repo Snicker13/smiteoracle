@@ -9,6 +9,8 @@ import { ItemIcon } from './ItemIcon';
 import { Chip } from './ui';
 
 export const LOW_SAMPLE = 100;
+export const MIN_WIN_RATE = 0.5; // builds below this are hidden unless the viewer switches the filter off
+const winning = <T extends { winRate: number }>(list: T[] | undefined) => (list ?? []).filter((x) => x.winRate >= MIN_WIN_RATE);
 const pct = (n: number, digits = 0) => `${(n * 100).toFixed(digits)}%`;
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const rangeTitle = (r: PlayedRate) => `${pct(r.winRate, 1)} win rate over ${r.games.toLocaleString()} games (likely range ${pct(r.lo, 1)}–${pct(r.hi, 1)})`;
@@ -114,10 +116,10 @@ function SlotRow({ slots }: { slots: PlayedSlot[] }) {
   );
 }
 
-function StarterBuildView({ sb, tier }: { sb: PlayedStarterBuild; tier: Tier }) {
-  const paths = sb.paths ?? [];
+function StarterBuildView({ sb, tier, onlyWinning }: { sb: PlayedStarterBuild; tier: Tier; onlyWinning: boolean }) {
+  const paths = onlyWinning ? winning(sb.paths) : sb.paths ?? [];
   const [pi, setPi] = useState(0);
-  const path = paths.length > 1 ? paths[Math.min(pi, paths.length - 1)] : undefined;
+  const path = paths.length > 1 || (paths.length === 1 && onlyWinning && (sb.paths?.length ?? 0) > 1) ? paths[Math.min(pi, paths.length - 1)] : undefined;
   return (
     <div className="space-y-4">
       <p className="num text-sm text-mist">
@@ -166,42 +168,57 @@ type Tier = 'top' | 'all';
 
 /** Pick a rank and a starter and see the build that players who started with it went on to make. */
 function StarterPicker({ role }: { role: PlayedRole }) {
-  const top = role.starterBuildsTop ?? [];
-  const all = role.starterBuilds ?? [];
-  const [tier, setTier] = useState<Tier>(top.length ? 'top' : 'all');
+  const [onlyWinning, setOnlyWinning] = useState(true);
+  const f = (l: PlayedStarterBuild[] | undefined) => (onlyWinning ? winning(l) : l ?? []);
+  const top = f(role.starterBuildsTop);
+  const all = f(role.starterBuilds);
+  const [tierChoice, setTier] = useState<Tier | null>(null);
   const [sel, setSel] = useState(0);
+  if (!role.starterBuilds?.length && !role.starterBuildsTop?.length) return null;
+  const tier: Tier = tierChoice ?? (top.length ? 'top' : 'all');
   const list = tier === 'top' ? top : all;
-  if (!all.length && !top.length) return null;
   const cur = list.length ? list[Math.min(sel, list.length - 1)] : undefined;
   const pill = (on: boolean) => `flex items-center gap-2 rounded border px-3 py-2 text-left transition-colors ${on ? 'border-gold bg-gold/10 text-gold-soft' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`;
   return (
     <div className="space-y-4">
-      <div>
-        <h4 className="label" id="rank-pick">Players</h4>
-        <div role="radiogroup" aria-labelledby="rank-pick" className="mt-2 flex flex-wrap gap-2">
-          {([['top', 'Demigod only', 'top rank, 5000+ SR', top.length > 0], ['all', 'Master and above', '4400+ SR', all.length > 0]] as const).map(([id, label, hint, ok]) => (
-            <button key={id} type="button" role="radio" aria-checked={tier === id} disabled={!ok} onClick={() => { setTier(id); setSel(0); }} className={`${pill(tier === id)} disabled:cursor-not-allowed disabled:opacity-40`}>
-              <span className="font-cond text-[1.05rem]">{label}</span>
-              <span className="text-xs text-fog">{ok ? hint : 'no builds'}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div>
-        <h4 className="label" id="starter-pick">Choose your starter</h4>
-        <div role="radiogroup" aria-labelledby="starter-pick" className="mt-2 flex flex-wrap gap-2">
-          {list.map((sb, i) => {
-            const on = sb === cur;
-            return (
-              <button key={sb.starter.name} type="button" role="radio" aria-checked={on} onClick={() => setSel(i)} className={pill(on)}>
-                <span className="font-cond text-[1.05rem]">{sb.starter.name}</span>
-                <span className="num text-xs text-fog">{sb.builds} builds · {pct(sb.winRate)} won</span>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h4 className="label" id="rank-pick">Players</h4>
+          <div role="radiogroup" aria-labelledby="rank-pick" className="mt-2 flex flex-wrap gap-2">
+            {([['top', 'Demigod only', 'top rank, 5000+ SR', top.length > 0], ['all', 'Master and above', '4400+ SR', all.length > 0]] as const).map(([id, label, hint, ok]) => (
+              <button key={id} type="button" role="radio" aria-checked={tier === id} disabled={!ok} onClick={() => { setTier(id); setSel(0); }} className={`${pill(tier === id)} disabled:cursor-not-allowed disabled:opacity-40`}>
+                <span className="font-cond text-[1.05rem]">{label}</span>
+                <span className="text-xs text-fog">{ok ? hint : onlyWinning ? 'none at 50%+' : 'no builds'}</span>
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-mist">
+          <input type="checkbox" checked={onlyWinning} onChange={(e) => { setOnlyWinning(e.target.checked); setTier(null); setSel(0); }} className="h-4 w-4 accent-[var(--color-gold)]" />
+          Only builds with 50%+ win rate
+        </label>
       </div>
-      {cur && <StarterBuildView key={`${tier}-${cur.starter.name}`} sb={cur} tier={tier} />}
+      {list.length ? (
+        <>
+          <div>
+            <h4 className="label" id="starter-pick">Choose your starter</h4>
+            <div role="radiogroup" aria-labelledby="starter-pick" className="mt-2 flex flex-wrap gap-2">
+              {list.map((sb, i) => {
+                const on = sb === cur;
+                return (
+                  <button key={sb.starter.name} type="button" role="radio" aria-checked={on} onClick={() => setSel(i)} className={pill(on)}>
+                    <span className="font-cond text-[1.05rem]">{sb.starter.name}</span>
+                    <span className="num text-xs text-fog">{sb.builds} builds · {pct(sb.winRate)} won</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {cur && <StarterBuildView key={`${tier}-${cur.starter.name}-${onlyWinning}`} sb={cur} tier={tier} onlyWinning={onlyWinning} />}
+        </>
+      ) : (
+        <p className="text-mist">No starter reached a 50% win rate in these games. Untick “Only builds with 50%+ win rate” to see all builds.</p>
+      )}
     </div>
   );
 }
@@ -210,14 +227,17 @@ function StarterPicker({ role }: { role: PlayedRole }) {
 export function TopPlayedBuild({ godId, roleId, onOpen }: { godId: string; roleId: RoleId; onOpen: () => void }) {
   const { played, role } = useRole(godId, roleId);
   if (played.status !== 'ready' || !role) return null;
-  const isTop = Boolean(role.starterBuildsTop?.length);
-  const sb = (isTop ? role.starterBuildsTop : role.starterBuilds)?.[0];
-  if (!sb) return null;
+  const topWin = winning(role.starterBuildsTop);
+  const allWin = winning(role.starterBuilds);
+  const isTop = topWin.length > 0;
+  const sb = isTop ? topWin[0] : allWin[0];
+  if (!sb) return <p className="text-mist">No ranked build reached a 50% win rate. <button type="button" onClick={onOpen} className="link font-cond">See all builds</button></p>;
+  const best = sb.paths?.filter((p) => p.winRate >= MIN_WIN_RATE)[0];
   return (
     <div>
-      <p className="label">Most common {isTop ? 'Demigod' : 'Master+'} build ({sb.builds} games)</p>
+      <p className="label">Most played {isTop ? 'Demigod' : 'Master+'} build with 50%+ win rate ({best ? `${best.builds} games, ${pct(best.winRate)} won` : `${sb.builds} games, ${pct(sb.winRate)} won`})</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        {[sb.starter, ...sb.slots.map((x) => x.picks[0])].map((r) => <RefIcon key={r.name} r={r} size={40} showName={false} />)}
+        {[sb.starter, ...(best ? best.slots : sb.slots).map((x) => x.picks[0])].map((r) => <RefIcon key={r.name} r={r} size={40} showName={false} />)}
       </div>
       <button type="button" onClick={onOpen} className="link mt-3 font-cond">Other starters and full build</button>
     </div>

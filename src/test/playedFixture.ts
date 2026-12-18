@@ -23,6 +23,7 @@ export const playedFixture: PlayedData = {
           starterBuildsTop: [
             { starter: blue, builds: 20, wins: 10, winRate: 0.5, demigodBuilds: 20, slots: slots(20, ['shifters-shield', "Shifter's Shield"], ['freyas-tears', "Freya's Tears"]), relics: [pick('blink-rune', 'Blink Rune', 9)] },
             { starter: axe, builds: 16, wins: 8, winRate: 0.5, demigodBuilds: 16, slots: slots(16, ['shifters-shield', "Shifter's Shield"]), relics: [] },
+            { starter: { itemId: 'leather-cowl', name: 'Leather Cowl' }, builds: 10, wins: 4, winRate: 0.4, demigodBuilds: 10, slots: slots(10, ['bloodforge', 'Bloodforge']), relics: [] },
           ],
           starterBuilds: [
             {
