@@ -6,13 +6,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 
 export const NAV = [
   { to: '/', label: 'Home', end: true },
-  { to: '/gods', label: 'Gods' },
-  { to: '/builds', label: 'Builds' },
   { to: '/tier-lists', label: 'Tier lists' },
-  { to: '/counter-picks', label: 'Counter picks' },
-  { to: '/compare', label: 'Compare' },
-  { to: '/team-builder', label: 'Team builder' },
-  { to: '/items', label: 'Items' },
   { to: '/patch-notes', label: 'Patch notes' },
 ];
 
@@ -49,7 +43,7 @@ export function Layout() {
       <header className="sticky top-0 z-30 border-b border-rim/80 bg-abyss/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Wordmark />
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden sm:block">
             <ul className="flex items-center gap-0.5">
               {NAV.map((n) => (
                 <li key={n.to}><NavLink to={n.to} end={n.end} className={linkClass}>{n.label}</NavLink></li>
@@ -59,7 +53,7 @@ export function Layout() {
           <span className="hidden font-cond text-sm text-fog xl:inline">Patch {dataset.meta.currentPatch}</span>
           <button
             type="button"
-            className="rounded p-2 text-mist lg:hidden"
+            className="rounded p-2 text-mist sm:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -69,8 +63,8 @@ export function Layout() {
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Main" className="border-t border-rim bg-deep lg:hidden">
-            <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-4 py-3 sm:grid-cols-3">
+          <nav id="mobile-nav" aria-label="Main" className="border-t border-rim bg-deep sm:hidden">
+            <ul className="mx-auto grid max-w-7xl grid-cols-3 gap-1 px-4 py-3">
               {NAV.map((n) => (
                 <li key={n.to}><NavLink to={n.to} end={n.end} className={linkClass}>{n.label}</NavLink></li>
               ))}

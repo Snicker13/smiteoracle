@@ -54,7 +54,7 @@ npm run sync-images    # refresh god/item image file names from the wiki list pa
 Pushing to `main` is the whole deployment:
 
 1. `.github/workflows/build-site.yml` runs the tests, builds the site and force-pushes the finished files to the `site` branch.
-2. The Cloudflare Pages project **smiteoracle** runs `deploy/cloudflare-worker.js` as its `_worker.js`. It serves files from the `site` branch (via raw.githubusercontent.com), returns `index.html` for page routes so direct links work, and caches responses at Cloudflare's edge (hashed assets for a year, everything else for 2 minutes).
+2. The Cloudflare Pages project **smiteoracle** runs `deploy/cloudflare-worker.js` as its `_worker.js`. It serves files from the `site` branch (via raw.githubusercontent.com), returns `index.html` for page routes so direct links work, and caches hashed assets at Cloudflare's edge for a year; `index.html` is never edge-cached.
 
 New builds are live within a few minutes of the action finishing (GitHub's raw file cache can add up to about 5 minutes). No API tokens or secrets are stored anywhere.
 

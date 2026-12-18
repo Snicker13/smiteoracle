@@ -1,6 +1,6 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ConfigPicker, type PickerValue } from '../components/ConfigPicker';
 import { GodPortrait } from '../components/GodPortrait';
 import { RoleIcon } from '../components/RoleIcon';
@@ -8,7 +8,7 @@ import { Notice, PageHeader, TierBadge } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { recommendPicks } from '../lib/analysis';
-import { godUrl } from '../lib/url';
+import { decodeConfig, godUrl } from '../lib/url';
 import type { RoleId } from '../types/data';
 import { NO_ASPECT } from '../types/data';
 
@@ -17,8 +17,11 @@ const empty = (): PickerValue => ({ godId: '', aspectId: NO_ASPECT, roleId: null
 export default function CounterPicksPage() {
   const ds = useData();
   useDocumentMeta('Counter picks', 'Find a SMITE 2 pick for your role against known enemy gods, aspects and roles.');
-  const [role, setRole] = useState<RoleId>('mid');
-  const [enemies, setEnemies] = useState<PickerValue[]>([empty()]);
+  const [params] = useSearchParams();
+  const preset = decodeConfig(params.get('enemy'));
+  const presetOk = preset && ds.god(preset.godId) ? preset : null;
+  const [role, setRole] = useState<RoleId>(presetOk?.roleId ?? 'mid');
+  const [enemies, setEnemies] = useState<PickerValue[]>(presetOk ? [presetOk] : [empty()]);
   const [allies, setAllies] = useState<PickerValue[]>([]);
   const [includeAspects, setIncludeAspects] = useState(true);
 

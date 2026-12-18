@@ -1,4 +1,4 @@
-import { Check, Link2, Star } from 'lucide-react';
+import { Check, Columns2, Link2, Package, Star, Swords, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
@@ -13,7 +13,7 @@ import { aspectOptions, resolveConfig, roleAfterAspectChange, roleCells } from '
 import { CONTEXT_LABEL, MATCHUP_LABEL, TIER_LABEL, isViable, titleCase } from '../lib/format';
 import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
-import { godUrl, type GodTab } from '../lib/url';
+import { encodeConfig, godUrl, type GodTab } from '../lib/url';
 import type { Matchup, Profile, RoleId } from '../types/data';
 import { NO_ASPECT } from '../types/data';
 import { NotFoundPage } from './NotFoundPage';
@@ -215,6 +215,20 @@ export function GodDetailPage() {
           </Notice>
         )}
       </div>
+
+      {/* Tools that open with this god pre-filled */}
+      <nav aria-label={`Tools for ${god.name}`} className="mt-6 flex flex-wrap gap-2">
+        {[
+          { to: `/counter-picks?enemy=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Swords, label: `Counter picks vs ${god.name}` },
+          { to: `/compare?a=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Columns2, label: `Compare ${god.name}` },
+          { to: `/team-builder?${cfg.roleId}=${god.id}:${cfg.aspectId}`, icon: Users, label: `Team with ${god.name}` },
+          { to: '/items', icon: Package, label: 'Item database' },
+        ].map(({ to, icon: Icon, label }) => (
+          <Link key={label} to={to} className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft">
+            <Icon size={16} aria-hidden="true" /> {label}
+          </Link>
+        ))}
+      </nav>
 
       {/* Tabs */}
       <div role="tablist" aria-label={`${god.name} sections`} className="mt-8 flex gap-1 overflow-x-auto border-b border-rim">

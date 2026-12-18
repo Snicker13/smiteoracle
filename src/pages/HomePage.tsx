@@ -93,10 +93,7 @@ export function HomePage() {
       )}
 
       <section aria-labelledby="recent-builds">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="recent-builds" className="font-display text-2xl">Recently updated builds</h2>
-          <Link to="/builds" className="link font-cond">All builds</Link>
-        </div>
+        <h2 id="recent-builds" className="font-display text-2xl">Recently updated builds</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {recentBuilds.map((b) => {
             const g = ds.god(b.godId)!;

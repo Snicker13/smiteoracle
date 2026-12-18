@@ -1,5 +1,5 @@
 // _worker.js for the Cloudflare Pages project "smiteoracle".
-// Serves the built site from the `site` branch of github.com/Snicker13/smiteoracle, which the
+// Serves the built site from the "site" branch of github.com/Snicker13/smiteoracle, which the
 // "Build site" GitHub Action updates on every push to main. Every path without a file extension
 // gets index.html, so direct links and refreshes work. Responses are cached at Cloudflare's edge.
 const ORIGIN = 'https://raw.githubusercontent.com/Snicker13/smiteoracle/site';
@@ -19,9 +19,12 @@ export default {
     const isFile = Boolean(ext);
     if (!isFile) path = '/index.html';
     const hashed = path.startsWith('/assets/');
-    const upstream = await fetch(ORIGIN + encodeURI(path), {
-      cf: { cacheEverything: true, cacheTtl: hashed ? 31536000 : 120 },
-    });
+    // Hashed assets never change: cache them for a year. Everything else (index.html) bypasses
+    // Cloudflare's cache so a new build is visible as soon as GitHub serves it.
+    const upstream = await fetch(
+      ORIGIN + encodeURI(path),
+      hashed ? { cf: { cacheEverything: true, cacheTtl: 31536000 } } : { cache: 'no-store' },
+    );
     if (!upstream.ok) {
       return new Response(isFile ? 'Not found' : 'Site is being deployed, try again in a minute.', {
         status: upstream.status === 404 ? 404 : 502,

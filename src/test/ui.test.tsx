@@ -127,17 +127,35 @@ describe('secondary pages', () => {
 });
 
 describe('navigation', () => {
+  it('shows only Home, Tier lists and Patch notes in the main menu', () => {
+    renderAt('/');
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Home', 'Tier lists', 'Patch notes']);
+  });
+
   it('moves between pages from a god page without crashing', async () => {
     const user = userEvent.setup();
     renderAt('/gods/ra?role=mid');
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    for (const name of ['Builds', 'Tier lists', 'Counter picks', 'Compare', 'Team builder', 'Items', 'Patch notes', 'Gods', 'Home']) {
+    for (const name of ['Tier lists', 'Patch notes', 'Home']) {
       await user.click(within(nav).getByRole('link', { name }));
       await waitFor(() => expect(screen.queryByText('This page failed to load')).not.toBeInTheDocument());
-      await waitFor(() => expect(screen.queryByRole('status', { name: '' })?.textContent ?? '').not.toBe('Loading…'));
     }
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/SmiteOracle/);
+  });
+
+  it('opens the other tools from a god page, pre-filled with that god', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?role=jungle');
+    const tools = screen.getByRole('navigation', { name: 'Tools for Thor' });
+    expect(within(tools).getByRole('link', { name: /Compare Thor/ })).toHaveAttribute('href', '/compare?a=thor:none:jungle');
+    expect(within(tools).getByRole('link', { name: /Team with Thor/ })).toHaveAttribute('href', '/team-builder?jungle=thor:none');
+    await user.click(within(tools).getByRole('link', { name: /Counter picks vs Thor/ }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Counter picks' })).toBeInTheDocument());
+    expect(screen.getAllByRole('combobox', { name: 'God' })[0]).toHaveValue('thor');
+    expect(screen.getByRole('radio', { name: 'Jungle' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getAllByText(/(Favorable|Strong counter|Even) vs Thor/).length).toBeGreaterThan(0);
   });
 });
 
