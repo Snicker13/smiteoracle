@@ -17,6 +17,14 @@ Dataset 0.1.0, checked against SMITE 2 **OB50 "Protector of the Dead"** (15 Dec 
 
 Known discrepancy: the wiki item list showed Bloodforge at 2550 gold, its item page at 2650 (after the OB50 change). SmiteOracle uses 2650.
 
+## Match data (smitebrain)
+
+| Data | Coverage | Source |
+|---|---|---|
+| Ranked stats | Win rate, games and role share for all 98 gods; most-built starters, relics and items, aspect use and common-opponent results for every god-role combination with at least 15 games (328 on 18 Dec 2026). Ranked Conquest, Master and above, last 30 days | Public smitebrain API (api.smitebrain.com), refreshed daily by the Build site workflow. Credited as "Stats by smitebrain" wherever it appears |
+
+Aggregates only; no individual players or matches are stored.
+
 ## Editorial (maintainer opinion, draft, not reviewed by a second person)
 
 | Data | Coverage | Confidence |
@@ -31,7 +39,7 @@ Ratings come from reading kits and aspect changes, not from match results. They 
 
 ## Missing (shown as "insufficient data")
 
-- Win rate, pick rate and sample size for everything. No permitted public SMITE 2 statistics source exists.
+- Win rates per aspect and per editorial build (smitebrain's numbers are per god and role).
 - Matchups for most gods (only 70 exist).
 - God-specific builds for 82 gods (they use archetype builds for now).
 - Ymir with Aspect of Shattering in Jungle and Mid (released 15 Dec 2026, too new to assess).

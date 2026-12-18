@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { PageHeader } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -7,16 +8,16 @@ export default function AboutPage() {
   useDocumentMeta('Data and sources', 'Where SmiteOracle data comes from, what is verified and what is editorial.');
   const full = d.gods.filter((g) => g.detailLevel === 'full');
   const verifiedItems = d.items.filter((i) => i.verification === 'verified').length;
-  const rows: [string, string, string][] = [
+  const rows: [string, string, ReactNode][] = [
     ['Roster', `${d.gods.length} gods: name, pantheon, attack type, wiki role, release date`, 'Verified against the SMITE 2 Wiki'],
-    ['Kits', `${full.length} gods: ${full.map((g) => g.name).join(', ')}`, 'Verified, summarised in our own words'],
+    ['Kits', `${full.length} gods`, 'Verified, summarised in our own words'],
     ['Aspects', `${d.aspects.length} aspects`, 'Verified from god pages and patch notes'],
     ['Items', `${d.items.length} items, ${verifiedItems} with stats and effects`, 'Costs from the item list; stats from item pages'],
     ['Role ratings', `${d.viability.length} god × aspect × role ratings`, 'Editorial draft, low to medium confidence'],
     ['Builds', `${d.builds.length} builds`, 'Editorial draft'],
     ['Matchups', `${d.matchups.length} matchups`, 'Editorial draft'],
     ['Images', `${d.gods.filter((g) => g.image).length} god icons, ${d.items.filter((i) => i.image).length} item icons`, 'Loaded from the SMITE 2 Wiki at view time; not copied into SmiteOracle'],
-    ['Win rate, pick rate, sample size', 'None', 'No permitted public statistics source exists'],
+    ['Ranked stats and played builds', 'Win rate and games per god and role, most-built items, aspect use, results against common opponents. Ranked Conquest, Master and above, last 30 days', <>Stats by <a className="link" href="https://smitebrain.com" target="_blank" rel="noreferrer">smitebrain</a> (public API, refreshed daily)</>],
   ];
   return (
     <div className="max-w-4xl">

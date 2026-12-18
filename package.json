@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate-data.ts",
     "check-sources": "tsx scripts/check-sources.ts",
+    "sync-played": "tsx scripts/sync-smitebrain.ts",
     "sync-images": "tsx scripts/sync-images.ts",
     "lint:types": "tsc -b --noEmit"
   },

@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
+import { PlayedBuild, PlayedMatchups, PlayedSummary } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
-import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, StatsOrNone, TierBadge, tierTextClass } from '../components/ui';
+import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useFavorites, useRecent } from '../hooks/useStoredList';
@@ -324,7 +325,7 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
           </div>
           <p className="mt-4 max-w-prose leading-relaxed text-parchment">{v.explanation}</p>
           {v.playstyle && <p className="mt-3 max-w-prose leading-relaxed text-mist"><span className="label">How to play: </span>{v.playstyle}</p>}
-          <div className="mt-4 border-t border-rim pt-3"><StatsOrNone stats={v.stats} /></div>
+          <div className="mt-4 border-t border-rim pt-3"><PlayedSummary godId={godId} roleId={roleId} /></div>
         </section>
 
         {(v.strengths || v.weaknesses) && (
@@ -395,23 +396,33 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
 /* ---------- Builds ---------- */
 
 function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
+  return (
+    <div className="space-y-8">
+      <PlayedBuild godId={godId} roleId={roleId} />
+      <EditorialBuilds godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} />
+    </div>
+  );
+}
+
+function EditorialBuilds({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
   const ds = useData();
   const v = ds.viability(godId, aspectId, roleId);
   const builds = ds.builds(godId, aspectId, roleId);
   if (!v || !isViable(v.tier))
     return (
-      <InsufficientData title={v ? `No build: rated ${TIER_LABEL[v.tier].toLowerCase()}` : 'Insufficient data'}>
+      <InsufficientData title={v ? `No editorial build: rated ${TIER_LABEL[v.tier].toLowerCase()}` : 'No editorial build'}>
         {v
-          ? 'SmiteOracle does not publish builds for setups that are off-meta, not recommended or unassessed. Pick a role with a rating of C or better above.'
+          ? 'SmiteOracle writes its own builds only for setups rated C or better. What ranked players build is shown above.'
           : 'This configuration has not been assessed yet.'}
       </InsufficientData>
     );
   if (!builds.length)
-    return <InsufficientData title="No build yet">This setup is rated {v.tier}, but nobody has written and reviewed a build for it yet.</InsufficientData>;
+    return <InsufficientData title="No editorial build yet">This setup is rated {v.tier}, but nobody has written and reviewed a build for it yet.</InsufficientData>;
   return (
     <div className="space-y-6">
+      <h3 className="font-display text-xl">Editorial builds</h3>
       <p className="max-w-prose text-sm text-fog">
-        Builds are editorial drafts for patch {ds.dataset.meta.currentPatch}. Item stats and costs come from the SMITE 2 Wiki; hover or focus an item for details.
+        SmiteOracle&apos;s own drafts for patch {ds.dataset.meta.currentPatch}, written from the kits. Item stats and costs come from the SMITE 2 Wiki; hover or focus an item for details.
       </p>
       {builds.map((b) => <BuildCard key={b.id} build={b} shareUrl={shareUrl} />)}
     </div>
@@ -454,7 +465,6 @@ function MatchupRow({ m }: { m: Matchup }) {
         <EditorialChip confidence={m.confidence} />
         {m.aspectId === '*' && <Chip>Applies to every aspect of this god</Chip>}
       </div>
-      <div className="mt-2"><StatsOrNone stats={m.stats} /></div>
     </li>
   );
 }
@@ -469,9 +479,12 @@ function MatchupsTab({ godId, aspectId, roleId }: { godId: string; aspectId: str
     : 'Lane matchups come first, then team-fight threats.';
   if (!list.length)
     return (
-      <InsufficientData>
-        No matchups are recorded for this god, aspect and role. Matchups are only written where the kits support a clear judgement, so none are inferred here.
-      </InsufficientData>
+      <div className="space-y-8">
+        <PlayedMatchups godId={godId} roleId={roleId} />
+        <InsufficientData title="No editorial matchups">
+          No editorial matchups are written for this god, aspect and role. They are only written where the kits support a clear judgement.
+        </InsufficientData>
+      </div>
     );
   const block = (title: string, items: Matchup[], tone: string, empty: string) => (
     <section aria-label={title}>
@@ -481,7 +494,8 @@ function MatchupsTab({ godId, aspectId, roleId }: { godId: string; aspectId: str
   );
   return (
     <div className="space-y-8">
-      <p className="max-w-prose text-sm text-fog">{focus} All ratings are editorial theorycraft from the kits; no matchup win rates are available.</p>
+      <PlayedMatchups godId={godId} roleId={roleId} />
+      <p className="max-w-prose text-sm text-fog">{focus} The ratings below are editorial theorycraft from the kits.</p>
       {block('Best picks against this god', s.counters, 'text-bad', 'No recorded counters for this setup.')}
       {block('Strong against', s.strongAgainst, 'text-good', 'No recorded favourable matchups for this setup.')}
       {block('Even or skill-dependent', s.neutral, 'text-even', 'No recorded even matchups for this setup.')}

@@ -48,7 +48,7 @@ describe('god detail page', () => {
     expect(currentLocation).toContain('aspect=thermotherapy');
     await user.click(screen.getByRole('button', { name: 'Show Mid anyway' }));
     expect(pillar(/^Mid:/)).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/No build: rated off-meta/)).toBeInTheDocument();
+    expect(screen.getByText(/No editorial build: rated off-meta/)).toBeInTheDocument();
   });
 
   it('keeps the role when it is viable with the new aspect', async () => {
@@ -63,7 +63,7 @@ describe('god detail page', () => {
     renderAt('/gods/ra?role=jungle&tab=builds');
     expect(screen.getAllByText(/Not recommended/).length).toBeGreaterThan(0);
     expect(screen.getByText(/No competitive build is offered/)).toBeInTheDocument();
-    expect(screen.getByText(/No build: rated not recommended/)).toBeInTheDocument();
+    expect(screen.getByText(/No editorial build: rated not recommended/)).toBeInTheDocument();
   });
 
   it('shows insufficient data for gods without a reviewed guide and never shows percentages', () => {
@@ -173,5 +173,22 @@ describe('official images', () => {
     expect(screen.getByRole('img', { name: 'Neith emblem' })).toBeInTheDocument();
     fireEvent.error(qin);
     expect(screen.getAllByRole('button', { name: "Qin's Blade" })[0].querySelector('svg')).not.toBeNull();
+  });
+});
+
+describe('played builds (smitebrain)', () => {
+  it('shows what ranked players build, with the smitebrain credit, even for roles without an editorial build', async () => {
+    renderAt('/gods/yemoja?aspect=none&role=support&tab=builds');
+    expect(await screen.findByRole('region', { name: 'Played build' })).toBeInTheDocument();
+    const panel = screen.getByRole('region', { name: 'Played build' });
+    expect(within(panel).getByText('What ranked players build')).toBeInTheDocument();
+    expect(within(panel).getByRole('link', { name: 'smitebrain' })).toHaveAttribute('href', 'https://smitebrain.com');
+    expect(within(panel).getByText(/Popularity is not purchase order/)).toBeInTheDocument();
+  });
+
+  it('shows the ranked win rate on the overview instead of "insufficient data"', async () => {
+    renderAt('/gods/yemoja?aspect=none&role=support');
+    expect(await screen.findByText(/win rate as Support over/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'smitebrain' }).length).toBeGreaterThan(0);
   });
 });

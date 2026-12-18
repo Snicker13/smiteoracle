@@ -170,3 +170,16 @@ describe('patch freshness', () => {
     expect(isOutdated({ patch: 'OB50' }, localDataset.meta)).toBe(false);
   });
 });
+
+describe('played builds snapshot', () => {
+  it('matches the dataset and carries the smitebrain attribution', async () => {
+    const { validatePlayed } = await import('../lib/validatePlayed');
+    const played = (await import('../data/played-builds.json')).default as unknown as import('../types/played').PlayedData;
+    expect(validatePlayed(localDataset, played).errors).toEqual([]);
+    expect(played.source.name).toBe('smitebrain');
+    const broken = JSON.parse(JSON.stringify(played));
+    const firstRole = Object.values(broken.gods[Object.keys(broken.gods)[0]].roles)[0] as { core: { itemId?: string }[] };
+    firstRole.core[0].itemId = 'not-an-item';
+    expect(validatePlayed(localDataset, broken).errors.some((e) => e.includes('not-an-item'))).toBe(true);
+  });
+});

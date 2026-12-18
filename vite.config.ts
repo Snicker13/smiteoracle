@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
-            { name: 'data', test: /src[\\/]data[\\/].*\.json/ },
+            { name: 'data', test: /src[\\/]data[\\/](?!played-builds)[^\\/]*\.json/ },
           ],
         },
       },

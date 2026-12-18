@@ -1,0 +1,61 @@
+import type { RoleId } from './data';
+
+/** Aggregated ranked match data from the public smitebrain API (https://smitebrain.com). Real numbers, never estimated. */
+export interface PlayedRate {
+  games: number;
+  winRate: number; // 0..1
+  lo: number; // lower bound of the win-rate interval
+  hi: number; // upper bound
+}
+
+export interface PlayedItem extends PlayedRate {
+  itemId?: string; // our item id, when the item exists in items.json
+  name: string;
+  useRate: number; // 0..1 share of games in this role that used the item
+}
+
+export interface PlayedAspect extends PlayedRate {
+  aspectId: string | null; // 'none' for No Aspect, null if the aspect is not in aspects.json
+  name: string;
+  useRate: number;
+}
+
+export interface PlayedMatchup extends PlayedRate {
+  opponentGodId: string;
+  opponentRole: RoleId | null;
+  delta: number; // win-rate difference against this god's usual win rate in the role
+}
+
+export interface PlayedRole extends PlayedRate {
+  share: number; // share of this god's games played in this role
+  aspects: PlayedAspect[];
+  starters: PlayedItem[];
+  relics: PlayedItem[];
+  core: PlayedItem[];
+  matchups: PlayedMatchup[];
+}
+
+export interface PlayedGod extends PlayedRate {
+  pickRate: number;
+  roles: Partial<Record<RoleId, PlayedRole>>;
+}
+
+export interface PlayedSource {
+  name: string;
+  url: string;
+  api: string;
+  rank: string;
+  rankLabel: string;
+  window: string;
+  startsAt: string;
+  endsAt: string;
+  patches: string[];
+  computedAt: string;
+  fetchedAt: string;
+  sample: { matches: number; games: number; winRate: number };
+}
+
+export interface PlayedData {
+  source: PlayedSource;
+  gods: Record<string, PlayedGod>;
+}

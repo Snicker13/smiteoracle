@@ -2,11 +2,23 @@
 # branch. smiteoracle.pages.dev (a Cloudflare Pages project with a small _worker.js, see
 # deploy/cloudflare-worker.js) serves the files from that branch, so pushing to main is the
 # whole deployment. No secrets or API tokens are needed.
+#
+# Once a day (and on manual runs with "refresh" ticked) it first refreshes the ranked stats in
+# src/data/played-builds.json from the public smitebrain API, checks them and commits the new
+# snapshot to main. A commit made with GITHUB_TOKEN does not start other workflow runs, so the
+# build below runs in the same job.
 name: Build site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '37 14 * * *'
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Refresh ranked stats from smitebrain first
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -15,7 +27,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +35,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Refresh ranked stats from smitebrain
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+        run: |
+          npm run sync-played
+          npx tsx scripts/validate-data.ts
+          if git diff --quiet -- src/data/played-builds.json; then echo "No change in ranked stats."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/played-builds.json
+          git commit -qm "Refresh ranked stats from smitebrain"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
       - run: npm test
       - run: npm run build
       - name: Publish dist/ to the site branch
