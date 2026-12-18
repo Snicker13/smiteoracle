@@ -198,7 +198,7 @@ describe('played builds (smitebrain)', () => {
     await user.click(second);
     expect(second).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByText(new RegExp(`started with ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))).toBeInTheDocument();
-    expect(screen.getAllByText(/^Item 1$/).length).toBe(1);
+    expect(within(screen.getByRole('region', { name: 'Played build' })).getAllByText(/^Item 1$/).length).toBe(1);
   });
 
   it('defaults to Demigod builds and folds the editorial builds away', async () => {
@@ -211,6 +211,14 @@ describe('played builds (smitebrain)', () => {
     expect(screen.getByText(/recent Master and above builds started with/)).toBeInTheDocument();
     const editorial = screen.getByText(/own editorial builds/).closest('details')!;
     expect(editorial).not.toHaveAttribute('open');
+  });
+
+  it("puts Sama's build first on the builds tab", async () => {
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const mine = await screen.findByRole('region', { name: "Sama's build" });
+    expect(within(mine).getByText(/After Freya's Tears/)).toBeInTheDocument();
+    const regions = screen.getAllByRole('region').map((r) => r.getAttribute('aria-label'));
+    expect(regions.indexOf("Sama's build")).toBeLessThan(regions.indexOf('Played build'));
   });
 
   it('shows the ranked win rate on the overview instead of "insufficient data"', async () => {
