@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { imageUrl } from '../lib/assets';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { titleCase } from '../lib/format';
 import { adviceFor, evidenceFor, slotHint } from '../lib/itemAdvice';
 import type { RoleId } from '../types/data';
-import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRef, PlayedRole, PlayedSlot, PlayedSource, PlayedStarterBuild } from '../types/played';
+import type { PlayedItem, PlayedMatchup, PlayedPick, PlayedRate, PlayedRef, PlayedRole, PlayedSlot, PlayedSource, PlayedStarterBuild } from '../types/played';
 import { GodPortrait } from './GodPortrait';
 import { ItemIcon } from './ItemIcon';
 import { Chip } from './ui';
@@ -137,38 +138,124 @@ function SlotOptions({ slots, groupMag }: { slots: PlayedSlot[]; groupMag?: numb
   );
 }
 
-function StarterBuildView({ sb, tier }: { sb: PlayedStarterBuild; tier: Tier; onlyWinning?: boolean }) {
+function PickWithAlts({ label, picks, total }: { label: string; picks: PlayedPick[]; total: number }) {
+  if (!picks.length) return null;
+  const [main, ...alts] = picks;
+  return (
+    <div className="flex gap-3">
+      <RefIcon r={main} size={44} showName={false} />
+      <div className="min-w-0">
+        <p className="label">{label}</p>
+        <p className="font-cond text-[1.05rem] leading-tight">{main.name} <span className="num text-xs text-fog">{main.count} of {total}</span></p>
+        {alts.length > 0 && <p className="text-xs text-fog">or {alts.map((a) => `${a.name} (${a.count})`).join(', ')}</p>}
+      </div>
+    </div>
+  );
+}
+
+const POTIONS = ['health-potion', 'mana-potion', 'multi-potion'];
+
+/** What to buy at the start: starter, relic, curio and potions. */
+function StartLoadout({ sb }: { sb: PlayedStarterBuild }) {
+  const ds = useData();
+  const starter = sb.starter.itemId ? ds.item(sb.starter.itemId) : undefined;
+  return (
+    <section className="rounded border border-rim p-4" aria-label="Start of the game">
+      <h4 className="font-cond text-lg text-gold-soft">Start of the game</h4>
+      <div className="mt-3 space-y-4">
+        <div className="flex gap-3">
+          <RefIcon r={sb.starter} size={44} showName={false} />
+          <div>
+            <p className="label">Starter</p>
+            <p className="font-cond text-[1.05rem] leading-tight">{sb.starter.name}{starter?.cost ? <span className="num text-xs text-fog"> {starter.cost} gold</span> : null}</p>
+          </div>
+        </div>
+        <PickWithAlts label="Relic" picks={sb.relics} total={sb.builds} />
+        <PickWithAlts label="Curio" picks={sb.curios ?? []} total={sb.builds} />
+        <div>
+          <p className="label">Potions</p>
+          <div className="mt-1 flex gap-2">
+            {POTIONS.map((id) => { const it = ds.item(id); return it ? <ItemIcon key={id} item={it} size={36} /> : null; })}
+          </div>
+          <p className="mt-1 text-sm text-mist">Spend the gold left after your starter on potions (50 gold each, up to 3 of each): Health Potions for lane sustain, a Mana Potion if you run low on mana, Multi Potions for a bit of both.</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-fog">Starter, relic and curio: what players with this starter took. Potions are a general tip; match data doesn&apos;t record them.</p>
+    </section>
+  );
+}
+
+/** Ability leveling from SmiteOracle's editorial build for this setup (match data has no skill order). */
+export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectId: string; roleId: RoleId }) {
+  const ds = useData();
+  const own = ds.builds(godId, aspectId, roleId)[0];
+  const fallback = own ? undefined : ds.dataset.builds.find((b) => b.godId === godId && b.aspectId === aspectId) ?? ds.dataset.builds.find((b) => b.godId === godId);
+  const b = own ?? fallback;
+  const abil = ds.abilities(godId)?.abilities ?? [];
+  const name = (slot: string) => abil.find((a) => a.slot === slot)?.name ?? `Ability ${slot}`;
+  return (
+    <section className="rounded border border-rim p-4" aria-label="Skill order">
+      <h4 className="font-cond text-lg text-gold-soft">Skill order</h4>
+      {b ? (
+        <>
+          <p className="mt-2 text-parchment">
+            <span className="label">Levels 1–3: </span>
+            <span className="num">{b.abilityOrder.firstLevels.map((s) => `${s} ${name(s)}`).join(' › ')}</span>
+          </p>
+          <p className="label mt-3">Then max in this order</p>
+          <ol className="mt-1 space-y-1">
+            {b.abilityOrder.priority.map((s, i) => (
+              <li key={s} className="flex items-center gap-2 text-[0.95rem]">
+                <span className="num w-5 text-fog">{i + 1}.</span>
+                <span className="num rounded border border-rim px-1.5 text-gold-soft">{s}</span>
+                <span className="text-mist">{name(s)}{s === '4' ? ' (whenever available)' : ''}</span>
+              </li>
+            ))}
+          </ol>
+          {b.abilityOrder.note && <p className="mt-2 text-sm text-fog">{b.abilityOrder.note}</p>}
+          <p className="mt-3 text-xs text-fog">
+            SmiteOracle&apos;s own recommendation from the kit; match data has no skill order.
+            {fallback && ` Taken from the ${titleCase(fallback.roleId)} build, as this role has none of its own.`}
+          </p>
+        </>
+      ) : (
+        <p className="mt-2 text-mist">No skill order written for this god yet.</p>
+      )}
+    </section>
+  );
+}
+
+function StarterBuildView({ sb, tier, godId, aspectId, roleId }: { sb: PlayedStarterBuild; tier: Tier; godId: string; aspectId: string; roleId: RoleId }) {
   return (
     <div className="space-y-4">
       <p className="num text-sm text-mist">
         {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
         {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
       </p>
+      <div className="grid gap-3 md:grid-cols-2">
+        <StartLoadout sb={sb} />
+        <SkillOrder godId={godId} aspectId={aspectId} roleId={roleId} />
+      </div>
       <div>
         <h4 className="label mb-2">Recommended items, slot by slot</h4>
         <SlotOptions slots={sb.slots} groupMag={sb.magEnemies} />
       </div>
-      {sb.relics.length > 0 && (
-        <div>
-          <h4 className="label">Relics with this starter</h4>
-          <ul className="mt-2 flex flex-wrap gap-4">
-            {sb.relics.map((r) => (
-              <li key={r.name} className="flex flex-col items-center gap-1">
-                <RefIcon r={r} />
-                <span className="num text-xs text-mist">{r.count} of {sb.builds}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 }
 
 type Tier = 'top' | 'all';
 
+/** Small picture inside a button (no nested button, so not ItemIcon). */
+function StarterIcon({ r }: { r: PlayedRef }) {
+  const ds = useData();
+  const it = r.itemId ? ds.item(r.itemId) : undefined;
+  const src = it?.image ? imageUrl(it.image) : null;
+  return src ? <img src={src} alt="" width={28} height={28} className="h-7 w-7 rounded" loading="lazy" /> : null;
+}
+
 /** Pick a rank and a starter and see the build that players who started with it went on to make. */
-function StarterPicker({ role }: { role: PlayedRole }) {
+function StarterPicker({ role, godId, aspectId, roleId }: { role: PlayedRole; godId: string; aspectId: string; roleId: RoleId }) {
   const [onlyWinning, setOnlyWinning] = useState(true);
   const f = (l: PlayedStarterBuild[] | undefined) => (onlyWinning ? winning(l) : l ?? []);
   const top = f(role.starterBuildsTop);
@@ -208,6 +295,7 @@ function StarterPicker({ role }: { role: PlayedRole }) {
                 const on = sb === cur;
                 return (
                   <button key={sb.starter.name} type="button" role="radio" aria-checked={on} onClick={() => setSel(i)} className={pill(on)}>
+                    <StarterIcon r={sb.starter} />
                     <span className="font-cond text-[1.05rem]">{sb.starter.name}</span>
                     <span className="num text-xs text-fog">{sb.builds} builds · {pct(sb.winRate)} won</span>
                   </button>
@@ -215,7 +303,7 @@ function StarterPicker({ role }: { role: PlayedRole }) {
               })}
             </div>
           </div>
-          {cur && <StarterBuildView key={`${tier}-${cur.starter.name}-${onlyWinning}`} sb={cur} tier={tier} onlyWinning={onlyWinning} />}
+          {cur && <StarterBuildView key={`${tier}-${cur.starter.name}-${onlyWinning}`} sb={cur} tier={tier} godId={godId} aspectId={aspectId} roleId={roleId} />}
         </>
       ) : (
         <p className="text-mist">No starter reached a 50% win rate in these games. Untick “Only builds with 50%+ win rate” to see all builds.</p>
@@ -252,7 +340,7 @@ export function useHasPlayedBuilds(godId: string, roleId: RoleId) {
 }
 
 /** The items high-rank players really build in this role, by popularity. */
-export function PlayedBuild({ godId, roleId }: { godId: string; roleId: RoleId }) {
+export function PlayedBuild({ godId, roleId, aspectId = 'none' }: { godId: string; roleId: RoleId; aspectId?: string }) {
   const ds = useData();
   const { played, role, source } = useRole(godId, roleId);
   const name = ds.god(godId)?.name ?? godId;
@@ -276,7 +364,7 @@ export function PlayedBuild({ godId, roleId }: { godId: string; roleId: RoleId }
       <p className="num text-sm text-mist" title={rangeTitle(role)}>
         {role.games.toLocaleString()} {titleCase(roleId)} games, {pct(role.winRate, 1)} win rate. All aspects together: {aspectLine(role) || 'No Aspect'}.
       </p>
-      <StarterPicker key={`${godId}-${roleId}`} role={role} />
+      <StarterPicker key={`${godId}-${roleId}`} role={role} godId={godId} aspectId={aspectId} roleId={roleId} />
       {role.starterBuilds?.length ? (
         <p className="text-xs text-fog">
           Each slot lists the items players with this starter bought there most often (at least twice), with when to take which. The advice comes from what each item does; enemy-team numbers are shown only where the difference is clear. Slot order is inventory order, which normally follows the buying order.

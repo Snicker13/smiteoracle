@@ -11,6 +11,7 @@ const CAT_STYLE: Record<Item['category'], { ring: string; fill: string; label: s
   hybrid: { ring: '#9a8cf8', fill: '#1d1838', label: 'Hybrid' },
   relic: { ring: '#79b8a3', fill: '#10251f', label: 'Relic' },
   curio: { ring: '#a3abc0', fill: '#1a1f2c', label: 'Curio' },
+  consumable: { ring: '#e07a9a', fill: '#2a1420', label: 'Consumable' },
 };
 
 export const categoryLabel = (c: Item['category']) => CAT_STYLE[c].label;

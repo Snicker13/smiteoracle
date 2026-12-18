@@ -240,6 +240,17 @@ describe('played builds (smitebrain)', () => {
     expect(within(screen.getByRole('radiogroup', { name: 'Choose your starter' })).getByRole('radio', { name: /Leather Cowl/ })).toBeInTheDocument();
   });
 
+  it('shows the start of the game (starter, relic, potions) and a skill order', async () => {
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const start = await screen.findByRole('region', { name: 'Start of the game' });
+    expect(within(start).getByText('Starter')).toBeInTheDocument();
+    expect(within(start).getByText('Relic')).toBeInTheDocument();
+    expect(within(start).getByRole('button', { name: 'Health Potion' })).toBeInTheDocument();
+    const skills = screen.getByRole('region', { name: 'Skill order' });
+    expect(within(skills).getByText(/Levels 1–3:/)).toBeInTheDocument();
+    expect(within(skills).getByText(/Fatal Strike/)).toBeInTheDocument();
+  });
+
   it("puts Sama's build first on the builds tab", async () => {
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const mine = await screen.findByRole('region', { name: "Sama's build" });

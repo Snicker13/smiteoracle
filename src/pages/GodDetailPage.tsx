@@ -406,7 +406,7 @@ function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspec
   return (
     <div className="space-y-8">
       {myBuildsFor(godId, aspectId, roleId).map((b) => <MyBuildCard key={b.id} b={b} />)}
-      <PlayedBuild godId={godId} roleId={roleId} />
+      <PlayedBuild godId={godId} roleId={roleId} aspectId={aspectId} />
       <EditorialBuilds godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} />
     </div>
   );

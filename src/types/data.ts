@@ -128,7 +128,7 @@ export interface RoleViability extends Provenance {
 }
 
 export type ItemCategory =
-  | 'starter' | 'upgraded-starter' | 'offensive' | 'defensive' | 'hybrid' | 'relic' | 'curio';
+  | 'starter' | 'upgraded-starter' | 'offensive' | 'defensive' | 'hybrid' | 'relic' | 'curio' | 'consumable';
 
 export interface ItemStat {
   stat: string; // canonical key, see STAT_LABELS

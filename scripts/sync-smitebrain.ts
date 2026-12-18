@@ -203,7 +203,11 @@ async function main() {
           return { first: ref(f), builds: pg.length, wins: w, winRate: r4(w / pg.length), slots: consensus(pg, f) };
         });
         const relicCount = new Map<string, number>();
-        for (const { b } of g) for (const e of b.equipment) if (e.slot === 'relic') relicCount.set(e.item, (relicCount.get(e.item) ?? 0) + 1);
+        const curioCount = new Map<string, number>();
+        for (const { b } of g) for (const e of b.equipment) {
+          if (e.slot === 'relic') relicCount.set(e.item, (relicCount.get(e.item) ?? 0) + 1);
+          if (e.slot === 'curio') curioCount.set(e.item, (curioCount.get(e.item) ?? 0) + 1);
+        }
         const wins = g.filter((x) => x.b.result === 'win').length;
         return {
           starter: ref(starter),
@@ -215,6 +219,7 @@ async function main() {
           slots,
           paths,
           relics: [...relicCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ ...ref(id), count: n })),
+          curios: [...curioCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ ...ref(id), count: n })),
         };
       });
   };

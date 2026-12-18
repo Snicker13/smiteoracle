@@ -48,6 +48,7 @@ export interface PlayedStarterBuild {
   slots: PlayedSlot[];
   paths?: PlayedPath[]; // the same starter split by first item, most played first
   relics: PlayedPick[];
+  curios?: PlayedPick[];
 }
 
 export interface PlayedSlot {
