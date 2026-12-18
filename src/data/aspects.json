@@ -358,5 +358,281 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified"
+ },
+ {
+  "id": "combustion",
+  "godId": "agni",
+  "name": "Aspect of Combustion",
+  "summary": "Attacks stack ignites that Flame Wave and Rain Fire detonate for burst.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Attacks ignite enemies, stacking up to 5 times."
+   },
+   {
+    "slot": "4",
+    "change": "Less base damage; consumes ignites for a burst."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Agni",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "death-march",
+  "godId": "ah-puch",
+  "name": "Aspect of the Death March",
+  "summary": "Corpses fuel Fleeting Breath and Wraith Call debuffs instead of raw explosions.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Corpses lower Fleeting Breath's cooldown instead of Corpse Explosion's."
+   },
+   {
+    "slot": "2",
+    "change": "Becomes Wraith Call: haunts gods, adding damage and heavy debuffs on ability hits."
+   },
+   {
+    "slot": "4",
+    "change": "Less damage per tick; adds a slowing debuff area."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ah_Puch",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "valor",
+  "godId": "amaterasu",
+  "name": "Aspect of Valor",
+  "summary": "Locks Divine Presence to an attack-power buff with speed and haste.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Always the red buff, adding Movement Speed, Haste and Attack Power on cast; no gold buff or heal."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Amaterasu",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "pride",
+  "godId": "anhur",
+  "name": "Aspect of Pride",
+  "summary": "Swaps the Protection shred for stacking Attack Speed on one target.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "No shred; hitting the same god with attacks gives up to 100% bonus Attack Speed."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Anhur",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "heartbreak",
+  "godId": "aphrodite",
+  "name": "Aspect of Heartbreak",
+  "summary": "Links to enemies instead of allies, turning her heals into damage on them.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Charms and links enemies instead of allies."
+   },
+   {
+    "slot": "2",
+    "change": "Also damages around every linked enemy."
+   },
+   {
+    "slot": "3",
+    "change": "Deals damage equal to its heal to linked enemies."
+   },
+   {
+    "slot": "4",
+    "change": "No damage immunity; fires an area kiss that links enemies."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Aphrodite",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "harmony",
+  "godId": "apollo",
+  "name": "Aspect of Harmony",
+  "summary": "Makes Apollo a utility carry/support that buffs allies and slows enemy attacks.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Free So Beautiful casts instead of attack speed."
+   },
+   {
+    "slot": "1",
+    "change": "Scales with item Health, lowers enemy Attack Speed and buffs allies' Attack Speed."
+   },
+   {
+    "slot": "2",
+    "change": "Shields nearby allies and gives Protections."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Apollo",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "wild",
+  "godId": "artemis",
+  "name": "Aspect of the Wild",
+  "summary": "Traps work on minions and heal her instead of rooting gods.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "No root or cripple on gods; can target minions, heals Artemis and hits a wider area."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Artemis",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "denmother",
+  "godId": "artio",
+  "name": "Aspect of the Denmother",
+  "summary": "Stance locks in the fountain, but each stance gets stronger abilities and its own ultimate.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Druid: cripples on hit; bear: swipes grow stronger with stacks."
+   },
+   {
+    "slot": "4",
+    "change": "Becomes Great Spirit Bear (druid: damage and root) or Bearnado (bear: summoned bears)."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Artio",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "unburdened",
+  "godId": "atlas",
+  "name": "Aspect of the Unburdened",
+  "summary": "Attacks throw the Astrolabe, turning it into a mobile tool for poke and repositioning.",
+  "changes": [
+   {
+    "slot": "basic",
+    "change": "Attacks throw the Astrolabe."
+   },
+   {
+    "slot": "1",
+    "change": "Repositions the Astrolabe."
+   },
+   {
+    "slot": "2",
+    "change": "No pull while the Astrolabe is deployed."
+   },
+   {
+    "slot": "3",
+    "change": "Can kick the Astrolabe forward."
+   },
+   {
+    "slot": "passive",
+    "change": "Lowers Gamma-Ray Burst's cooldown."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Atlas",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "hysteria",
+  "godId": "baron-samedi",
+  "name": "Aspect of Hysteria",
+  "summary": "Over-max Hysteria deals damage, making him a selfish damage mage.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Hysteria over the maximum deals damage; max Hysteria no longer reduces damage."
+   },
+   {
+    "slot": "2",
+    "change": "Heals only Baron."
+   },
+   {
+    "slot": "3",
+    "change": "No mesmerize on the explosion; applies bonus Hysteria."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Baron_Samedi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "watchful-pride",
+  "godId": "bastet",
+  "name": "Aspect of the Watchful Pride",
+  "summary": "Turns her into a durable diver: Protections for allies, disarms and a stun.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "No return leap; god hits give nearby allies Protections."
+   },
+   {
+    "slot": "2",
+    "change": "Less damage; disarms bleeding enemies."
+   },
+   {
+    "slot": "3",
+    "change": "Stuns instead of rooting."
+   },
+   {
+    "slot": "4",
+    "change": "Becomes Huntress of Bast: CC-immune with a stun."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Bastet",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "rotund-jotunn",
+  "godId": "cabrakan",
+  "name": "Aspect of the Rotund Jotunn",
+  "summary": "Swaps stuns for stealth, slows and a teleporting wall.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Stealths him and slows instead of stunning."
+   },
+   {
+    "slot": "2",
+    "change": "Charges from dealing damage; no stun."
+   },
+   {
+    "slot": "3",
+    "change": "Spawns a damaging vision that slows on the last hit."
+   },
+   {
+    "slot": "4",
+    "change": "Teleports before casting."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Cabrakan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]

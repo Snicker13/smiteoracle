@@ -1821,5 +1821,58 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "agni-none-mid-vs-anubis-any-mid-lane",
+  "godId": "agni",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Path of Flames lets Agni dodge Mummify and leave Locusts; his stun lands while Anubis channels.",
+  "abilitiesToWatch": [
+   "Mummify",
+   "Death Gaze"
+  ],
+  "counterplay": "Dash out of channels; stun him mid-channel.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "aladdin-none-jungle-vs-ra-none-mid-jungle",
+  "godId": "aladdin",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "jungle",
+  "rating": "highly-favorable",
+  "explanation": "Wall runs and the lamp reach Ra, who has no dash.",
+  "abilitiesToWatch": [
+   "Divine Light"
+  ],
+  "counterplay": "Approach from fog over walls.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]

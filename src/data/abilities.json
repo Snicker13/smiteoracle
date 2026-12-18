@@ -932,5 +932,800 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "agni",
+  "sourceUrl": "https://wiki.smite2.com/w/Agni",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Combustion",
+    "summary": "Attacks burn enemies; a god kill starts a Hot Streak that fully charges Combustion and saves Rain Fire charges."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Noxious Fumes",
+    "summary": "Poison cloud that detonates and stuns when any of his other abilities hits it.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Flame Wave",
+    "summary": "Wave of fire through enemies and walls; ignites Noxious Fumes.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Path of Flames",
+    "summary": "Dash that leaves a burning trail.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Rain Fire",
+    "summary": "Up to three meteor charges dropped at range; ignites Noxious Fumes.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "ah-puch",
+  "sourceUrl": "https://wiki.smite2.com/w/Ah_Puch",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Hollow Ground",
+    "summary": "Walking over his decaying corpses lowers Undead Surge and Corpse Explosion cooldowns and restores Health and Mana."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Undead Surge",
+    "summary": "Two corpses surge forward through walls, slowing and cutting healing.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Corpse Explosion",
+    "summary": "Area explosion that also detonates corpses inside it.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Fleeting Breath",
+    "summary": "Charm that spreads miasma; the healing target is stunned.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Empty the Crypts",
+    "summary": "Six-second field of spirits that damages and leaves corpses behind.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "aladdin",
+  "sourceUrl": "https://wiki.smite2.com/w/Aladdin",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Three Wishes",
+    "summary": "Make three one-time wishes during the match, such as resetting cooldowns or bonus speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Kufic Invocation",
+    "summary": "Cone of symbols; charging narrows it into a stronger blast.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Sultan's Grace",
+    "summary": "Dash that can be refired within 5 seconds.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Agile Run",
+    "summary": "Run along walls and leap out, damaging the landing area.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Into The Lamp",
+    "summary": "Throw the lamp: the first god hit is pulled into it together with Aladdin.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "amaterasu",
+  "sourceUrl": "https://wiki.smite2.com/w/Amaterasu",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Illuminating Strike",
+    "summary": "Every third hit on an enemy illuminates them, making them and nearby enemies take more damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Divine Presence",
+    "summary": "Heals her and alternates between a speed aura and a Strength and Intelligence aura.",
+    "damage": "physical",
+    "tags": [
+     "heal",
+     "buff"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Heavenly Reflection",
+    "summary": "Mirror that reduces damage taken while charging, then fires a projectile scaled by the charge.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Glorious Charge",
+    "summary": "Silence cone followed by a dash.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Dazzling Offensive",
+    "summary": "CC-immune three-strike combo; the last hit stuns.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "anhur",
+  "sourceUrl": "https://wiki.smite2.com/w/Anhur",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Enfeeble",
+    "summary": "Attacks shred the target's Physical Protection."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Shifting Sands",
+    "summary": "Obelisk surrounded by slowing sands; reactivate to destroy it.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Impale",
+    "summary": "Spear that knocks back and stuns if the target hits a wall or obelisk.",
+    "damage": "physical",
+    "cc": [
+     "knockback",
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Disperse",
+    "summary": "Leap that knocks enemies away from the landing spot.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Desert Fury",
+    "summary": "Channelled volley of empowered spears through walls.",
+    "damage": "physical"
+   }
+  ]
+ },
+ {
+  "godId": "aphrodite",
+  "sourceUrl": "https://wiki.smite2.com/w/Aphrodite",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Center of Attention",
+    "summary": "Gains Protections for every god nearby, friend or foe."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Kiss",
+    "summary": "Kiss an ally to link as Soul Mates, or an enemy to stun them.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Back Off!",
+    "summary": "Push and slow enemies around her (and her Soul Mate).",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Love Birds",
+    "summary": "Doves that damage enemies over time and heal her and her Soul Mate.",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Undying Love",
+    "summary": "She and her Soul Mate become damage- and CC-immune for a short time.",
+    "damage": "none",
+    "tags": [
+     "buff"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "apollo",
+  "sourceUrl": "https://wiki.smite2.com/w/Apollo",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Audacity",
+    "summary": "Hits build Audacity; at 10 stacks his next five attacks get more speed and projectile speed."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "So Beautiful",
+    "summary": "Line projectile through enemies and walls.",
+    "damage": "physical"
+   },
+   {
+    "slot": "2",
+    "name": "Serenade",
+    "summary": "Mesmerizes nearby enemies and grants him Protections.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "The Moves",
+    "summary": "Dash that knocks enemies aside and speeds up allies.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Across the Sky",
+    "summary": "Fly across the map in his chariot with up to two allies and land with a knock-back.",
+    "damage": "physical",
+    "cc": [
+     "knockback"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "artemis",
+  "sourceUrl": "https://wiki.smite2.com/w/Artemis",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Still Target",
+    "summary": "Deals more attack damage to crowd-controlled targets and detects gods in stealth grass."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Transgressor's Fate",
+    "summary": "Trap that roots, cripples and damages a god who steps on it.",
+    "damage": "physical",
+    "cc": [
+     "root",
+     "cc"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Vengeful Assault",
+    "summary": "Movement and attack speed burst, extended by attack hits on gods.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Suppress the Insolent",
+    "summary": "Volley at an area that slows.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Calydonian Boar",
+    "summary": "Summons a boar that charges the nearest god and stuns.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "artio",
+  "sourceUrl": "https://wiki.smite2.com/w/Artio",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Decompose",
+    "summary": "Damaging abilities make enemy gods decompose, lowering their Protections (up to 5 stacks)."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Energy Surge",
+    "summary": "Druid form: energy cone that heals her and allies around each god hit (bear form: double claw swipe).",
+    "damage": "magical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Entangling Vines",
+    "summary": "Druid: vines that cripple and weaken enemies inside (bear: roar that stuns).",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Life Tap",
+    "summary": "Druid: two-second drain in a line that slows and roots on full hits (bear: dash that slows).",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "root"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Shapeshift",
+    "summary": "Switch between druid and bear stance, each with its own three abilities.",
+    "damage": "none"
+   }
+  ]
+ },
+ {
+  "godId": "atlas",
+  "sourceUrl": "https://wiki.smite2.com/w/Atlas",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "The Astrolabe",
+    "summary": "Builds Energy for an empowered Astrolabe Strike on the interact key that stuns and trembles.",
+    "cc": [
+     "stun",
+     "tremble"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Unburden",
+    "summary": "Deploys the Astrolabe and triggers explosions around it that pull and slow.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Gravity Pull",
+    "summary": "Holds enemies and launches them; from a deployed Astrolabe they fly toward Atlas.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "knockup"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Kinetic Charge",
+    "summary": "Dash that cleanses slows from allies and ends in a slowing explosion on a god hit.",
+    "damage": "magical",
+    "cc": [
+     "knockup",
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Gamma-Ray Burst",
+    "summary": "Radiation field that drains Protections, then focuses into a travelling beam.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "awilix",
+  "sourceUrl": "https://wiki.smite2.com/w/Awilix",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Initiative",
+    "summary": "Striking first after five seconds out of combat grants bonus Attack Power and Strength."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Summon Suku",
+    "summary": "Ride her panther for speed, then leap off onto a target area.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Feather Step",
+    "summary": "Backflip that roots and cripples; stronger depending on the attack chain.",
+    "damage": "physical",
+    "cc": [
+     "root",
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Moonlight Charge",
+    "summary": "Her panther charges through walls; side or back hits knock up.",
+    "damage": "physical",
+    "cc": [
+     "knockup"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Gravity Surge",
+    "summary": "Pull the nearest knocked-up or leaping god to her and stun them.",
+    "damage": "physical",
+    "cc": [
+     "push",
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "baron-samedi",
+  "sourceUrl": "https://wiki.smite2.com/w/Baron_Samedi",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Hysteria",
+    "summary": "Damage applies Hysteria, which empowers his abilities; allies can buy his brew."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Vivid Gaze",
+    "summary": "Skull beams in a cross through walls.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Consign Spirits",
+    "summary": "Spirits that damage and slow an area; heals allies near him or the centre.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Wrap It Up",
+    "summary": "Snake that slows, then roots and mesmerizes.",
+    "damage": "magical",
+    "cc": [
+     "slow",
+     "root",
+     "cc"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Life of the Party",
+    "summary": "Coffin vortex that pulls enemies in and stuns them.",
+    "damage": "magical",
+    "cc": [
+     "push",
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "bastet",
+  "sourceUrl": "https://wiki.smite2.com/w/Bastet",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Nightstalker",
+    "summary": "Hits grant Lifesteal; hits on gods add Strength and reveal them."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Pounce",
+    "summary": "Leap that can be reactivated to jump back to the start.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Razor Whip",
+    "summary": "Cone swipe that makes enemies bleed.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Ensnaring Claw",
+    "summary": "Cat that runs in a line, roots the first enemy and keeps attacking.",
+    "damage": "physical",
+    "cc": [
+     "root",
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Cat Call",
+    "summary": "Three spirit cats that follow and attack, syncing with her leaps.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "cabrakan",
+  "sourceUrl": "https://wiki.smite2.com/w/Cabrakan",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Shadow Zone",
+    "summary": "Aura of damage mitigation; he deals more damage to enemies who hit him or nearby allies."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Seismic Crush",
+    "summary": "Speed and attack speed; the next attack stuns.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Refraction Shield",
+    "summary": "Cone blast; taking damage charges his shields for a stunning recast.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Tremors",
+    "summary": "Channelled slams that tremble and pull enemies toward him.",
+    "damage": "magical",
+    "cc": [
+     "tremble",
+     "push"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Tectonic Shift",
+    "summary": "Fissure that damages and raises a wall of earth.",
+    "damage": "magical",
+    "tags": [
+     "wall"
+    ]
+   }
+  ]
  }
 ]
