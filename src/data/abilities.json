@@ -362,5 +362,575 @@
     ]
    }
   ]
+ },
+ {
+  "godId": "anubis",
+  "sourceUrl": "https://wiki.smite2.com/w/Anubis",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "The Scales",
+    "summary": "Gains Lifesteal and Protections, growing with every 10% of missing Health (up to 8 stacks)."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical projectile.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Plague of Locusts",
+    "summary": "Channelled cone that hits 12 times over 2.5s; Anubis is slowed while channelling.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Mummify",
+    "summary": "Bandage projectile that passes minions and stuns the first enemy god hit.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Grasping Hands",
+    "summary": "Ground area that hits four times and slows.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Death Gaze",
+    "summary": "Burst then a channelled beam in a line; CC-immune but rooted while channelling.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "zeus",
+  "sourceUrl": "https://wiki.smite2.com/w/Zeus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Overcharge",
+    "summary": "Damage applies Charges (up to 3); each Charge makes the target take 15% more attack damage from Zeus."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical projectile that applies Charges.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Chain Lightning",
+    "summary": "Bolt that bounces between enemies, damaging and slowing.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Thunderclap",
+    "summary": "Area damage around Zeus plus Attack Speed, Movement Speed and Haste.",
+    "damage": "magical",
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Detonate Charge",
+    "summary": "Explodes every Charge on enemies; targets at max Charges are stunned.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Lightning Storm",
+    "summary": "Large area that strikes five times over 4.5s.",
+    "damage": "magical"
+   }
+  ]
+ },
+ {
+  "godId": "hecate",
+  "sourceUrl": "https://wiki.smite2.com/w/Hecate",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Mythic Ritual",
+    "summary": "Channel on an allied structure for a regen zone, or on an ally who just got a kill to buff both of you.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged magical projectile.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Triplicate Form",
+    "summary": "Projectile through walls that alternates between a damage mark and a mesmerize.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Spell Eater",
+    "summary": "Sigil that charges as gods cast nearby; recast to drop it anywhere on the map for up to 190% damage.",
+    "damage": "magical"
+   },
+   {
+    "slot": "3",
+    "name": "Repel Magic",
+    "summary": "Magical shield on yourself or an ally that damages enemies near them; grants speed and Spell Eater charges.",
+    "damage": "magical",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Open the Gates",
+    "summary": "Two portals that stun enemy gods and swap them to the other portal; allies can use the portals.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "ares",
+  "sourceUrl": "https://wiki.smite2.com/w/Ares",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Blessed Armaments",
+    "summary": "Aura of Strength and Intelligence from level, item Protections and Cooldown Rate; allies get half.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical four-hit chain.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Shackles",
+    "summary": "Up to three chains that pass minions and walls, damage over time and speed Ares up per shackled god.",
+    "damage": "magical"
+   },
+   {
+    "slot": "2",
+    "name": "Call to Arms",
+    "summary": "Protections and Attack Damage for Ares and nearby allies, extended by hitting gods.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Searing Flesh",
+    "summary": "Channelled flame cone with max-Health damage and healing reduction.",
+    "damage": "magical"
+   },
+   {
+    "slot": "4",
+    "name": "No Escape",
+    "summary": "Chains nearby gods, pulls them in and stuns; CC-immune with mitigation while channelling.",
+    "damage": "mixed",
+    "cc": [
+     "push",
+     "stun"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "athena",
+  "sourceUrl": "https://wiki.smite2.com/w/Athena",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Reach",
+    "summary": "After an ability, the next attack becomes a ranged projectile with bonus damage."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical three-hit chain with a cleaving finisher.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Preemptive Strike",
+    "summary": "Charge-up dash that damages, slows and grants Protections on god hits.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Confound",
+    "summary": "Cone taunt that slows; longer with item Protections.",
+    "damage": "magical",
+    "cc": [
+     "cc",
+     "slow"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Shield Wall",
+    "summary": "Soldiers strike an area twice, slowing on each hit.",
+    "damage": "magical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Defender of Olympus",
+    "summary": "Teleports to any allied god after a channel, shielding them and damaging enemies on landing.",
+    "damage": "magical",
+    "tags": [
+     "mobility",
+     "buff"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "bacchus",
+  "sourceUrl": "https://wiki.smite2.com/w/Bacchus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Drunk-O-Meter",
+    "summary": "At 30% and 60% drunkenness gains Strength, Intelligence and Protections."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee magical attack.",
+    "damage": "magical"
+   },
+   {
+    "slot": "1",
+    "name": "Chug",
+    "summary": "Heals, raises drunkenness and empowers the next attack.",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Belly Flop",
+    "summary": "Leap that knocks enemies up; slows them afterwards when Tipsy.",
+    "damage": "physical",
+    "cc": [
+     "knockup",
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Belch of the Gods",
+    "summary": "Channelled cone with healing reduction; the final hit stuns when Tipsy.",
+    "damage": "magical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Intoxicate",
+    "summary": "Area damage that intoxicates enemies around him.",
+    "damage": "magical",
+    "cc": [
+     "cc"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "achilles",
+  "sourceUrl": "https://wiki.smite2.com/w/Achilles",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Gift of the Gods",
+    "summary": "Choose armour (Health, Protections) or none (Strength, speed) in the fountain; changes his abilities."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Shield of Achilles",
+    "summary": "Shield punch that stuns in a short cone, with a weaker shockwave beyond.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Radiant Glory",
+    "summary": "Strength, Protections and CC reduction; ability hits heal him.",
+    "tags": [
+     "heal",
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Combat Dodge",
+    "summary": "Dodge, then a spear strike; armoured strikes slow.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Fatal Strike",
+    "summary": "CC-immune charge that executes low-Health gods and resets on kills, at the cost of taking more damage.",
+    "damage": "physical",
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "mordred",
+  "sourceUrl": "https://wiki.smite2.com/w/Mordred",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Wrath of the Forsaken",
+    "summary": "Builds Wrath from hits; 40 unlocks Heart Slash, 80 unlocks Pursue the Weak. Interact key dashes after abilities."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Four-hit chain alternating two swords, one scaling with Strength, one more with Intelligence.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Cruel Strikes",
+    "summary": "Slash then line slam that deals bonus damage or heals depending on the attack chain.",
+    "damage": "physical",
+    "tags": [
+     "heal"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Bloodrage",
+    "summary": "Area hit, then speed; attacks shred enemy Protections and raise his own.",
+    "damage": "physical"
+   },
+   {
+    "slot": "3",
+    "name": "Severing Slice",
+    "summary": "Projectile through walls that slows; centre hits make targets bleed as they move.",
+    "damage": "physical",
+    "cc": [
+     "slow"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Heart Slash / Pursue the Weak",
+    "summary": "Root and drain for shield and healing, or a wall-piercing charge that stuns and knocks enemies up.",
+    "damage": "physical",
+    "cc": [
+     "root",
+     "stun",
+     "knockup"
+    ],
+    "tags": [
+     "mobility",
+     "heal"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "fenrir",
+  "sourceUrl": "https://wiki.smite2.com/w/Fenrir",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Unbound Runes",
+    "summary": "Attacks and abilities fill Runes; at 5, Unchained or Brutalize is empowered."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Melee physical attack.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Unchained",
+    "summary": "Leap; empowered, it stuns everything on landing.",
+    "damage": "physical",
+    "cc": [
+     "stun"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Seething Howl",
+    "summary": "Strength, Attack Speed and Lifesteal for 6s.",
+    "tags": [
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Brutalize",
+    "summary": "Leap and channelled bites with healing reduction; empowered for much more damage.",
+    "damage": "physical"
+   },
+   {
+    "slot": "4",
+    "name": "Ragnarok",
+    "summary": "Grows massive and CC-immune; the next attack can pick up an enemy god and carry them.",
+    "damage": "physical",
+    "cc": [
+     "cc"
+    ],
+    "tags": [
+     "mobility"
+    ]
+   }
+  ]
+ },
+ {
+  "godId": "cupid",
+  "sourceUrl": "https://wiki.smite2.com/w/Cupid",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified",
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Lovestruck",
+    "summary": "Attacks build stacks; Heart Bomb, Share the Love and Fields of Love spend up to 8 for bonus effects."
+   },
+   {
+    "slot": "basic",
+    "name": "Basic Attack",
+    "summary": "Ranged physical projectile.",
+    "damage": "physical"
+   },
+   {
+    "slot": "1",
+    "name": "Heart Bomb",
+    "summary": "Arrow that slows, then explodes after 3s; at 8 stacks the explosion stuns.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "stun"
+    ]
+   },
+   {
+    "slot": "2",
+    "name": "Share the Love",
+    "summary": "Heart Bomb explosions drop hearts that heal, restore mana and give Attack Speed.",
+    "tags": [
+     "heal",
+     "buff"
+    ]
+   },
+   {
+    "slot": "3",
+    "name": "Flutter",
+    "summary": "Dash leaving a trail of Attack and Movement Speed for allies.",
+    "tags": [
+     "mobility",
+     "buff"
+    ]
+   },
+   {
+    "slot": "4",
+    "name": "Fields of Love",
+    "summary": "Arrow volley that slows, then mesmerizes (stuns at 8 stacks) and heals allies.",
+    "damage": "physical",
+    "cc": [
+     "slow",
+     "cc",
+     "stun"
+    ],
+    "tags": [
+     "heal"
+    ]
+   }
+  ]
  }
 ]

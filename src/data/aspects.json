@@ -194,5 +194,169 @@
     "change": "Basic attacks become ranged dagger throws."
    }
   ]
+ },
+ {
+  "id": "ruin",
+  "godId": "hecate",
+  "name": "Aspect of Ruin",
+  "summary": "Turns Spell Eater into a zone that weakens and punishes enemy casters.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "Can no longer be dropped anywhere; enemy gods in its area deal 10% less ability damage and are hit by a projectile whenever they cast. Longer cooldown."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Hecate",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "reverberation",
+  "godId": "ares",
+  "name": "Aspect of Reverberation",
+  "summary": "Trades team auras and the pull for a stunning shield hit and a root slam.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Blessed Armaments only buffs Ares."
+   },
+   {
+    "slot": "2",
+    "change": "No longer gives Protections or affects allies; empowers his next attack to stun and splash damage, with speed."
+   },
+   {
+    "slot": "3",
+    "change": "Higher Intelligence scaling."
+   },
+   {
+    "slot": "4",
+    "change": "No pull or stun: chained gods are rooted by a high-damage slam."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Ares",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "war",
+  "godId": "athena",
+  "name": "Aspect of War",
+  "summary": "Her ultimate teleports onto an enemy god instead of an ally.",
+  "changes": [
+   {
+    "slot": "3",
+    "change": "The second strike also grants Reach."
+   },
+   {
+    "slot": "4",
+    "change": "Targets a visible enemy god anywhere; no landing damage, but the target takes more damage while she channels and briefly after. She gains a shield on landing."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Athena",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "revelry",
+  "godId": "bacchus",
+  "name": "Aspect of Revelry",
+  "summary": "Chug makes his attacks cleave with Strength-scaled damage.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Instead of one empowered attack, attacks cleave and deal bonus damage scaling with Strength (not Protections) for a few seconds."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Bacchus",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "prowess",
+  "godId": "achilles",
+  "name": "Aspect of Prowess",
+  "summary": "Jungle-focused: Combat Dodge resets on monsters, at the cost of defensive buffs.",
+  "changes": [
+   {
+    "slot": "2",
+    "change": "No longer grants Protections or CC reduction."
+   },
+   {
+    "slot": "3",
+    "change": "Can be recast after striking a jungle monster or boss; Spear Strike scales higher without armour."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Achilles",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "rage",
+  "godId": "mordred",
+  "name": "Aspect of Rage",
+  "summary": "Bloodrage attacks lower his cooldowns instead of shredding Protections.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Shoulder Charge hits stack bonus damage for the next charge."
+   },
+   {
+    "slot": "2",
+    "change": "Attacks while buffed lower non-ultimate cooldowns; no Protection buff or Attack Speed stacking."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Mordred",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "loyalty",
+  "godId": "fenrir",
+  "name": "Aspect of Loyalty",
+  "summary": "Shares his howl with allies and turns Brutalize into a slowing, protective channel.",
+  "changes": [
+   {
+    "slot": "1",
+    "change": "Higher Protection scaling and a longer empowered stun."
+   },
+   {
+    "slot": "2",
+    "change": "Less Strength, but also buffs nearby allies; their lifesteal heals Fenrir."
+   },
+   {
+    "slot": "3",
+    "change": "Less damage; applies a stacking slow and keeps its Protections for 4s afterwards."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Fenrir",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
+ },
+ {
+  "id": "love",
+  "godId": "cupid",
+  "name": "Aspect of Love",
+  "summary": "Heart Bomb heals allies and cripples enemy attack speed.",
+  "changes": [
+   {
+    "slot": "passive",
+    "change": "Stacks boost healing instead of damage."
+   },
+   {
+    "slot": "1",
+    "change": "Less damage; reduces the target's Attack Speed, heals allies on hit and in the explosion; at 8 stacks allies also get a shield."
+   }
+  ],
+  "sourceUrl": "https://wiki.smite2.com/w/Cupid",
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "verified"
  }
 ]

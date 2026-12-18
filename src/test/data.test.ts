@@ -64,7 +64,7 @@ describe('god × aspect × role configuration', () => {
   it('defaults to the highest-rated role', () => {
     expect(defaultRole(ds, 'ra', 'none')).toBe('mid');
     expect(defaultRole(ds, 'ra', 'thermotherapy')).toBe('support');
-    expect(defaultRole(ds, 'zeus', 'none')).toBe('mid'); // unrated: falls back to wiki role
+    expect(defaultRole(ds, 'agni', 'none')).toBe('mid'); // unrated: falls back to wiki role
   });
   it('keeps the role on aspect change when viable, otherwise explains the switch', () => {
     expect(roleAfterAspectChange(ds, 'thor', 'thunderstruck', 'jungle')).toEqual({ roleId: 'jungle', notice: null });
@@ -140,10 +140,10 @@ describe('build math', () => {
 
 describe('counter picks and team analysis', () => {
   it('explains every score and discloses missing matchup data', () => {
-    const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'ra', roleId: 'mid' }, { godId: 'zeus' }], allies: [], includeAspects: true });
+    const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'ra', roleId: 'mid' }, { godId: 'agni' }], allies: [], includeAspects: true });
     const loki = recs.find((r) => r.godId === 'loki' && r.aspectId === 'none')!;
     expect(loki.reasons.some((r) => r.startsWith('Highly favorable vs Ra'))).toBe(true);
-    expect(loki.missing).toContain('Zeus');
+    expect(loki.missing).toContain('Agni');
   });
   it('does not suggest gods already picked', () => {
     const recs = recommendPicks(ds, { role: 'jungle', enemies: [{ godId: 'thor' }], allies: [], includeAspects: true });
@@ -155,11 +155,11 @@ describe('counter picks and team analysis', () => {
       { roleId: 'jungle', godId: 'thor', aspectId: 'none' },
       { roleId: 'mid', godId: 'ra', aspectId: 'none' },
       { roleId: 'carry', godId: 'neith', aspectId: 'none' },
-      { roleId: 'support', godId: 'zeus', aspectId: 'none' },
+      { roleId: 'support', godId: 'agni', aspectId: 'none' },
     ]);
     expect(a.filled).toBe(5);
     expect(a.magical).toBe(2);
-    expect(a.unassessed).toEqual(['Zeus (support)']);
+    expect(a.unassessed).toEqual(['Agni (support)']);
   });
 });
 

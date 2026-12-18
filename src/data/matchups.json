@@ -1021,5 +1021,805 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "anubis-any-mid-vs-ra-none-mid-lane",
+  "godId": "anubis",
+  "aspectId": "*",
+  "roleId": "mid",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Both are immobile; Anubis has the stun, Ra the longer range and the blind.",
+  "abilitiesToWatch": [
+   "Celestial Beam",
+   "Divine Light"
+  ],
+  "counterplay": "Mummify Ra when he walks up to clear; avoid facing him during Divine Light.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-none-mid-vs-anubis-any-mid-lane",
+  "godId": "ra",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Ra outranges Anubis, but Mummify into Death Gaze kills him if it lands.",
+  "abilitiesToWatch": [
+   "Mummify",
+   "Death Gaze"
+  ],
+  "counterplay": "Keep minions between you and Anubis to block Mummify.",
+  "counterItems": [
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "zeus-any-mid-vs-anubis-any-mid-lane",
+  "godId": "zeus",
+  "aspectId": "*",
+  "roleId": "mid",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Zeus clears faster and can run from channels with Thunderclap.",
+  "abilitiesToWatch": [
+   "Mummify"
+  ],
+  "counterplay": "Thunderclap out of Plague of Locusts.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "anubis-any-mid-vs-zeus-any-mid-lane",
+  "godId": "anubis",
+  "aspectId": "*",
+  "roleId": "mid",
+  "opponentGodId": "zeus",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Zeus out-clears him and escapes channels with Thunderclap speed.",
+  "abilitiesToWatch": [
+   "Thunderclap",
+   "Detonate Charge"
+  ],
+  "counterplay": "Save Mummify for when Thunderclap is down.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-none-mid-vs-ra-none-mid-lane",
+  "godId": "hecate",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "ra",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Spell Eater punishes Ra's frequent casting, and the portal pulls him into your team.",
+  "abilitiesToWatch": [
+   "Celestial Beam"
+  ],
+  "counterplay": "Dodge beams through walls; charge Spell Eater on his casts.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-ruin-mid-vs-anubis-any-mid-lane",
+  "godId": "hecate",
+  "aspectId": "ruin",
+  "roleId": "mid",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "*",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Ruin cuts the damage of Anubis's channels inside the zone and fires on each cast.",
+  "abilitiesToWatch": [
+   "Death Gaze"
+  ],
+  "counterplay": "Fight inside your Spell Eater zone.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "anubis-any-mid-vs-hecate-ruin-mid-lane",
+  "godId": "anubis",
+  "aspectId": "*",
+  "roleId": "mid",
+  "opponentGodId": "hecate",
+  "opponentAspectId": "ruin",
+  "opponentRoleId": "mid",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Her zone weakens his channels and hits him every time he casts.",
+  "abilitiesToWatch": [
+   "Spell Eater",
+   "Open the Gates"
+  ],
+  "counterplay": "Channel outside her Spell Eater zone.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-zeus-none-mid-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "zeus",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "jungle",
+  "rating": "favorable",
+  "explanation": "Zeus has no dash, though Thunderclap speed gives him a chance.",
+  "abilitiesToWatch": [
+   "Thunderclap"
+  ],
+  "counterplay": "Assassinate after Thunderclap is used.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "thor-any-jungle-vs-anubis-none-mid-teamfight",
+  "godId": "thor",
+  "aspectId": "*",
+  "roleId": "jungle",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "teamfight",
+  "rating": "highly-favorable",
+  "explanation": "Anubis is rooted in his ultimate and has no escape; Anvil of Dawn lands on him freely.",
+  "abilitiesToWatch": [
+   "Death Gaze"
+  ],
+  "counterplay": "Dive him after Mummify is used.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "anubis-none-mid-vs-thor-any-jungle-teamfight",
+  "godId": "anubis",
+  "aspectId": "none",
+  "roleId": "mid",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "jungle",
+  "context": "teamfight",
+  "rating": "hard-counter",
+  "explanation": "Thor dives the immobile Anubis with two movement tools and two stuns.",
+  "abilitiesToWatch": [
+   "Anvil of Dawn",
+   "Tectonic Rift"
+  ],
+  "counterplay": "Keep Purification for Anvil; stand behind tanks.",
+  "counterItems": [
+   "purification-beads",
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-none-support-vs-neith-any-carry-duo-lane",
+  "godId": "ares",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "*",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "No Escape pulls Neith out of position, and Back Flip cannot escape a pull already attached.",
+  "abilitiesToWatch": [
+   "Back Flip",
+   "World Weaver"
+  ],
+  "counterplay": "Shackle her before she flips.",
+  "counterItems": [
+   "stone-of-binding"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-any-carry-vs-ares-none-support-duo-lane",
+  "godId": "neith",
+  "aspectId": "*",
+  "roleId": "carry",
+  "opponentGodId": "ares",
+  "opponentAspectId": "none",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Ares's pull and stun set up kills on her.",
+  "abilitiesToWatch": [
+   "No Escape",
+   "Shackles"
+  ],
+  "counterplay": "Keep Purification for No Escape.",
+  "counterItems": [
+   "purification-beads"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-none-support-vs-ymir-none-support-teamfight",
+  "godId": "ares",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "support",
+  "context": "teamfight",
+  "rating": "even",
+  "explanation": "Both have big team CC; Ymir's walls can cut Ares off, Ares's pull drags through it.",
+  "abilitiesToWatch": [
+   "Ice Wall",
+   "Frost Breath"
+  ],
+  "counterplay": "Pull before Ymir walls your team.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-none-support-vs-ra-thermotherapy-support-duo-lane",
+  "godId": "bacchus",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "ra",
+  "opponentAspectId": "thermotherapy",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "Belch's healing reduction blunts Thermotherapy's healing, and his CC punishes a support without hard CC.",
+  "abilitiesToWatch": [
+   "Solar Blessing",
+   "Searing Pain"
+  ],
+  "counterplay": "Belch whoever has Solar Blessing attached.",
+  "counterItems": [
+   "divine-ruin"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ra-thermotherapy-support-vs-bacchus-none-support-duo-lane",
+  "godId": "ra",
+  "aspectId": "thermotherapy",
+  "roleId": "support",
+  "opponentGodId": "bacchus",
+  "opponentAspectId": "none",
+  "opponentRoleId": "support",
+  "context": "duo-lane",
+  "rating": "strong-counter",
+  "explanation": "Belch's anti-heal cuts your healing and his knock-up and stun pressure you.",
+  "abilitiesToWatch": [
+   "Belch of the Gods",
+   "Belly Flop"
+  ],
+  "counterplay": "Stay out of Belch range; heal after it ends.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-none-support-vs-loki-none-jungle-teamfight",
+  "godId": "athena",
+  "aspectId": "none",
+  "roleId": "support",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "teamfight",
+  "rating": "favorable",
+  "explanation": "Athena can teleport to an ally Loki dives and taunt him off.",
+  "abilitiesToWatch": [
+   "Assassinate"
+  ],
+  "counterplay": "Hold Defender of Olympus for Loki's dive.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "cupid-none-carry-vs-neith-none-carry-duo-lane",
+  "godId": "cupid",
+  "aspectId": "none",
+  "roleId": "carry",
+  "opponentGodId": "neith",
+  "opponentAspectId": "none",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "even",
+  "explanation": "Both have a slow and a disengage; Cupid brings heals, Neith the global stun.",
+  "abilitiesToWatch": [
+   "Spirit Arrow",
+   "World Weaver"
+  ],
+  "counterplay": "Dash out of Weaves.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "neith-none-carry-vs-cupid-none-carry-duo-lane",
+  "godId": "neith",
+  "aspectId": "none",
+  "roleId": "carry",
+  "opponentGodId": "cupid",
+  "opponentAspectId": "none",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "even",
+  "explanation": "Neith roots, Cupid stuns at 8 stacks and heals; even trades.",
+  "abilitiesToWatch": [
+   "Heart Bomb",
+   "Fields of Love"
+  ],
+  "counterplay": "Back off when Cupid has 8 stacks.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "cupid-love-support-vs-neith-wind-carry-duo-lane",
+  "godId": "cupid",
+  "aspectId": "love",
+  "roleId": "support",
+  "opponentGodId": "neith",
+  "opponentAspectId": "wind",
+  "opponentRoleId": "carry",
+  "context": "duo-lane",
+  "rating": "favorable",
+  "explanation": "Heart Bomb cuts Wind Neith's attack speed, which is her whole damage plan.",
+  "abilitiesToWatch": [
+   "World Weaver"
+  ],
+  "counterplay": "Heart Bomb her when she stacks Wind.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "achilles-none-solo-vs-bellona-any-solo-lane",
+  "godId": "achilles",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "bellona",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Both stun and heal; Achilles wins short trades, Bellona long ones.",
+  "abilitiesToWatch": [
+   "Scourge",
+   "Eagle's Rally"
+  ],
+  "counterplay": "Trade in short bursts with Shield of Achilles.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bellona-any-solo-vs-achilles-none-solo-lane",
+  "godId": "bellona",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "achilles",
+  "opponentAspectId": "none",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Achilles bursts harder; Bellona out-sustains him in long fights.",
+  "abilitiesToWatch": [
+   "Shield of Achilles",
+   "Fatal Strike"
+  ],
+  "counterplay": "Disarm him during Radiant Glory.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-none-solo-vs-ymir-none-solo-lane",
+  "godId": "mordred",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "ymir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Mordred's sustain and Protection shred outlast Ymir's low damage.",
+  "abilitiesToWatch": [
+   "Frost Breath",
+   "Ice Wall"
+  ],
+  "counterplay": "Dodge Frost Breath, then Heart Slash.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ymir-none-solo-vs-mordred-any-solo-lane",
+  "godId": "ymir",
+  "aspectId": "none",
+  "roleId": "solo",
+  "opponentGodId": "mordred",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "strong-counter",
+  "explanation": "Mordred heals through Ymir's pressure and shreds his Protections.",
+  "abilitiesToWatch": [
+   "Bloodrage",
+   "Heart Slash"
+  ],
+  "counterplay": "Wall him off when Heart Slash is ready.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-any-solo-vs-thor-any-solo-lane",
+  "godId": "mordred",
+  "aspectId": "*",
+  "roleId": "solo",
+  "opponentGodId": "thor",
+  "opponentAspectId": "*",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "even",
+  "explanation": "Mordred out-sustains, Thor out-moves; trades are even.",
+  "abilitiesToWatch": [
+   "Tectonic Rift"
+  ],
+  "counterplay": "Root Thor with Heart Slash after he teleports in.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-reverberation-solo-vs-loki-agony-solo-lane",
+  "godId": "ares",
+  "aspectId": "reverberation",
+  "roleId": "solo",
+  "opponentGodId": "loki",
+  "opponentAspectId": "agony",
+  "opponentRoleId": "solo",
+  "context": "lane",
+  "rating": "favorable",
+  "explanation": "Reverberation stuns and Searing Flesh anti-heal shut down Agony Loki's trades.",
+  "abilitiesToWatch": [
+   "Agonizing Visions"
+  ],
+  "counterplay": "Stun him with the empowered shield.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-none-jungle-vs-loki-none-jungle-jungle",
+  "godId": "fenrir",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "loki",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "favorable",
+  "explanation": "Fenrir's empowered stun breaks Loki's stealth and Ragnarok drags him away.",
+  "abilitiesToWatch": [
+   "Vanish",
+   "Assassinate"
+  ],
+  "counterplay": "Hold empowered Unchained for Loki's reveal.",
+  "counterItems": [
+   "spectral-armor"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "loki-none-jungle-vs-fenrir-none-jungle-jungle",
+  "godId": "loki",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "fenrir",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "strong-counter",
+  "explanation": "Fenrir's hard CC answers Loki's ganks.",
+  "abilitiesToWatch": [
+   "Unchained",
+   "Ragnarok"
+  ],
+  "counterplay": "Gank before Fenrir has 5 Runes.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-none-jungle-vs-thor-none-jungle-jungle",
+  "godId": "fenrir",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "thor",
+  "opponentAspectId": "none",
+  "opponentRoleId": "jungle",
+  "context": "jungle",
+  "rating": "even",
+  "explanation": "Both gank with stuns and mobility.",
+  "abilitiesToWatch": [
+   "Tectonic Rift",
+   "Anvil of Dawn"
+  ],
+  "counterplay": "Ragnarok Thor away after he lands.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-war-jungle-vs-anubis-none-mid-jungle",
+  "godId": "athena",
+  "aspectId": "war",
+  "roleId": "jungle",
+  "opponentGodId": "anubis",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "jungle",
+  "rating": "highly-favorable",
+  "explanation": "A global teleport onto an immobile mage with no escape.",
+  "abilitiesToWatch": [
+   "Mummify"
+  ],
+  "counterplay": "Teleport when Mummify is down.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-none-jungle-vs-zeus-none-mid-jungle",
+  "godId": "mordred",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "opponentGodId": "zeus",
+  "opponentAspectId": "none",
+  "opponentRoleId": "mid",
+  "context": "jungle",
+  "rating": "favorable",
+  "explanation": "Pursue the Weak through walls catches Zeus even through Thunderclap speed.",
+  "abilitiesToWatch": [
+   "Thunderclap"
+  ],
+  "counterplay": "Charge from fog through walls.",
+  "counterItems": [
+   "spirit-robe"
+  ],
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]

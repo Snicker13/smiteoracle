@@ -1,13 +1,13 @@
 {
-  "currentPatch": "OB50",
-  "currentPatchName": "Protector of the Dead Update",
-  "currentPatchDate": "2026-12-15",
-  "datasetVersion": "0.1.0",
-  "lastReviewed": "2026-12-18",
-  "playableGodCount": 98,
-  "notes": [
-    "Roster (98 gods), pantheons, attack types and wiki-listed roles are checked against the official SMITE 2 Wiki.",
-    "Six gods (Ra, Ymir, Neith, Loki, Bellona, Thor) have full kits, aspects and editorial role configurations.",
-    "All tiers, builds and matchups are editorial theorycraft (draft). No win rates, pick rates or sample sizes are shown because no permitted public statistics source exists."
-  ]
+ "currentPatch": "OB50",
+ "currentPatchName": "Protector of the Dead Update",
+ "currentPatchDate": "2026-12-15",
+ "datasetVersion": "0.1.0",
+ "lastReviewed": "2026-12-18",
+ "playableGodCount": 98,
+ "notes": [
+  "Roster (98 gods), pantheons, attack types and wiki-listed roles are checked against the official SMITE 2 Wiki.",
+  "Sixteen gods have full kits, aspects and editorial role configurations; more are added in batches.",
+  "All tiers, builds and matchups are editorial theorycraft (draft). No win rates, pick rates or sample sizes are shown because no permitted public statistics source exists."
+ ]
 }

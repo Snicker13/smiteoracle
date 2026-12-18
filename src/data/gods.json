@@ -2,19 +2,24 @@
  {
   "id": "achilles",
   "name": "Achilles",
-  "title": null,
+  "title": "Hero of the Trojan War",
   "pantheon": "Greek",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "solo",
   "releaseDate": "2025-02-17",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Achilles",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Achilles(S2)_Default_Icon.png"
+  "image": "T_Achilles(S2)_Default_Icon.png",
+  "specializations": [
+   "Brawler",
+   "Execute",
+   "Lockdown"
+  ]
  },
  {
   "id": "agni",
@@ -104,19 +109,24 @@
  {
   "id": "anubis",
   "name": "Anubis",
-  "title": null,
+  "title": "God of the Dead",
   "pantheon": "Egyptian",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "partial",
+  "sourceUrl": "https://wiki.smite2.com/w/Anubis",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Anubis(S2)_Default_Icon.png"
+  "image": "T_Anubis(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker",
+   "Lockdown"
+  ],
+  "aspectNote": "The wiki page listed no aspect when checked."
  },
  {
   "id": "aphrodite",
@@ -155,19 +165,24 @@
  {
   "id": "ares",
   "name": "Ares",
-  "title": null,
+  "title": "God of War",
   "pantheon": "Greek",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2024-07-18",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Ares",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Ares(S2)_Default_Icon.png"
+  "image": "T_Ares(S2)_Default_Icon.png",
+  "specializations": [
+   "Tank",
+   "Lockdown",
+   "Buffs"
+  ]
  },
  {
   "id": "artemis",
@@ -206,19 +221,24 @@
  {
   "id": "athena",
   "name": "Athena",
-  "title": null,
+  "title": "Goddess of Wisdom",
   "pantheon": "Greek",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Athena",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Athena(S2)_Default_Icon.png"
+  "image": "T_Athena(S2)_Default_Icon.png",
+  "specializations": [
+   "Tank",
+   "Lockdown",
+   "Global"
+  ]
  },
  {
   "id": "atlas",
@@ -257,19 +277,24 @@
  {
   "id": "bacchus",
   "name": "Bacchus",
-  "title": null,
+  "title": "God of Wine",
   "pantheon": "Roman",
   "attackRange": "melee",
   "damageType": "magical",
   "wikiRole": "support",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Bacchus",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Bacchus(S2)_Default_Icon.png"
+  "image": "T_Bacchus(S2)_Default_Icon.png",
+  "specializations": [
+   "Tank",
+   "Lockdown",
+   "Mobile"
+  ]
  },
  {
   "id": "baron-samedi",
@@ -468,19 +493,24 @@
  {
   "id": "cupid",
   "name": "Cupid",
-  "title": null,
+  "title": "God of Love",
   "pantheon": "Roman",
   "attackRange": "ranged",
   "damageType": "physical",
   "wikiRole": "carry",
   "releaseDate": "2024-11-25",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Cupid",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Cupid(S2)_Default_Icon.png"
+  "image": "T_Cupid(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker",
+   "Area Control",
+   "Healing"
+  ]
  },
  {
   "id": "da-ji",
@@ -553,19 +583,24 @@
  {
   "id": "fenrir",
   "name": "Fenrir",
-  "title": null,
+  "title": "The Unbound",
   "pantheon": "Norse",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "jungle",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Fenrir",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Fenrir(S2)_Default_Icon.png"
+  "image": "T_Fenrir(S2)_Default_Icon.png",
+  "specializations": [
+   "Slayer",
+   "Lockdown",
+   "Mobile"
+  ]
  },
  {
   "id": "ganesha",
@@ -675,19 +710,24 @@
  {
   "id": "hecate",
   "name": "Hecate",
-  "title": null,
+  "title": "Goddess of Sorcery",
   "pantheon": "Greek",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2024-06-27",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Hecate",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Hecate(S2)_Default_Icon.png"
+  "image": "T_Hecate(S2)_Default_Icon.png",
+  "specializations": [
+   "Nuker",
+   "Lockdown",
+   "Buffs"
+  ]
  },
  {
   "id": "heimdallr",
@@ -1091,19 +1131,24 @@
  {
   "id": "mordred",
   "name": "Mordred",
-  "title": null,
+  "title": "Breaker of the Round Table",
   "pantheon": "Arthurian",
   "attackRange": "melee",
   "damageType": "physical",
   "wikiRole": "solo",
   "releaseDate": "2024-08-27",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "complete",
+  "sourceUrl": "https://wiki.smite2.com/w/Mordred",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Mordred(S2)_Default_Icon.png"
+  "image": "T_Mordred(S2)_Default_Icon.png",
+  "specializations": [
+   "Slayer",
+   "Tank",
+   "Global"
+  ]
  },
  {
   "id": "morgan-le-fay",
@@ -1691,18 +1736,23 @@
  {
   "id": "zeus",
   "name": "Zeus",
-  "title": null,
+  "title": "God of the Sky",
   "pantheon": "Greek",
   "attackRange": "ranged",
   "damageType": "magical",
   "wikiRole": "mid",
   "releaseDate": "2024-05-02",
-  "detailLevel": "roster",
-  "aspectCoverage": "unknown",
-  "sourceUrl": "https://wiki.smite2.com/w/List_of_gods",
+  "detailLevel": "full",
+  "aspectCoverage": "partial",
+  "sourceUrl": "https://wiki.smite2.com/w/Zeus",
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "verified",
-  "image": "T_Zeus(S2)_Default_Icon.png"
+  "image": "T_Zeus(S2)_Default_Icon.png",
+  "specializations": [
+   "Sharpshooter",
+   "Nuker"
+  ],
+  "aspectNote": "The wiki page listed no aspect when checked."
  }
 ]

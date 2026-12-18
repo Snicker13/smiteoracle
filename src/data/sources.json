@@ -1,5 +1,34 @@
 [
-  { "id": "smite2-wiki", "name": "SMITE 2 Wiki (official, community-maintained, supported by Hi-Rez)", "url": "https://wiki.smite2.com/", "license": "CC BY-NC-SA 3.0 (text). Images are Hi-Rez property and are not bundled.", "usedFor": "Roster, kits, aspects, item stats and costs, patch list", "accessedAt": "2026-12-18" },
-  { "id": "smite2-official", "name": "SMITE 2 official news", "url": "https://www.smite2.com/news/", "license": "All rights reserved, linked only", "usedFor": "Primary patch note links", "accessedAt": "2026-12-18" },
-  { "id": "patchbot-ob46", "name": "PatchBot copy of OB46 notes", "url": "https://patchbot.io/games/smite-2/articles/1842-ob46-king-kappa-update", "license": "Linked only", "usedFor": "OB46 aspect and item change summary", "accessedAt": "2026-12-18" }
+  {
+    "id": "smite2-wiki",
+    "name": "SMITE 2 Wiki (official, community-maintained, supported by Hi-Rez)",
+    "url": "https://wiki.smite2.com/",
+    "license": "CC BY-NC-SA 3.0 (text). Images are Hi-Rez property and are not bundled.",
+    "usedFor": "Roster, kits, aspects, item stats and costs, patch list",
+    "accessedAt": "2026-12-18"
+  },
+  {
+    "id": "smite2-official",
+    "name": "SMITE 2 official news",
+    "url": "https://www.smite2.com/news/",
+    "license": "All rights reserved, linked only",
+    "usedFor": "Primary patch note links",
+    "accessedAt": "2026-12-18"
+  },
+  {
+    "id": "patchbot-ob46",
+    "name": "PatchBot copy of OB46 notes",
+    "url": "https://patchbot.io/games/smite-2/articles/1842-ob46-king-kappa-update",
+    "license": "Linked only",
+    "usedFor": "OB46 aspect and item change summary",
+    "accessedAt": "2026-12-18"
+  },
+  {
+    "id": "smitesource",
+    "name": "SmiteSource",
+    "url": "https://smitesource.com/",
+    "license": "Linked only. Its terms forbid copying its content without permission, so none is copied.",
+    "usedFor": "Outbound links to each god's win rates and community builds",
+    "accessedAt": "2026-12-18"
+  }
 ]

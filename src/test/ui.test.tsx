@@ -66,9 +66,10 @@ describe('god detail page', () => {
   });
 
   it('shows insufficient data for gods without a reviewed guide and never shows percentages', () => {
-    const { container } = renderAt('/gods/zeus');
+    const { container } = renderAt('/gods/agni');
     expect(screen.getAllByRole('button', { name: /Insufficient data/ })).toHaveLength(5);
     expect(screen.getByText(/No editorial assessment exists/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /SmiteSource/ })).toHaveAttribute('href', 'https://smitesource.com/god/agni');
     expect(container.textContent).not.toMatch(/win rate \d/i);
   });
 

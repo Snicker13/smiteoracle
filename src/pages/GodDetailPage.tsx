@@ -1,4 +1,4 @@
-import { Check, Columns2, Link2, Package, Star, Swords, Users } from 'lucide-react';
+import { Check, Columns2, ExternalLink, Link2, Package, Star, Swords, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
@@ -14,6 +14,7 @@ import { CONTEXT_LABEL, MATCHUP_LABEL, TIER_LABEL, isViable, titleCase } from '.
 import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
 import { encodeConfig, godUrl, type GodTab } from '../lib/url';
+import { smitesourceUrl } from '../lib/external';
 import type { Matchup, Profile, RoleId } from '../types/data';
 import { NO_ASPECT } from '../types/data';
 import { NotFoundPage } from './NotFoundPage';
@@ -228,6 +229,14 @@ export function GodDetailPage() {
             <Icon size={16} aria-hidden="true" /> {label}
           </Link>
         ))}
+        <a
+          href={smitesourceUrl(god.id)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft"
+        >
+          <ExternalLink size={16} aria-hidden="true" /> Win rates and community builds on SmiteSource
+        </a>
       </nav>
 
       {/* Tabs */}

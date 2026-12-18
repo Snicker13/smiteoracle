@@ -1294,5 +1294,1807 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "anubis-none-mid",
+  "godId": "anubis",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Channel burst",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "obsidian-shard",
+   "soul-reaver",
+   "rod-of-tahuti",
+   "chronos-pendant",
+   "divine-ruin"
+  ],
+  "situational": [
+   {
+    "itemId": "divine-ruin",
+    "replaces": "chronos-pendant",
+    "when": "The enemy has strong healing: buy it second."
+   },
+   {
+    "itemId": "spirit-robe",
+    "replaces": "divine-ruin",
+    "when": "You keep getting dived by hard CC."
+   }
+  ],
+  "itemNotes": {
+   "obsidian-shard": "Early penetration boosts every tick of his channels."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Max Plague of Locusts for clear; Mummify early for kill threat."
+  },
+  "phases": {
+   "early": "Clear with Locusts from a safe angle; Mummify anyone who walks up.",
+   "mid": "Rotate to side lanes when Mummify is ready.",
+   "late": "Stand behind the front line and channel only when your stun lands or enemies are locked.",
+   "powerSpikes": [
+    "Death Gaze at level 5",
+    "Obsidian Shard"
+   ]
+  },
+  "summary": "Editorial draft: penetration early to make each channel count.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "zeus-none-mid",
+  "godId": "zeus",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Storm burst",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "chronos-pendant",
+   "soul-reaver",
+   "obsidian-shard",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [
+   {
+    "itemId": "divine-ruin",
+    "replaces": "chronos-pendant",
+    "when": "The enemy has strong healing: buy it second."
+   }
+  ],
+  "itemNotes": {
+   "chronos-pendant": "More Chain Lightnings means more Charges for Detonate."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Chain Lightning for clear, Detonate for burst and stuns."
+  },
+  "phases": {
+   "early": "Push with Chain Lightning and attacks to stack Charges.",
+   "mid": "Use Thunderclap speed to rotate first.",
+   "late": "Detonate on fully charged enemies and drop Lightning Storm on them.",
+   "powerSpikes": [
+    "Lightning Storm at level 5",
+    "Chronos' Pendant"
+   ]
+  },
+  "summary": "Editorial draft: cooldown rate for constant Charges and Detonates.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "zeus-none-carry",
+  "godId": "zeus",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Overcharged attacks",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "qins-blade",
+   "odysseus-bow",
+   "deathbringer",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "odysseus-bow": "Chain lightning procs keep Charges on several enemies."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Thunderclap is his attack steroid in this build."
+  },
+  "phases": {
+   "early": "Farm with Chain Lightning and attacks.",
+   "mid": "Thunderclap before trades for Attack Speed and Haste.",
+   "late": "Charged targets take 45% more attack damage: focus one at a time.",
+   "powerSpikes": [
+    "Qin's Blade",
+    "Odysseus' Bow"
+   ]
+  },
+  "summary": "Editorial draft: Overcharge multiplies attack damage, so attack items scale well.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-none-mid",
+  "godId": "hecate",
+  "aspectId": "none",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Global sorcery",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "chronos-pendant",
+   "soul-reaver",
+   "obsidian-shard",
+   "rod-of-tahuti",
+   "divine-ruin"
+  ],
+  "situational": [
+   {
+    "itemId": "divine-ruin",
+    "replaces": "chronos-pendant",
+    "when": "The enemy has strong healing: buy it second."
+   }
+  ],
+  "itemNotes": {
+   "chronos-pendant": "Shorter cooldowns mean more Spell Eater charges."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Spell Eater first: its map-wide damage grows with every cast nearby."
+  },
+  "phases": {
+   "early": "Clear with Triplicate Form; keep a charged Spell Eater for side-lane kills.",
+   "mid": "Buff the tower you defend with Mythic Ritual.",
+   "late": "Portal-swap a key enemy into your team.",
+   "powerSpikes": [
+    "Open the Gates at level 5",
+    "Chronos' Pendant"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-ruin-mid",
+  "godId": "hecate",
+  "aspectId": "ruin",
+  "roleId": "mid",
+  "gameMode": "conquest",
+  "name": "Anti-caster",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "conduit-gem",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "book-of-thoth",
+   "soul-reaver",
+   "chronos-pendant",
+   "obsidian-shard",
+   "spirit-robe",
+   "rod-of-tahuti"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "spirit-robe": "You stand closer to fights to use the zone."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Spell Eater zone is the point of this aspect."
+  },
+  "phases": {
+   "early": "Place Spell Eater where the enemy mid casts.",
+   "mid": "Fight inside your zone at objectives.",
+   "late": "Zone the enemy backline and shield divers' targets.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft with one defensive slot for front-to-back fights.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-ruin-support",
+  "godId": "hecate",
+  "aspectId": "ruin",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Protective sorceress",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "spirit-robe",
+   "gauntlet-of-thebes",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "firstLevels": [
+    "3",
+    "2",
+    "1"
+   ],
+   "note": "Repel Magic shields first, Spell Eater zone second."
+  },
+  "phases": {
+   "early": "Shield your carry and drop Spell Eater on the enemy duo.",
+   "mid": "Use portals to escape or engage.",
+   "late": "Zone the enemy mages away from your carry.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft for Ruin support.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-none-support",
+  "godId": "ares",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Chain engage",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "breastplate-of-valor",
+   "stone-of-binding",
+   "spirit-robe",
+   "pharaohs-curse",
+   "mystical-mail"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "breastplate-of-valor": "Cooldown rate also raises his Intelligence aura.",
+   "stone-of-binding": "No Escape's stun shreds Protections for your team."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Shackles first for lane pressure."
+  },
+  "phases": {
+   "early": "Shackle the enemy duo and stack Call to Arms on your carry.",
+   "mid": "Roam with No Escape for picks.",
+   "late": "Pull the backline into your team; save Purification for their CC.",
+   "powerSpikes": [
+    "No Escape at level 5",
+    "Breastplate of Valor"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-reverberation-solo",
+  "godId": "ares",
+  "aspectId": "reverberation",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Reverberation bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "firstLevels": [
+    "3",
+    "2",
+    "1"
+   ],
+   "note": "Searing Flesh for clear and max-Health damage."
+  },
+  "phases": {
+   "early": "Trade with the stunning shield attack and Searing Flesh.",
+   "mid": "Rotate with root slam threat.",
+   "late": "Root the enemy backline with No Escape.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft: Protections feed Blessed Armaments Strength.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-reverberation-jungle",
+  "godId": "ares",
+  "aspectId": "reverberation",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Reverberation ganker",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "hydras-lament",
+   "gladiators-shield",
+   "jotunns-revenge",
+   "spirit-robe",
+   "mystical-mail"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Searing Flesh clears camps."
+  },
+  "phases": {
+   "early": "Clear with Searing Flesh.",
+   "mid": "Gank with Shackles and the stunning attack.",
+   "late": "Root slam fights.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-none-support",
+  "godId": "athena",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Global protector",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "stone-of-binding",
+   "breastplate-of-valor",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "spirit-robe": "Item Protections lengthen the taunt."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Confound taunt scales with Protections."
+  },
+  "phases": {
+   "early": "Dash and taunt the enemy carry.",
+   "mid": "Teleport to defend side lanes.",
+   "late": "Peel with taunts; teleport to whoever is being dived.",
+   "powerSpikes": [
+    "Defender of Olympus at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-none-jungle",
+  "godId": "athena",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Reach burst",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "heartseeker",
+   "bloodforge",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "hydras-lament": "Stacks with Reach after every ability."
+  },
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Weave Reach attacks between abilities."
+  },
+  "phases": {
+   "early": "Clear with Shield Wall and Reach attacks.",
+   "mid": "Dash-taunt ganks.",
+   "late": "Teleport to allies to turn fights.",
+   "powerSpikes": [
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-war-jungle",
+  "godId": "athena",
+  "aspectId": "war",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "War ganker",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "heartseeker",
+   "titans-bane",
+   "bloodforge",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Ultimate whenever available for global ganks."
+  },
+  "phases": {
+   "early": "Clear fast and reach level 5.",
+   "mid": "Teleport onto overextended enemies anywhere.",
+   "late": "Dive the backline; the target takes extra damage.",
+   "powerSpikes": [
+    "Defender of Olympus at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-war-solo",
+  "godId": "athena",
+  "aspectId": "war",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "War bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "hydras-lament",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Taunt trades in lane."
+  },
+  "phases": {
+   "early": "Trade with dash and taunt.",
+   "mid": "Teleport into side fights.",
+   "late": "Front-line diver.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-none-support",
+  "godId": "bacchus",
+  "aspectId": "none",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Drunken engage",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "stone-of-binding",
+   "spirit-robe",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "stone-of-binding": "Knock-up and stun both shred Protections."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Chug to stay Tipsy; Belch for the stun."
+  },
+  "phases": {
+   "early": "Belly Flop the enemy duo while Tipsy.",
+   "mid": "Roam with the knock-up.",
+   "late": "Intoxicate the enemy team and Belch the backline.",
+   "powerSpikes": [
+    "Intoxicate at level 5",
+    "Stone of Binding"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-none-solo",
+  "godId": "bacchus",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Drunken bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "spirit-robe",
+   "gladiators-shield",
+   "mystical-mail",
+   "stone-of-binding",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Belch clears and stuns."
+  },
+  "phases": {
+   "early": "Chug for sustain, Belch the wave.",
+   "mid": "Group with stuns.",
+   "late": "Front-line with CC.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-revelry-solo",
+  "godId": "bacchus",
+  "aspectId": "revelry",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Revelry cleave",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "hydras-lament": "Strength powers Revelry's cleave damage."
+  },
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Chug first: it powers the cleave."
+  },
+  "phases": {
+   "early": "Chug and cleave the wave and the enemy.",
+   "mid": "Push side lanes.",
+   "late": "Cleave into groups with CC.",
+   "powerSpikes": [
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-revelry-jungle",
+  "godId": "bacchus",
+  "aspectId": "revelry",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Revelry jungle",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Chug for cleave clears."
+  },
+  "phases": {
+   "early": "Cleave camps after Chug.",
+   "mid": "Belly Flop ganks.",
+   "late": "Front-line diver.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "achilles-none-solo",
+  "godId": "achilles",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Armoured warrior",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "hydras-lament": "Empowers attacks between his many casts."
+  },
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Shield of Achilles for stun and trades."
+  },
+  "phases": {
+   "early": "Take armour; stun and trade, heal with Radiant Glory.",
+   "mid": "Fatal Strike low targets in side fights.",
+   "late": "Reset Fatal Strike on kills, but watch the exposed heel.",
+   "powerSpikes": [
+    "Fatal Strike at level 5",
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "achilles-none-jungle",
+  "godId": "achilles",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Executioner",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "heartseeker",
+   "titans-bane",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Combat Dodge for clear and mobility."
+  },
+  "phases": {
+   "early": "Clear with Combat Dodge.",
+   "mid": "Gank with stun and execute.",
+   "late": "Chain resets in fights.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "achilles-prowess-jungle",
+  "godId": "achilles",
+  "aspectId": "prowess",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Prowess hunter",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "heartseeker",
+   "jotunns-revenge",
+   "titans-bane",
+   "bloodforge",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "heartseeker": "Spear Strike hits proc it repeatedly."
+  },
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Combat Dodge recasts on monsters: max it first."
+  },
+  "phases": {
+   "early": "Forgo armour; chain dodges through camps.",
+   "mid": "Gank with stun into execute.",
+   "late": "Flank and execute low targets.",
+   "powerSpikes": [
+    "Heartseeker"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "achilles-prowess-solo",
+  "godId": "achilles",
+  "aspectId": "prowess",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Prowess duelist",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Stun first."
+  },
+  "phases": {
+   "early": "Trade with stun and spear.",
+   "mid": "Rotate for executes.",
+   "late": "Flank fights.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-none-solo",
+  "godId": "mordred",
+  "aspectId": "none",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Wrathful bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Cruel Strikes heals and hits hard; Bloodrage shreds."
+  },
+  "phases": {
+   "early": "Build Wrath on the wave, heal with Cruel Strikes.",
+   "mid": "Heart Slash duels at 40 Wrath.",
+   "late": "Pursue the Weak through walls into the backline.",
+   "powerSpikes": [
+    "40 Wrath",
+    "Hydra's Lament"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-none-jungle",
+  "godId": "mordred",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Pursuer",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Severing Slice for ganks through walls."
+  },
+  "phases": {
+   "early": "Clear and build Wrath.",
+   "mid": "Gank with Severing Slice and Pursue the Weak.",
+   "late": "Dive with the wall charge.",
+   "powerSpikes": [
+    "80 Wrath"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-rage-solo",
+  "godId": "mordred",
+  "aspectId": "rage",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Rage cycles",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "hydras-lament",
+   "gladiators-shield",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "gladiators-shield": "More casts means more procs."
+  },
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Bloodrage first: its attacks refund cooldowns."
+  },
+  "phases": {
+   "early": "Keep Bloodrage up and weave attacks.",
+   "mid": "Rotate with Shoulder Charge stacks.",
+   "late": "Constant casts in front line.",
+   "powerSpikes": [
+    "Breastplate of Valor"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "mordred-rage-jungle",
+  "godId": "mordred",
+  "aspectId": "rage",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Rage jungle",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "2",
+    "1",
+    "3"
+   ],
+   "note": "Bloodrage for cooldowns."
+  },
+  "phases": {
+   "early": "Clear with frequent casts.",
+   "mid": "Gank with Severing Slice.",
+   "late": "Skirmish often.",
+   "powerSpikes": [
+    "Ultimate unlocked"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-none-jungle",
+  "godId": "fenrir",
+  "aspectId": "none",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Ragnarok ganker",
+  "archetype": "damage",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "bumbas-golden-dagger",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "jotunns-revenge",
+   "bloodforge",
+   "titans-bane",
+   "heartseeker",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "jotunns-revenge": "Kills refund Ragnarok faster."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Unchained for the empowered stun."
+  },
+  "phases": {
+   "early": "Clear with Brutalize and build Runes.",
+   "mid": "Empowered Unchained into a gank; Ragnarok to drag targets to your tower.",
+   "late": "Pick off carries with Ragnarok.",
+   "powerSpikes": [
+    "Ragnarok at level 5",
+    "Jotunn's Revenge"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-loyalty-support",
+  "godId": "fenrir",
+  "aspectId": "loyalty",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Pack leader",
+  "archetype": "tank",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "purification-beads",
+   "phantom-shell"
+  ],
+  "core": [
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "stone-of-binding",
+   "mystical-mail",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "stone-of-binding": "Empowered stun shreds Protections."
+  },
+  "abilityOrder": {
+   "priority": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "Seething Howl shares buffs with allies."
+  },
+  "phases": {
+   "early": "Howl with your carry in trades.",
+   "mid": "Engage with Unchained.",
+   "late": "Ragnarok a diver away from your carry.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-loyalty-jungle",
+  "godId": "fenrir",
+  "aspectId": "loyalty",
+  "roleId": "jungle",
+  "gameMode": "conquest",
+  "name": "Loyal hunter",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "bumbas-cudgel",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "hydras-lament",
+   "breastplate-of-valor",
+   "jotunns-revenge",
+   "gladiators-shield",
+   "spirit-robe",
+   "the-crusher"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Unchained first."
+  },
+  "phases": {
+   "early": "Clear with Brutalize.",
+   "mid": "Gank with the stun and howl for allies.",
+   "late": "Front-line with Protections.",
+   "powerSpikes": [
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "fenrir-loyalty-solo",
+  "godId": "fenrir",
+  "aspectId": "loyalty",
+  "roleId": "solo",
+  "gameMode": "conquest",
+  "name": "Loyal bruiser",
+  "archetype": "bruiser",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "warriors-axe",
+  "relics": [
+   "purification-beads",
+   "blink-rune"
+  ],
+  "core": [
+   "breastplate-of-valor",
+   "gladiators-shield",
+   "hydras-lament",
+   "spirit-robe",
+   "mystical-mail",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "firstLevels": [
+    "3",
+    "1",
+    "2"
+   ],
+   "note": "Brutalize Protections for trades."
+  },
+  "phases": {
+   "early": "Trade with Brutalize.",
+   "mid": "Group and howl.",
+   "late": "Front-line.",
+   "powerSpikes": [
+    "Second item"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "cupid-none-carry",
+  "godId": "cupid",
+  "aspectId": "none",
+  "roleId": "carry",
+  "gameMode": "conquest",
+  "name": "Lovestruck crit",
+  "archetype": "crit",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "medium",
+  "reviewStatus": "draft",
+  "starter": "gilded-arrow",
+  "relics": [
+   "blink-rune",
+   "purification-beads"
+  ],
+  "core": [
+   "devourers-gauntlet",
+   "the-executioner",
+   "deathbringer",
+   "qins-blade",
+   "odysseus-bow",
+   "titans-bane"
+  ],
+  "situational": [],
+  "itemNotes": {
+   "devourers-gauntlet": "Farm stacks it quickly in the duo lane."
+  },
+  "abilityOrder": {
+   "priority": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Heart Bomb for damage and the stun."
+  },
+  "phases": {
+   "early": "Build stacks on minions and the enemy duo.",
+   "mid": "Spend 8 stacks for stunning Heart Bombs.",
+   "late": "Fields of Love at 8 stacks stuns and heals the team.",
+   "powerSpikes": [
+    "Deathbringer",
+    "Ultimate at level 5"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "cupid-love-support",
+  "godId": "cupid",
+  "aspectId": "love",
+  "roleId": "support",
+  "gameMode": "conquest",
+  "name": "Love enchanter",
+  "archetype": "utility",
+  "isRecommended": true,
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "reviewStatus": "draft",
+  "starter": "war-flag",
+  "relics": [
+   "phantom-shell",
+   "purification-beads"
+  ],
+  "core": [
+   "rod-of-asclepius",
+   "lifebinder",
+   "gauntlet-of-thebes",
+   "spirit-robe",
+   "pharaohs-curse",
+   "spectral-armor"
+  ],
+  "situational": [],
+  "itemNotes": {},
+  "abilityOrder": {
+   "priority": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "firstLevels": [
+    "1",
+    "3",
+    "2"
+   ],
+   "note": "Heart Bomb heals and cripples attack speed."
+  },
+  "phases": {
+   "early": "Heart Bomb the enemy carry and heal your own.",
+   "mid": "Speed up rotations with Flutter.",
+   "late": "Shield allies with 8-stack Heart Bombs.",
+   "powerSpikes": [
+    "Rod of Asclepius"
+   ]
+  },
+  "summary": "Editorial draft.",
+  "stats": null,
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]

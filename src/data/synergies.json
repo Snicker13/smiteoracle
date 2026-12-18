@@ -124,5 +124,110 @@
   "lastUpdated": "2026-12-18",
   "patch": "OB50",
   "verification": "editorial"
+ },
+ {
+  "id": "ares-none-zeus-none",
+  "a": {
+   "godId": "ares",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "zeus",
+   "aspectId": "none",
+   "roleId": "mid"
+  },
+  "strength": 3,
+  "explanation": "No Escape groups enemies for Lightning Storm.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "ares-none-anubis-none",
+  "a": {
+   "godId": "ares",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "anubis",
+   "aspectId": "none",
+   "roleId": "mid"
+  },
+  "strength": 3,
+  "explanation": "No Escape stuns a group in place for Death Gaze.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "athena-none-cupid-none",
+  "a": {
+   "godId": "athena",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "cupid",
+   "aspectId": "none",
+   "roleId": "carry"
+  },
+  "strength": 2,
+  "explanation": "Teleport shield keeps Cupid alive while he stacks Lovestruck.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "hecate-none-fenrir-none",
+  "a": {
+   "godId": "hecate",
+   "aspectId": "none",
+   "roleId": "mid"
+  },
+  "b": {
+   "godId": "fenrir",
+   "aspectId": "none",
+   "roleId": "jungle"
+  },
+  "strength": 2,
+  "explanation": "Portal swap and Ragnarok both reposition enemies into your team.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
+ },
+ {
+  "id": "bacchus-none-zeus-none",
+  "a": {
+   "godId": "bacchus",
+   "aspectId": "none",
+   "roleId": "support"
+  },
+  "b": {
+   "godId": "zeus",
+   "aspectId": "none",
+   "roleId": "carry"
+  },
+  "strength": 2,
+  "explanation": "Knock-ups and stuns give Zeus time to stack Charges.",
+  "recommendationType": "editorial",
+  "confidence": "low",
+  "sourceUrl": null,
+  "lastUpdated": "2026-12-18",
+  "patch": "OB50",
+  "verification": "editorial"
  }
 ]
