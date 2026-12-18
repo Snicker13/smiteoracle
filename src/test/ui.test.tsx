@@ -201,6 +201,18 @@ describe('played builds (smitebrain)', () => {
     expect(screen.getAllByText(/^Item 1$/).length).toBe(1);
   });
 
+  it('defaults to Demigod builds and folds the editorial builds away', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const ranks = await screen.findByRole('radiogroup', { name: 'Players' });
+    expect(within(ranks).getByRole('radio', { name: /Demigod only/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(/recent Demigod builds started with/)).toBeInTheDocument();
+    await user.click(within(ranks).getByRole('radio', { name: /Master and above/ }));
+    expect(screen.getByText(/recent Master and above builds started with/)).toBeInTheDocument();
+    const editorial = screen.getByText(/own editorial builds/).closest('details')!;
+    expect(editorial).not.toHaveAttribute('open');
+  });
+
   it('shows the ranked win rate on the overview instead of "insufficient data"', async () => {
     renderAt('/gods/yemoja?aspect=none&role=support');
     expect(await screen.findByText(/win rate as Support over/)).toBeInTheDocument();

@@ -54,7 +54,9 @@ export interface PlayedRole extends PlayedRate {
   core: PlayedItem[];
   matchups: PlayedMatchup[];
   keptBuilds?: number;
-  starterBuilds?: PlayedStarterBuild[];
+  topBuilds?: number; // of keptBuilds, how many are from Demigod games
+  starterBuilds?: PlayedStarterBuild[]; // Master and above
+  starterBuildsTop?: PlayedStarterBuild[]; // Demigod only
 }
 
 export interface PlayedGod extends PlayedRate {

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
-import { PlayedBuild, PlayedMatchups, PlayedSummary } from '../components/PlayedPanels';
+import { PlayedBuild, PlayedMatchups, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
 import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
@@ -300,6 +300,7 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
   const aspect = ds.aspect(godId, aspectId);
   const builds = ds.builds(godId, aspectId, roleId);
   const rec = builds[0];
+  const hasPlayed = useHasPlayedBuilds(godId, roleId);
   const sections = sectionMatchups(matchupsFor(ds, godId, aspectId, roleId));
 
   if (!v)
@@ -365,8 +366,10 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
           </section>
         ) : null}
         <section className="panel p-5">
-          <h3 className="font-display text-lg">Recommended build</h3>
-          {rec ? (
+          <h3 className="font-display text-lg">{hasPlayed ? 'What top players build' : 'Recommended build'}</h3>
+          {hasPlayed ? (
+            <div className="mt-2"><TopPlayedBuild godId={godId} roleId={roleId} onOpen={() => onTab('builds')} /></div>
+          ) : rec ? (
             <>
               <div className="mt-3 flex flex-wrap gap-2">
                 {[rec.starter, ...rec.core].map((id) => { const it = ds.item(id); return it ? <ItemIcon key={id} item={it} size={40} /> : null; })}
@@ -405,6 +408,17 @@ function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspec
 }
 
 function EditorialBuilds({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
+  const hasPlayed = useHasPlayedBuilds(godId, roleId);
+  if (!hasPlayed) return <EditorialBuildList godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} />;
+  return (
+    <details className="panel p-5">
+      <summary className="cursor-pointer font-cond text-lg text-mist hover:text-parchment">SmiteOracle&apos;s own editorial builds (written from the kits, not from games)</summary>
+      <div className="mt-5"><EditorialBuildList godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} /></div>
+    </details>
+  );
+}
+
+function EditorialBuildList({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
   const ds = useData();
   const v = ds.viability(godId, aspectId, roleId);
   const builds = ds.builds(godId, aspectId, roleId);

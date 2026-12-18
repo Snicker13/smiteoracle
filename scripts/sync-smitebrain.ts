@@ -123,11 +123,7 @@ async function main() {
     process.stdout.write(`kept builds: ${role} done\n`);
   }
   const ref = (id: string) => { const slug = itemBySbId.get(id) ?? slugify(names[id] ?? ''); return { ...(items.has(slug) ? { itemId: slug } : {}), name: names[id] ?? id }; };
-  let groups = 0;
-  for (const [key, list] of kept) {
-    const [godId, role] = key.split(':');
-    const roleOut = (out[godId] as { roles: Record<string, Record<string, unknown>> } | undefined)?.roles[role];
-    if (!roleOut) continue;
+  const groupByStarter = (list: { b: KeptBuild; demigod: boolean }[]) => {
     const byStarter = new Map<string, typeof list>();
     for (const x of list) {
       const st = x.b.equipment.find((e) => e.slot === 'starter');
@@ -135,7 +131,7 @@ async function main() {
       const base = baseOf(st.item);
       byStarter.set(base, [...(byStarter.get(base) ?? []), x]);
     }
-    const starterBuilds = [...byStarter.entries()]
+    return [...byStarter.entries()]
       .filter(([, g]) => g.length >= MIN_STARTER_BUILDS)
       .sort((a, b) => b[1].length - a[1].length)
       .map(([starter, g]) => {
@@ -168,8 +164,18 @@ async function main() {
           relics: [...relicCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ ...ref(id), count: n })),
         };
       });
+  };
+  let groups = 0;
+  for (const [key, list] of kept) {
+    const [godId, role] = key.split(':');
+    const roleOut = (out[godId] as { roles: Record<string, Record<string, unknown>> } | undefined)?.roles[role];
+    if (!roleOut) continue;
+    const starterBuilds = groupByStarter(list);
+    const top = list.filter((x) => x.demigod);
     roleOut.keptBuilds = list.length;
+    roleOut.topBuilds = top.length;
     roleOut.starterBuilds = starterBuilds;
+    roleOut.starterBuildsTop = groupByStarter(top);
     groups += starterBuilds.length;
   }
   console.log(`Starter builds: ${groups} groups.`);

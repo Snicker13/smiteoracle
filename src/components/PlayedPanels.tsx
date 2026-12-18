@@ -96,11 +96,11 @@ function RefIcon({ r, size = 44, showName = true }: { r: PlayedRef; size?: numbe
   return item ? <ItemIcon item={item} size={size} showName={showName} /> : <span className="flex h-11 min-w-20 items-center justify-center rounded border border-rim px-1 text-center text-xs text-mist">{r.name}</span>;
 }
 
-function StarterBuildView({ sb }: { sb: PlayedStarterBuild }) {
+function StarterBuildView({ sb, tier }: { sb: PlayedStarterBuild; tier: Tier }) {
   return (
     <div className="space-y-4">
       <p className="num text-sm text-mist">
-        {sb.builds} recent ranked builds started with {sb.starter.name} ({sb.demigodBuilds} at Demigod), {pct(sb.winRate)} won.{' '}
+        {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
         {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
       </p>
       <div>
@@ -138,28 +138,38 @@ function StarterBuildView({ sb }: { sb: PlayedStarterBuild }) {
   );
 }
 
-/** Pick a starter and see the build that players who started with it went on to make. */
+type Tier = 'top' | 'all';
+
+/** Pick a rank and a starter and see the build that players who started with it went on to make. */
 function StarterPicker({ role }: { role: PlayedRole }) {
-  const list = role.starterBuilds ?? [];
+  const top = role.starterBuildsTop ?? [];
+  const all = role.starterBuilds ?? [];
+  const [tier, setTier] = useState<Tier>(top.length ? 'top' : 'all');
   const [sel, setSel] = useState(0);
-  if (!list.length) return null;
-  const cur = list[Math.min(sel, list.length - 1)];
+  const list = tier === 'top' ? top : all;
+  if (!all.length && !top.length) return null;
+  const cur = list.length ? list[Math.min(sel, list.length - 1)] : undefined;
+  const pill = (on: boolean) => `flex items-center gap-2 rounded border px-3 py-2 text-left transition-colors ${on ? 'border-gold bg-gold/10 text-gold-soft' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`;
   return (
     <div className="space-y-4">
+      <div>
+        <h4 className="label" id="rank-pick">Players</h4>
+        <div role="radiogroup" aria-labelledby="rank-pick" className="mt-2 flex flex-wrap gap-2">
+          {([['top', 'Demigod only', 'top rank, 5000+ SR', top.length > 0], ['all', 'Master and above', '4400+ SR', all.length > 0]] as const).map(([id, label, hint, ok]) => (
+            <button key={id} type="button" role="radio" aria-checked={tier === id} disabled={!ok} onClick={() => { setTier(id); setSel(0); }} className={`${pill(tier === id)} disabled:cursor-not-allowed disabled:opacity-40`}>
+              <span className="font-cond text-[1.05rem]">{label}</span>
+              <span className="text-xs text-fog">{ok ? hint : 'no builds'}</span>
+            </button>
+          ))}
+        </div>
+      </div>
       <div>
         <h4 className="label" id="starter-pick">Choose your starter</h4>
         <div role="radiogroup" aria-labelledby="starter-pick" className="mt-2 flex flex-wrap gap-2">
           {list.map((sb, i) => {
             const on = sb === cur;
             return (
-              <button
-                key={sb.starter.name}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => setSel(i)}
-                className={`flex items-center gap-2 rounded border px-3 py-2 text-left transition-colors ${on ? 'border-gold bg-gold/10 text-gold-soft' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`}
-              >
+              <button key={sb.starter.name} type="button" role="radio" aria-checked={on} onClick={() => setSel(i)} className={pill(on)}>
                 <span className="font-cond text-[1.05rem]">{sb.starter.name}</span>
                 <span className="num text-xs text-fog">{sb.builds} builds · {pct(sb.winRate)} won</span>
               </button>
@@ -167,9 +177,33 @@ function StarterPicker({ role }: { role: PlayedRole }) {
           })}
         </div>
       </div>
-      <StarterBuildView sb={cur} />
+      {cur && <StarterBuildView sb={cur} tier={tier} />}
     </div>
   );
+}
+
+/** Small summary for the overview sidebar: the most common top-rank build. */
+export function TopPlayedBuild({ godId, roleId, onOpen }: { godId: string; roleId: RoleId; onOpen: () => void }) {
+  const { played, role } = useRole(godId, roleId);
+  if (played.status !== 'ready' || !role) return null;
+  const isTop = Boolean(role.starterBuildsTop?.length);
+  const sb = (isTop ? role.starterBuildsTop : role.starterBuilds)?.[0];
+  if (!sb) return null;
+  return (
+    <div>
+      <p className="label">Most common {isTop ? 'Demigod' : 'Master+'} build ({sb.builds} games)</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {[sb.starter, ...sb.slots.map((x) => x.picks[0])].map((r) => <RefIcon key={r.name} r={r} size={40} showName={false} />)}
+      </div>
+      <button type="button" onClick={onOpen} className="link mt-3 font-cond">Other starters and full build</button>
+    </div>
+  );
+}
+
+/** True when real player builds exist for this god and role (used to fold away editorial builds). */
+export function useHasPlayedBuilds(godId: string, roleId: RoleId) {
+  const { role } = useRole(godId, roleId);
+  return Boolean(role?.starterBuilds?.length || role?.starterBuildsTop?.length);
 }
 
 /** The items high-rank players really build in this role, by popularity. */
