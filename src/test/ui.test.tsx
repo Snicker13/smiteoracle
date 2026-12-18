@@ -1,6 +1,6 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { currentLocation, renderAt } from './render';
 import { withUnratedGod } from './fixtures';
 import { playedFixture } from './playedFixture';
@@ -159,7 +159,46 @@ describe('navigation', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Counter picks' })).toBeInTheDocument());
     expect(screen.getAllByRole('combobox', { name: 'God' })[0]).toHaveValue('thor');
     expect(screen.getByRole('radio', { name: 'Jungle' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getAllByText(/(Favorable|Strong counter|Even) vs Thor/).length).toBeGreaterThan(0);
+  });
+});
+
+describe('counter picks (live smitebrain data, mocked)', () => {
+  const answer = {
+    data: [
+      { god: 'god_5', games: 1661, wins: 928, winRate: 0.559, winRateLowerBound: 0.53, winRateUpperBound: 0.58,
+        against: { games: 205, wins: 113, winRate: 0.551, winRateLowerBound: 0.48, winRateUpperBound: 0.62, delta: -0.008 },
+        matchups: [{ opponent: 'god_1', games: 205, wins: 113, winRate: 0.551, winRateLowerBound: 0.48, winRateUpperBound: 0.62, delta: -0.008 }] },
+      { god: 'god_2', games: 1144, wins: 598, winRate: 0.523, winRateLowerBound: 0.49, winRateUpperBound: 0.55,
+        against: { games: 24, wins: 17, winRate: 0.708, winRateLowerBound: 0.5, winRateUpperBound: 0.86, delta: 0.185 },
+        matchups: [{ opponent: 'god_1', games: 24, wins: 17, winRate: 0.708, winRateLowerBound: 0.5, winRateUpperBound: 0.86, delta: 0.185 }] },
+    ],
+    meta: { names: { god_1: 'Thor', god_2: 'Hun Batz', god_5: 'Bastet' }, scope: { window: { startsAt: '2026-11-18T00:00:00Z', endsAt: '2026-12-18T00:00:00Z' } } },
+  };
+  let calls: string[] = [];
+  beforeEach(() => {
+    calls = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => { calls.push(url); return new Response(JSON.stringify(answer), { status: 200 }); }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('opens from a god page pre-filled and lists real counters with per-enemy win rates', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?role=jungle');
+    await user.click(within(screen.getByRole('navigation', { name: 'Tools for Thor' })).getByRole('link', { name: /Counter picks vs Thor/ }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Counter picks' })).toBeInTheDocument());
+    expect(screen.getAllByRole('combobox', { name: 'God' })[0]).toHaveValue('thor');
+    expect(screen.getByRole('radio', { name: 'Jungle' })).toHaveAttribute('aria-checked', 'true');
+    expect(await screen.findByRole('link', { name: 'Hun Batz' })).toBeInTheDocument();
+    expect(screen.getByText(/vs Thor: 70.8%/)).toBeInTheDocument();
+    expect(screen.getByText('Small sample')).toBeInTheDocument(); // Hun Batz: 24 games
+    expect(calls[0]).toMatch(/stats\/matchups\?.*role=jungle.*opponent=Thor/);
+    expect(screen.getByRole('link', { name: 'smitebrain' })).toBeInTheDocument();
+  });
+
+  it('falls back to editorial suggestions when smitebrain cannot be reached', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('down', { status: 503 })));
+    renderAt('/counter-picks?enemy=thor:none:jungle');
+    expect(await screen.findByText(/Ranked results could not be loaded/)).toBeInTheDocument();
   });
 });
 
