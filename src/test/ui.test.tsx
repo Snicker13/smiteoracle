@@ -186,6 +186,21 @@ describe('played builds (smitebrain)', () => {
     expect(within(panel).getByText(/Popularity is not purchase order/)).toBeInTheDocument();
   });
 
+  it('lets you pick a starter and shows the build players made with that starter', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
+    const group = await screen.findByRole('radiogroup', { name: 'Choose your starter' });
+    const radios = within(group).getAllByRole('radio');
+    expect(radios.length).toBeGreaterThan(1);
+    expect(radios[0]).toHaveAttribute('aria-checked', 'true');
+    const second = radios[1];
+    const name = second.querySelector('span')!.textContent!;
+    await user.click(second);
+    expect(second).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(new RegExp(`started with ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))).toBeInTheDocument();
+    expect(screen.getAllByText(/^Item 1$/).length).toBe(1);
+  });
+
   it('shows the ranked win rate on the overview instead of "insufficient data"', async () => {
     renderAt('/gods/yemoja?aspect=none&role=support');
     expect(await screen.findByText(/win rate as Support over/)).toBeInTheDocument();

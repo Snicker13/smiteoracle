@@ -32,6 +32,12 @@ export function validatePlayed(ds: Dataset, p: PlayedData): { errors: string[]; 
         if (a.aspectId && a.aspectId !== 'none' && !aspects.has(`${godId}:${a.aspectId}`)) errors.push(`${L}: unknown aspect ${a.aspectId}`);
         if (a.aspectId === null) warnings.push(`${L}: aspect "${a.name}" not in aspects.json`);
       }
+      for (const sb of r.starterBuilds ?? []) {
+        const refs = [sb.starter, ...sb.relics, ...sb.slots.flatMap((x) => x.picks)];
+        for (const it of refs) if (it.itemId && !items.has(it.itemId)) errors.push(`${L}: unknown item ${it.itemId}`);
+        if (!(sb.winRate >= 0 && sb.winRate <= 1) || sb.wins > sb.builds) errors.push(`${L} ${sb.starter.name}: bad win counts`);
+        for (const x of sb.slots) if (x.picks.some((pk) => pk.count > x.of)) errors.push(`${L} ${sb.starter.name}: slot ${x.position} counts exceed builds`);
+      }
       for (const m of r.matchups) {
         if (!gods.has(m.opponentGodId)) errors.push(`${L}: unknown opponent ${m.opponentGodId}`);
         rate(`${L} vs ${m.opponentGodId}`, m);

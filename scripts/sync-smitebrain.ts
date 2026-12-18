@@ -26,6 +26,13 @@ const readJson = <T,>(f: string): T => JSON.parse(readFileSync(resolve(dataDir, 
 type Raw = { item?: string; aspect?: string | null; opponent?: string; games: number; wins: number; winRate: number; winRateLowerBound: number; winRateUpperBound: number; useRate?: number; share?: number; delta?: number; opponentRole?: string; type?: string; tier?: number; role?: string };
 type Resp = { data: { games: number; wins: number; winRate: number; winRateLowerBound: number; winRateUpperBound: number; pickRate: number; roles: Raw[]; aspects: Raw[]; starters: Raw[]; relics: Raw[]; curios: Raw[]; core: Raw[]; matchups: Raw[] }; meta: { computedAt: string; release: string; names: Record<string, string>; scope: { window: { startsAt: string; endsAt: string; patches: string[] } }; sample: { matches: number; games: number; winRate: number } } };
 
+type Equip = { slot: string; position: number | null; item: string; type: string; tier: number | null };
+type KeptBuild = { playedOn: string; patch: string; role: string; result: 'win' | 'loss'; aspect: string | null; equipment: Equip[]; opponents: string[] };
+type Bulk = { data: { god: string; builds: KeptBuild[] }[]; meta: { names: Record<string, string> } };
+const BUILD_RANKS = ['master', 'demigod'] as const;
+const MIN_STARTER_BUILDS = 5;
+const BULK_PAUSE_MS = 3000; // the bulk route allows 30 requests per minute
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function get<T>(path: string): Promise<T> {
   for (let attempt = 1; ; attempt++) {
@@ -45,7 +52,8 @@ async function main() {
   const items = new Set(readJson<{ id: string }[]>('items.json').map((i) => i.id));
   const aspects = readJson<{ id: string; godId: string; name: string }[]>('aspects.json');
 
-  const sbItems = (await get<{ data: { id: string; slug: string }[] }>('/items')).data;
+  const sbItems = (await get<{ data: { id: string; slug: string; upgradeOf?: string | null }[] }>('/items')).data;
+  const baseOf = (id: string): string => { let cur = id; for (let i = 0; i < 3; i++) { const up = sbItems.find((x) => x.id === cur)?.upgradeOf; if (!up) break; cur = up; } return cur; };
   const itemBySbId = new Map(sbItems.map((i) => [i.id, i.slug]));
   const sbGods = (await get<{ data: { id: string; slug: string }[] }>('/gods')).data;
   const godBySbId = new Map(sbGods.map((g) => [g.id, g.slug]));
@@ -89,7 +97,84 @@ async function main() {
     out[g.id] = { ...stat(base.data), pickRate: r4(base.data.pickRate), roles };
     process.stdout.write(`${g.id}: ${base.data.games} games, roles ${Object.keys(roles).join(',') || '-'}\n`);
   }
-  const file = { source: { ...source, fetchedAt: new Date().toISOString() }, gods: out };
+  // Phase 2: kept individual builds (up to 50 per god, role and rank), grouped by starter.
+  const names: Record<string, string> = {};
+  const kept = new Map<string, { b: KeptBuild; demigod: boolean }[]>(); // key god:role
+  for (const role of ROLES) {
+    for (const rank of BUILD_RANKS) {
+      const bulk = await get<Bulk>(`/recent-builds?rank=${rank}&role=${role}&window=${WINDOW}`);
+      await sleep(BULK_PAUSE_MS);
+      Object.assign(names, bulk.meta.names);
+      for (const g of bulk.data) {
+        const godId = godBySbId.get(g.god);
+        if (!godId) continue;
+        const key = `${godId}:${role}`;
+        const list = kept.get(key) ?? [];
+        const sig = (b: KeptBuild) => [b.playedOn, b.result, b.aspect, ...b.equipment.map((e) => `${e.slot}${e.position}${e.item}`), ...b.opponents].join('|');
+        const seen = new Map(list.map((x) => [sig(x.b), x]));
+        for (const b of g.builds) {
+          const prev = seen.get(sig(b));
+          if (prev) prev.demigod ||= rank === 'demigod';
+          else { const x = { b, demigod: rank === 'demigod' }; list.push(x); seen.set(sig(b), x); }
+        }
+        kept.set(key, list);
+      }
+    }
+    process.stdout.write(`kept builds: ${role} done\n`);
+  }
+  const ref = (id: string) => { const slug = itemBySbId.get(id) ?? slugify(names[id] ?? ''); return { ...(items.has(slug) ? { itemId: slug } : {}), name: names[id] ?? id }; };
+  let groups = 0;
+  for (const [key, list] of kept) {
+    const [godId, role] = key.split(':');
+    const roleOut = (out[godId] as { roles: Record<string, Record<string, unknown>> } | undefined)?.roles[role];
+    if (!roleOut) continue;
+    const byStarter = new Map<string, typeof list>();
+    for (const x of list) {
+      const st = x.b.equipment.find((e) => e.slot === 'starter');
+      if (!st) continue;
+      const base = baseOf(st.item);
+      byStarter.set(base, [...(byStarter.get(base) ?? []), x]);
+    }
+    const starterBuilds = [...byStarter.entries()]
+      .filter(([, g]) => g.length >= MIN_STARTER_BUILDS)
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(([starter, g]) => {
+        const chosen = new Set<string>();
+        const slots = [];
+        for (let pos = 1; pos <= 6; pos++) {
+          const count = new Map<string, number>();
+          let of = 0;
+          for (const { b } of g) {
+            const e = b.equipment.find((q) => q.slot === 'core' && q.position === pos);
+            if (!e || e.tier !== 3) continue; // skip empty slots and unfinished tier-1/2 parts
+            of++;
+            count.set(e.item, (count.get(e.item) ?? 0) + 1);
+          }
+          const ranked = [...count.entries()].filter(([id]) => !chosen.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
+          if (!ranked.length) break;
+          chosen.add(ranked[0][0]);
+          slots.push({ position: pos, of, picks: ranked.map(([id, n]) => ({ ...ref(id), count: n })) });
+        }
+        const relicCount = new Map<string, number>();
+        for (const { b } of g) for (const e of b.equipment) if (e.slot === 'relic') relicCount.set(e.item, (relicCount.get(e.item) ?? 0) + 1);
+        const wins = g.filter((x) => x.b.result === 'win').length;
+        return {
+          starter: ref(starter),
+          builds: g.length,
+          wins,
+          winRate: r4(wins / g.length),
+          demigodBuilds: g.filter((x) => x.demigod).length,
+          slots,
+          relics: [...relicCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ ...ref(id), count: n })),
+        };
+      });
+    roleOut.keptBuilds = list.length;
+    roleOut.starterBuilds = starterBuilds;
+    groups += starterBuilds.length;
+  }
+  console.log(`Starter builds: ${groups} groups.`);
+
+  const file = { source: { ...source, buildRanks: [...BUILD_RANKS], fetchedAt: new Date().toISOString() }, gods: out };
   writeFileSync(resolve(dataDir, 'played-builds.json'), JSON.stringify(file) + '\n');
   console.log(`Wrote played-builds.json for ${Object.keys(out).length} gods.`);
 }

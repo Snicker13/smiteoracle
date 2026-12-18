@@ -26,6 +26,26 @@ export interface PlayedMatchup extends PlayedRate {
   delta: number; // win-rate difference against this god's usual win rate in the role
 }
 
+export interface PlayedRef {
+  itemId?: string;
+  name: string;
+}
+
+export interface PlayedPick extends PlayedRef {
+  count: number;
+}
+
+/** Consensus build from recent individual ranked builds that started with the same item. */
+export interface PlayedStarterBuild {
+  starter: PlayedRef;
+  builds: number;
+  wins: number;
+  winRate: number;
+  demigodBuilds: number;
+  slots: { position: number; of: number; picks: PlayedPick[] }[]; // picks[0] is the chosen item
+  relics: PlayedPick[];
+}
+
 export interface PlayedRole extends PlayedRate {
   share: number; // share of this god's games played in this role
   aspects: PlayedAspect[];
@@ -33,6 +53,8 @@ export interface PlayedRole extends PlayedRate {
   relics: PlayedItem[];
   core: PlayedItem[];
   matchups: PlayedMatchup[];
+  keptBuilds?: number;
+  starterBuilds?: PlayedStarterBuild[];
 }
 
 export interface PlayedGod extends PlayedRate {
@@ -53,6 +75,7 @@ export interface PlayedSource {
   computedAt: string;
   fetchedAt: string;
   sample: { matches: number; games: number; winRate: number };
+  buildRanks?: string[];
 }
 
 export interface PlayedData {

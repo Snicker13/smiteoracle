@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { titleCase } from '../lib/format';
 import type { RoleId } from '../types/data';
-import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRole, PlayedSource } from '../types/played';
+import type { PlayedItem, PlayedMatchup, PlayedRate, PlayedRef, PlayedRole, PlayedSource, PlayedStarterBuild } from '../types/played';
 import { GodPortrait } from './GodPortrait';
 import { ItemIcon } from './ItemIcon';
 import { Chip } from './ui';
@@ -89,6 +90,88 @@ function aspectLine(r: PlayedRole) {
   return r.aspects.filter((a) => a.useRate >= 0.01).map((a) => `${a.name} ${pct(a.useRate)}`).join(', ');
 }
 
+function RefIcon({ r, size = 44, showName = true }: { r: PlayedRef; size?: number; showName?: boolean }) {
+  const ds = useData();
+  const item = r.itemId ? ds.item(r.itemId) : undefined;
+  return item ? <ItemIcon item={item} size={size} showName={showName} /> : <span className="flex h-11 min-w-20 items-center justify-center rounded border border-rim px-1 text-center text-xs text-mist">{r.name}</span>;
+}
+
+function StarterBuildView({ sb }: { sb: PlayedStarterBuild }) {
+  return (
+    <div className="space-y-4">
+      <p className="num text-sm text-mist">
+        {sb.builds} recent ranked builds started with {sb.starter.name} ({sb.demigodBuilds} at Demigod), {pct(sb.winRate)} won.{' '}
+        {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
+      </p>
+      <div>
+        <h4 className="label">Build order</h4>
+        <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-4">
+          {sb.slots.map((slot) => {
+            const [main, ...alts] = slot.picks;
+            return (
+              <li key={slot.position} className="flex w-28 flex-col items-center gap-1 text-center">
+                <span className="num text-xs text-gold-soft">Item {slot.position}</span>
+                <RefIcon r={main} />
+                <span className="num text-xs text-mist" title={`${main.count} of ${slot.of} builds had ${main.name} in slot ${slot.position}`}>{main.count} of {slot.of}</span>
+                {alts.length > 0 && (
+                  <span className="text-[0.7rem] leading-tight text-fog">or {alts.map((a) => `${a.name} (${a.count})`).join(', ')}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      {sb.relics.length > 0 && (
+        <div>
+          <h4 className="label">Relics with this starter</h4>
+          <ul className="mt-2 flex flex-wrap gap-4">
+            {sb.relics.map((r) => (
+              <li key={r.name} className="flex flex-col items-center gap-1">
+                <RefIcon r={r} />
+                <span className="num text-xs text-mist">{r.count} of {sb.builds}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Pick a starter and see the build that players who started with it went on to make. */
+function StarterPicker({ role }: { role: PlayedRole }) {
+  const list = role.starterBuilds ?? [];
+  const [sel, setSel] = useState(0);
+  if (!list.length) return null;
+  const cur = list[Math.min(sel, list.length - 1)];
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="label" id="starter-pick">Choose your starter</h4>
+        <div role="radiogroup" aria-labelledby="starter-pick" className="mt-2 flex flex-wrap gap-2">
+          {list.map((sb, i) => {
+            const on = sb === cur;
+            return (
+              <button
+                key={sb.starter.name}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setSel(i)}
+                className={`flex items-center gap-2 rounded border px-3 py-2 text-left transition-colors ${on ? 'border-gold bg-gold/10 text-gold-soft' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`}
+              >
+                <span className="font-cond text-[1.05rem]">{sb.starter.name}</span>
+                <span className="num text-xs text-fog">{sb.builds} builds · {pct(sb.winRate)} won</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <StarterBuildView sb={cur} />
+    </div>
+  );
+}
+
 /** The items high-rank players really build in this role, by popularity. */
 export function PlayedBuild({ godId, roleId }: { godId: string; roleId: RoleId }) {
   const ds = useData();
@@ -114,10 +197,21 @@ export function PlayedBuild({ godId, roleId }: { godId: string; roleId: RoleId }
       <p className="num text-sm text-mist" title={rangeTitle(role)}>
         {role.games.toLocaleString()} {titleCase(roleId)} games, {pct(role.winRate, 1)} win rate. All aspects together: {aspectLine(role) || 'No Aspect'}.
       </p>
-      <ItemRow title="Starter" items={role.starters.slice(0, 3)} />
-      <ItemRow title="Relics" items={role.relics.slice(0, 4)} />
-      <ItemRow title="Most-built items, most popular first" items={role.core.slice(0, 10)} />
-      <p className="text-xs text-fog">Percentages: share of games that built the item, then the win rate in those games. Popularity is not purchase order.</p>
+      <StarterPicker key={`${godId}-${roleId}`} role={role} />
+      {role.starterBuilds?.length ? (
+        <p className="text-xs text-fog">
+          Each item slot shows the most common item there among builds with that starter, skipping items already listed. Slot order is the order items sit in the inventory, which normally follows the buying order.
+        </p>
+      ) : null}
+      <details className="group">
+        <summary className="cursor-pointer font-cond text-mist hover:text-parchment">All {titleCase(roleId)} games: most-built items</summary>
+        <div className="mt-4 space-y-5">
+          <ItemRow title="Starter" items={role.starters.slice(0, 3)} />
+          <ItemRow title="Relics" items={role.relics.slice(0, 4)} />
+          <ItemRow title="Most-built items, most popular first" items={role.core.slice(0, 10)} />
+          <p className="text-xs text-fog">Percentages: share of games that built the item, then the win rate in those games. Popularity is not purchase order.</p>
+        </div>
+      </details>
       <SmitebrainCredit source={source} />
     </section>
   );
