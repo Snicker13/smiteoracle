@@ -1,0 +1,138 @@
+/* Design samples. Chosen with ?theme=game or ?theme=temple. */
+
+/* ───────── SMITE 2 game client: deep blue-teal, gold trim, divine glow ───────── */
+:root[data-theme='game'] {
+  --color-abyss: #06131d;
+  --color-deep: #0b1e2b;
+  --color-slate: #10293a;
+  --color-rim: #24445a;
+  --color-rim-strong: #3b6680;
+  --color-gold: #d4af6a;
+  --color-gold-soft: #f1d79c;
+  --color-gold-dim: #7f6535;
+  --color-parchment: #eef2f4;
+  --color-mist: #a4b8c4;
+  --color-fog: #6e8796;
+  --glow: #46d3e6;
+}
+:root[data-theme='game'] body {
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgb(70 211 230 / 0.16), transparent 62%),
+    radial-gradient(700px 600px at 100% 100%, rgb(212 175 106 / 0.06), transparent 60%),
+    linear-gradient(180deg, #081a27, #050f17 70%);
+  background-attachment: fixed;
+}
+:root[data-theme='game'] .panel {
+  clip-path: none;
+  background: linear-gradient(180deg, rgb(16 41 58 / 0.92), rgb(8 24 35 / 0.95));
+  border: 1px solid #6f5a30;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(241 215 156 / 0.18), 0 8px 30px rgb(0 0 0 / 0.35);
+  border-radius: 2px;
+}
+:root[data-theme='game'] .panel::before { display: none; }
+:root[data-theme='game'] main h2.font-display,
+:root[data-theme='game'] main h1.font-display {
+  background: linear-gradient(180deg, #fff3d2 10%, #e2bf78 55%, #a88444);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
+}
+:root[data-theme='game'] main section > div > div > h2.font-display::after,
+:root[data-theme='game'] #home-roster::after {
+  content: '';
+  display: block;
+  width: 220px;
+  height: 9px;
+  margin-top: 8px;
+  background:
+    linear-gradient(45deg, transparent 40%, #d4af6a 41% 59%, transparent 60%) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, #d4af6a 30%, #d4af6a 70%, transparent) center / 100% 1px no-repeat;
+}
+:root[data-theme='game'] .god-tile-frame {
+  clip-path: none;
+  border: 1px solid #b8955a;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.7), inset 0 0 0 3px rgb(212 175 106 / 0.25);
+  border-radius: 3px;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+:root[data-theme='game'] .god-tile:is(:hover, :focus-within) .god-tile-frame {
+  border-color: #f1d79c;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.7), 0 0 18px rgb(70 211 230 / 0.45), 0 0 2px rgb(70 211 230 / 0.9);
+}
+:root[data-theme='game'] .god-tile-shade {
+  background: linear-gradient(180deg, transparent 35%, rgb(6 19 29 / 0.7) 62%, rgb(6 19 29 / 0.97) 100%);
+}
+:root[data-theme='game'] header { background: linear-gradient(180deg, #0b2131, #071722) !important; border-bottom: 1px solid #6f5a30 !important; box-shadow: 0 1px 0 rgb(0 0 0 / 0.6), 0 6px 24px rgb(70 211 230 / 0.08) !important; }
+:root[data-theme='game'] .nav-link.is-active::after { background: var(--glow); box-shadow: 0 0 10px var(--glow); clip-path: none; height: 2px; }
+
+/* ───────── Temple of the gods: basalt, bronze, verdigris, engraved stone ───────── */
+:root[data-theme='temple'] {
+  --color-abyss: #14110e;
+  --color-deep: #1c1814;
+  --color-slate: #26211b;
+  --color-rim: #3a3128;
+  --color-rim-strong: #5a4b3a;
+  --color-gold: #b9853f;
+  --color-gold-soft: #e0b276;
+  --color-gold-dim: #6e5130;
+  --color-parchment: #ece2cf;
+  --color-mist: #b3a690;
+  --color-fog: #857965;
+  --color-ichor: #7fc2b4;
+  --verdigris: #5fa79a;
+  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11h20V1H6v7h9V4h-5' fill='none' stroke='%23b9853f' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+:root[data-theme='temple'] body {
+  background:
+    radial-gradient(1000px 500px at 50% -10%, rgb(224 178 118 / 0.10), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1a1612, #110e0b);
+  background-attachment: fixed;
+}
+:root[data-theme='temple'] .panel {
+  clip-path: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.7 0 0 0 0 0.6 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #221d18, #1a1612);
+  border: 1px solid #3f352a;
+  border-top-color: #54473a;
+  box-shadow: inset 0 1px 0 rgb(255 240 210 / 0.05), 0 2px 0 rgb(0 0 0 / 0.4);
+  border-radius: 2px;
+}
+:root[data-theme='temple'] .panel::before { display: none; }
+:root[data-theme='temple'] main h2.font-display,
+:root[data-theme='temple'] main h1.font-display {
+  color: #e6d6b8;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.85), 0 1px 0 rgb(255 235 200 / 0.12);
+  letter-spacing: 0.06em;
+}
+:root[data-theme='temple'] main section > div > div > h2.font-display::after,
+:root[data-theme='temple'] #home-roster::after {
+  content: '';
+  display: block;
+  width: 240px;
+  height: 12px;
+  margin-top: 10px;
+  background: var(--meander) repeat-x;
+  opacity: 0.85;
+}
+/* God tiles as temple arches with a bronze frame. */
+:root[data-theme='temple'] .god-tile-frame {
+  clip-path: none;
+  border: 2px solid #8a6534;
+  border-radius: 50% 50% 3px 3px / 19% 19% 3px 3px;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.55), 0 0 0 1px #2a2219, 0 6px 0 -2px #0d0b09;
+}
+:root[data-theme='temple'] .god-tile:is(:hover, :focus-within) .god-tile-frame { border-color: #d9a85f; box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.55), 0 0 0 1px #2a2219, 0 0 22px rgb(217 168 95 / 0.25); }
+:root[data-theme='temple'] .god-tile-frame::after { height: 4px; }
+:root[data-theme='temple'] .god-tile-shade {
+  background: linear-gradient(180deg, transparent 38%, rgb(20 17 14 / 0.72) 63%, rgb(20 17 14 / 0.97) 100%);
+}
+:root[data-theme='temple'] header { background: linear-gradient(180deg, #1f1a15, #16120e) !important; border-bottom: 0 !important; box-shadow: none !important; }
+:root[data-theme='temple'] header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; background: var(--meander) repeat-x; background-size: 18px 9px; opacity: 0.55; }
+:root[data-theme='temple'] .nav-link.is-active::after { clip-path: none; height: 2px; background: var(--verdigris); }
+/* Keep labels inside the arch. */
+:root[data-theme='temple'] .god-tile-frame > .inset-x-0.top-0 { top: 8%; left: 50%; right: auto; transform: translateX(-50%); padding: 0.2rem 0.75rem; border: 1px solid #6e5130; border-radius: 999px; background: rgb(20 17 14 / 0.82) !important; }
+:root[data-theme='temple'] .god-tile-frame > .left-2.top-2 { top: 12%; left: 0.5rem; }
+:root[data-theme='temple'] .god-tile-frame > button.top-1\.5 { top: 12%; }

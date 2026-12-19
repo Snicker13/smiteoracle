@@ -4,6 +4,11 @@ import { BrowserRouter, HashRouter } from 'react-router-dom';
 import { App } from './App';
 import { DataProvider } from './data/DataContext';
 import './index.css';
+import './themes.css';
+
+// Design samples: ?theme=game or ?theme=temple
+const theme = new URLSearchParams(window.location.search).get('theme');
+if (theme) document.documentElement.dataset.theme = theme;
 
 // Cloudflare Pages serves index.html for unknown paths. GitHub Pages serves 404.html, which the
 // deploy workflow makes a copy of index.html. `npm run build:preview-hash` uses hash URLs instead.
