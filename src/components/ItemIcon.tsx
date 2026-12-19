@@ -4,8 +4,8 @@ import { imageUrl } from '../lib/assets';
 import { gold, statLabel } from '../lib/format';
 
 const CAT_STYLE: Record<Item['category'], { ring: string; fill: string; label: string }> = {
-  starter: { ring: '#d9b45a', fill: '#2a2312', label: 'Starter' },
-  'upgraded-starter': { ring: '#f0d28a', fill: '#30270f', label: 'Upgraded starter' },
+  starter: { ring: '#c98a3d', fill: '#2a2312', label: 'Starter' },
+  'upgraded-starter': { ring: '#f3b562', fill: '#30270f', label: 'Upgraded starter' },
   offensive: { ring: '#ec6a5e', fill: '#2a1418', label: 'Offensive' },
   defensive: { ring: '#5aa9e6', fill: '#0f2033', label: 'Defensive' },
   hybrid: { ring: '#9a8cf8', fill: '#1d1838', label: 'Hybrid' },
@@ -58,7 +58,7 @@ export function ItemIcon({ item, size = 44, showName = false, note }: { item: It
           <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
             <rect x="1" y="1" width="46" height="46" rx="5" fill={s.fill} stroke={s.ring} strokeWidth="1.5" />
             <path d="M6 10 L10 6 M38 6 L42 10 M42 38 L38 42 M10 42 L6 38" stroke={s.ring} strokeOpacity="0.5" strokeWidth="1.2" />
-            <text x="24" y="25" textAnchor="middle" dominantBaseline="central" fontFamily="Marcellus, serif" fontSize="16" fill="#ece6d6">
+            <text x="24" y="25" textAnchor="middle" dominantBaseline="central" fontFamily="Cinzel, serif" fontSize="16" fill="#ece6d6">
               {glyph(item.name)}
             </text>
           </svg>

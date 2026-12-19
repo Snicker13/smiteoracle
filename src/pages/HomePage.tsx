@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GodPortrait } from '../components/GodPortrait';
+import { MetaStrip } from '../components/MetaStrip';
 import { RosterBrowser } from '../components/RosterBrowser';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -11,7 +12,7 @@ function GodStrip({ title, ids, empty }: { title: string; ids: string[]; empty: 
   const gods = ids.map((id) => ds.god(id)).filter((g) => !!g);
   return (
     <section aria-labelledby={`strip-${title}`} className="min-w-0">
-      <h2 id={`strip-${title}`} className="font-display text-xl">{title}</h2>
+      <h2 id={`strip-${title}`} className="font-display text-xl font-bold">{title}</h2>
       {gods.length ? (
         <ul className="mt-3 flex gap-3 overflow-x-auto pb-2">
           {gods.map((g) => (
@@ -38,13 +39,17 @@ export function HomePage() {
   return (
     <div className="space-y-14">
       <h1 className="sr-only">SmiteOracle: SMITE 2 roles, builds and counters</h1>
-      <div className="grid gap-8 md:grid-cols-2">
-        <GodStrip title="Favorites" ids={favorites} empty="Star a god to pin it here. Favorites stay in this browser." />
-        <GodStrip title="Recently viewed" ids={recent} empty="Gods you open will appear here." />
-      </div>
+      <MetaStrip />
+      {favorites.length || recent.length ? (
+        <div className="grid gap-8 md:grid-cols-2">
+          <GodStrip title="Favorites" ids={favorites} empty="Star a god to pin it here. Favorites stay in this browser." />
+          <GodStrip title="Recently viewed" ids={recent} empty="Gods you open will appear here." />
+        </div>
+      ) : null}
 
       <section aria-labelledby="home-roster">
-        <h2 id="home-roster" className="mb-4 font-display text-2xl">Find a god</h2>
+        <h2 id="home-roster" className="mb-1 font-display text-2xl font-bold">Find a god</h2>
+        {!favorites.length && <p className="mb-4 text-fog">Tap the star on a god to pin it at the top of this page.</p>}
         <RosterBrowser headingId="home-roster" />
       </section>
     </div>

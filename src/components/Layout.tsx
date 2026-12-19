@@ -14,10 +14,10 @@ function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="SmiteOracle home">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 6 54 19v26L32 58 10 45V19z" fill="#0d1426" stroke="#d9b45a" strokeWidth="3" />
-        <path d="M23 41l9-20 9 20M26.5 34h11" fill="none" stroke="#f0d28a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8 4h40l12 12v44H20L8 48z" fill="#15161a" stroke="#c98a3d" strokeWidth="3" strokeLinejoin="miter" />
+        <path d="M23 43l11-24 11 24M27.5 35h13" fill="none" stroke="#f3b562" strokeWidth="3.5" strokeLinecap="square" strokeLinejoin="miter" />
       </svg>
-      <span className="font-display text-xl tracking-wide text-parchment">SmiteOracle</span>
+      <span className="font-display text-xl font-bold tracking-wide text-parchment">Smite<span className="text-gold-soft">Oracle</span></span>
     </Link>
   );
 }
@@ -33,14 +33,14 @@ export function Layout() {
   }, [loc.pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded px-2.5 py-1.5 font-cond text-[1rem] transition-colors ${isActive ? 'text-gold-soft bg-gold/10' : 'text-mist hover:text-parchment'}`;
+    `nav-link relative px-3 py-1.5 font-cond text-[1.05rem] font-medium transition-colors ${isActive ? 'is-active text-gold-soft' : 'text-mist hover:text-parchment'}`;
 
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2 focus:text-abyss">
         Skip to content
       </a>
-      <header className="sticky top-0 z-30 border-b border-rim/80 bg-abyss/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-rim bg-abyss/90 backdrop-blur" style={{ boxShadow: '0 1px 0 rgb(201 138 61 / 0.25)' }}>
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Wordmark />
           <nav aria-label="Main" className="hidden sm:block">
@@ -50,7 +50,7 @@ export function Layout() {
               ))}
             </ul>
           </nav>
-          <span className="hidden font-cond text-sm text-fog xl:inline">Patch {dataset.meta.currentPatch}</span>
+          <span className="hidden border border-gold-dim px-2 py-0.5 font-cond text-sm text-gold-soft xl:inline" style={{ clipPath: 'polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)' }}>Patch {dataset.meta.currentPatch}</span>
           <button
             type="button"
             className="rounded p-2 text-mist sm:hidden"

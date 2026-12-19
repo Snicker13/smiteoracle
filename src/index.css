@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/cinzel/latin-700.css';
 @import '@fontsource/barlow/latin-400.css';
 @import '@fontsource/barlow/latin-500.css';
 @import '@fontsource/barlow/latin-600.css';
@@ -7,22 +8,28 @@
 @import '@fontsource/barlow-condensed/latin-600.css';
 
 @theme {
-  --color-abyss: #070b16;
-  --color-deep: #0d1426;
-  --color-slate: #141d35;
-  --color-rim: #24304f;
-  --color-rim-strong: #34426a;
-  --color-gold: #d9b45a;
-  --color-gold-soft: #f0d28a;
-  --color-gold-dim: #8c7438;
+  --color-abyss: #0f1013;
+  --color-deep: #15161a;
+  --color-slate: #1c1e24;
+  --color-rim: #2c2f37;
+  --color-rim-strong: #454a55;
+  --color-gold: #c98a3d;
+  --color-gold-soft: #f3b562;
+  --color-gold-dim: #7d5728;
   --color-ichor: #9a8cf8;
   --color-aegean: #5aa9e6;
-  --color-parchment: #ece6d6;
-  --color-mist: #a3abc0;
-  --color-fog: #6d7690;
+  --color-parchment: #ede6da;
+  --color-mist: #a9a49b;
+  --color-fog: #75716a;
   --color-good: #4cc38a;
   --color-bad: #ec6a5e;
   --color-even: #b3bacb;
+
+  --color-role-solo: #e2574c;
+  --color-role-jungle: #6cbf5b;
+  --color-role-mid: #a27cf2;
+  --color-role-carry: #e9b949;
+  --color-role-support: #3db7c8;
 
   --color-tier-s: #e9c46a;
   --color-tier-a: #a594f9;
@@ -31,7 +38,7 @@
   --color-tier-d: #8c93a8;
   --color-tier-nr: #5b6478;
 
-  --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-cond: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
 }
@@ -47,12 +54,13 @@
   body {
     min-height: 100vh;
     background:
-      radial-gradient(1200px 500px at 85% -10%, rgb(154 140 248 / 0.09), transparent 60%),
-      radial-gradient(900px 420px at -10% 0%, rgb(90 169 230 / 0.07), transparent 60%),
+      radial-gradient(1100px 480px at 50% -12%, rgb(201 138 61 / 0.10), transparent 65%),
+      repeating-linear-gradient(135deg, rgb(255 255 255 / 0.012) 0 2px, transparent 2px 9px),
       var(--color-abyss);
     background-attachment: fixed;
   }
-  ::selection { background: rgb(217 180 90 / 0.35); }
+  ::selection { background: rgb(201 138 61 / 0.4); }
+  .font-display { letter-spacing: 0.02em; }
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
@@ -63,12 +71,29 @@
 }
 
 @layer components {
+  /* HUD panel: corners cut at 45°, the 1px edge drawn by the parent background behind an inset fill. */
   .panel {
-    background: linear-gradient(180deg, rgb(20 29 53 / 0.72), rgb(13 20 38 / 0.85));
-    border: 1px solid var(--color-rim);
-    border-radius: 6px;
+    --cut: 12px;
+    --edge: var(--color-rim);
+    --fill: linear-gradient(180deg, #1a1c21, #141519);
+    position: relative;
+    isolation: isolate;
+    background: var(--edge);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   }
-  .hairline-gold { box-shadow: inset 0 1px 0 rgb(217 180 90 / 0.45); }
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--fill);
+    clip-path: polygon(0 0, calc(100% - var(--cut) + 0.4px) 0, 100% calc(var(--cut) - 0.4px), 100% 100%, calc(var(--cut) - 0.4px) 100%, 0 calc(100% - var(--cut) + 0.4px));
+  }
+  .panel:is(:hover, :focus-within).panel-hover { --edge: var(--color-rim-strong); }
+  .panel.border-gold\/60 { --edge: var(--color-gold-dim); }
+  /* Thin bronze tick in the cut corner, the HUD signature. */
+  .hud-tick { position: absolute; top: 0; right: 0; width: calc(var(--cut, 12px) * 1.45); height: 2px; background: var(--color-gold); transform-origin: right top; transform: rotate(45deg) translate(1px, -1px); }
+  .hairline-gold { box-shadow: inset 0 1px 0 rgb(201 138 61 / 0.45); }
   .label {
     font-family: var(--font-cond);
     font-weight: 500;
@@ -77,7 +102,7 @@
     font-size: 0.875rem;
   }
   .num { font-family: var(--font-cond); font-variant-numeric: tabular-nums; }
-  .link { color: var(--color-gold-soft); text-decoration: underline; text-decoration-color: rgb(217 180 90 / 0.4); text-underline-offset: 3px; }
+  .link { color: var(--color-gold-soft); text-decoration: underline; text-decoration-color: rgb(201 138 61 / 0.4); text-underline-offset: 3px; }
   .link:hover { text-decoration-color: var(--color-gold); }
 
   /* Temple-column role pillars: the signature element of the configuration view. */
@@ -90,7 +115,7 @@
     padding: 0.9rem 0.25rem 0.75rem;
     border: 1px solid var(--color-rim);
     border-radius: 3px;
-    background: linear-gradient(180deg, rgb(20 29 53 / 0.9), rgb(10 15 30 / 0.9));
+    background: linear-gradient(180deg, #1c1e24, #131418);
     transition: border-color 150ms ease, background 150ms ease;
   }
   .pillar::before, .pillar::after {
@@ -107,11 +132,57 @@
   .pillar:hover { border-color: var(--color-rim-strong); }
   .pillar[aria-pressed='true'] {
     border-color: var(--color-gold-dim);
-    background: linear-gradient(180deg, rgb(217 180 90 / 0.14), rgb(10 15 30 / 0.95) 70%);
+    background: linear-gradient(180deg, rgb(201 138 61 / 0.16), rgb(15 16 19 / 0.95) 70%);
   }
   .pillar[aria-pressed='true']::before, .pillar[aria-pressed='true']::after { background: var(--color-gold); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  /* God select tile: card art in a cut-corner frame, role-colored stripe along the bottom. */
+  .god-tile { position: relative; }
+  .god-tile-frame {
+    --cut: 14px;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: var(--color-slate);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+  .god-tile-frame::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: var(--role, var(--color-gold));
+  }
+  .god-tile-art {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    transition: transform 250ms ease, filter 250ms ease;
+    filter: saturate(0.92);
+  }
+  .god-tile:is(:hover, :focus-within) .god-tile-art { transform: scale(1.05); filter: saturate(1.08); }
+  .god-tile-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(15 16 19 / 0.15) 0%, transparent 30%, rgb(15 16 19 / 0.6) 58%, rgb(15 16 19 / 0.96) 100%);
+  }
+  .god-tile:focus-within .god-tile-frame { outline: 2px solid var(--color-gold); outline-offset: -2px; }
+}
+
+@layer components {
+  .nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0.6rem; right: 0.6rem; bottom: -0.55rem;
+    height: 3px;
+    background: var(--color-gold);
+    clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+  }
 }

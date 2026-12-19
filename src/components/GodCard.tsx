@@ -1,61 +1,83 @@
 import { Star } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useData } from '../data/DataContext';
+import { usePlayed } from '../data/played';
 import { useFavorites } from '../hooks/useStoredList';
-import type { God, RoleId } from '../types/data';
+import { thumbUrl } from '../lib/assets';
+import { resolveConfig } from '../lib/config';
+import { titleCase } from '../lib/format';
 import type { RoleMatch } from '../lib/roster';
+import { cardArtFile, ROLE_COLOR } from '../lib/roleStyle';
 import { godUrl } from '../lib/url';
+import type { God, RoleId, Tier } from '../types/data';
 import { GodPortrait } from './GodPortrait';
-import { TierBadge } from './ui';
+import { RoleIcon } from './RoleIcon';
+import { tierTextClass } from './ui';
 
+const ROLES: RoleId[] = ['solo', 'jungle', 'mid', 'carry', 'support'];
+const SHORT: Partial<Record<Tier, string>> = { 'not-recommended': 'NR', 'insufficient-data': '?' };
+
+/** God tile in the style of the in-game god select: card art, role stripe, tier and ranked win rate. */
 export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | null; role?: RoleId | 'all' }) {
   const ds = useData();
+  const played = usePlayed();
   const { isFavorite, toggle } = useFavorites();
-  const aspects = ds.aspects(god.id);
+  const [artFailed, setArtFailed] = useState(false);
   const fav = isFavorite(god.id);
-  const targetRole = role && role !== 'all' ? role : undefined;
-  const href = godUrl(god.id, { role: targetRole, aspect: match?.aspectId ?? undefined });
+  const pg = played.status === 'ready' ? played.data.gods[god.id] : undefined;
+
+  // The role to show: the filtered role, otherwise the role this god is played in most at high rank.
+  const filtered = role && role !== 'all' ? role : undefined;
+  const mostPlayed = pg ? ROLES.filter((r) => pg.roles[r]).sort((a, b) => pg.roles[b]!.games - pg.roles[a]!.games)[0] : undefined;
+  const shownRole: RoleId = filtered ?? mostPlayed ?? god.wikiRole ?? 'solo';
+  const aspectId = match?.aspectId ?? resolveConfig(ds, god.id, { role: shownRole }).aspectId;
+  const tier = match?.tier ?? ds.viability(god.id, aspectId, shownRole)?.tier ?? null;
+  const ranked = pg?.roles[shownRole];
+  const href = godUrl(god.id, { role: filtered, aspect: match?.aspectId ?? undefined });
   const aspectName = match?.aspectId ? ds.aspect(god.id, match.aspectId)?.name : null;
+  const art = artFailed ? null : thumbUrl(cardArtFile(god.name), 240);
+  const unreleased = ds.dataset.aspects.filter((a) => a.godId === god.id && a.status === 'unreleased').map((a) => a.name.replace('Aspect of ', ''));
 
   return (
-    <article className="panel group relative flex gap-3 p-3 transition-colors hover:border-rim-strong">
-      <GodPortrait god={god} size={60} className="shrink-0" />
-      <div className="min-w-0 flex-1">
-        <h3 className="truncate font-display text-lg leading-tight">
-          <Link to={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
-            {god.name}
-          </Link>
-        </h3>
-        <p className="label truncate">
-          {god.pantheon}, {god.attackRange} {god.damageType}
-        </p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          {match?.tier && <TierBadge tier={match.tier} size="sm" />}
-          {aspectName && <span className="font-cond text-ichor">with {aspectName}</span>}
-          {match?.via === 'wiki' && !match.tier && <span className="font-cond text-fog">wiki role, not rated</span>}
+    <article className="god-tile group" style={{ ['--role' as string]: ROLE_COLOR[shownRole] }}>
+      <div className="god-tile-frame">
+        {art ? (
+          <img src={art} alt="" loading="lazy" decoding="async" onError={() => setArtFailed(true)} className="god-tile-art" />
+        ) : (
+          <div className="grid h-full place-items-center bg-slate"><GodPortrait god={god} size={88} /></div>
+        )}
+        <div className="god-tile-shade" aria-hidden="true" />
+
+        <div className="absolute left-2 top-2 flex items-center gap-1 rounded-sm bg-abyss/80 py-0.5 pl-1.5 pr-2 backdrop-blur-sm" title={`${titleCase(shownRole)}${tier ? `, tier ${tier}` : ''}`}>
+          <RoleIcon role={shownRole} size={15} style={{ color: 'var(--role)' }} />
+          {tier && <span className={`font-display text-[0.95rem] font-bold leading-none ${tierTextClass(tier)}`}>{SHORT[tier] ?? tier}</span>}
         </div>
-        <p className="mt-1 truncate font-cond text-[0.85rem] text-fog">
-          {aspects.length
-            ? aspects.map((a) => a.name.replace('Aspect of ', '')).join(', ')
-            : ds.dataset.aspects.some((a) => a.godId === god.id && a.status === 'unreleased')
-            ? `${ds.dataset.aspects.filter((a) => a.godId === god.id && a.status === 'unreleased').map((a) => a.name.replace('Aspect of ', '')).join(', ')} not out yet`
-            : god.aspectCoverage === 'unknown' ? 'Aspect data not collected' : god.aspectNote ?? 'No aspects'}
-        </p>
+
+        <button
+          type="button"
+          onClick={() => toggle(god.id)}
+          aria-pressed={fav}
+          aria-label={fav ? `Remove ${god.name} from favorites` : `Add ${god.name} to favorites`}
+          className="absolute right-1.5 top-1.5 z-10 rounded-sm bg-abyss/70 p-1 text-mist opacity-80 backdrop-blur-sm hover:text-gold-soft hover:opacity-100"
+        >
+          <Star size={16} fill={fav ? 'currentColor' : 'none'} className={fav ? 'text-gold-soft' : ''} />
+        </button>
+
+        <div className="absolute inset-x-0 bottom-0 px-2.5 pb-2.5">
+          <h3 className="font-display text-[1.05rem] font-bold leading-tight text-parchment drop-shadow">
+            <Link to={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{god.name}</Link>
+          </h3>
+          <p className="mt-0.5 truncate font-cond text-[0.8rem] text-mist">{god.pantheon}, {god.attackRange} {god.damageType}</p>
+          <p className="num mt-1 truncate text-[0.85rem] text-parchment">
+            {ranked && ranked.games >= 50
+              ? <>{titleCase(shownRole)} <span className={ranked.winRate >= 0.5 ? 'text-good' : 'text-bad'}>{(ranked.winRate * 100).toFixed(1)}%</span></>
+              : played.status === 'ready' ? <span className="text-fog">Rarely played as {titleCase(shownRole)}</span> : '\u00a0'}
+          </p>
+          {aspectName && <p className="truncate font-cond text-[0.8rem] text-ichor">with {aspectName}</p>}
+          {!aspectName && unreleased.length > 0 && <p className="truncate font-cond text-[0.8rem] text-fog">{unreleased.join(', ')} not out yet</p>}
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={() => toggle(god.id)}
-        aria-pressed={fav}
-        aria-label={fav ? `Remove ${god.name} from favorites` : `Add ${god.name} to favorites`}
-        className="relative z-10 self-start rounded p-1 text-fog hover:text-gold"
-      >
-        <Star size={18} fill={fav ? 'currentColor' : 'none'} className={fav ? 'text-gold' : ''} />
-      </button>
-      {god.detailLevel === 'full' && (
-        <span className="absolute bottom-2 right-2 font-cond text-[0.75rem] text-gold-dim" title="Full kit, aspects and builds available">
-          Full guide
-        </span>
-      )}
     </article>
   );
 }

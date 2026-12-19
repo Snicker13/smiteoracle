@@ -100,15 +100,15 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
             </select>
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.includeAspects} onChange={(e) => set({ includeAspects: e.target.checked })} className="accent-[#d9b45a]" />
+            <input type="checkbox" checked={f.includeAspects} onChange={(e) => set({ includeAspects: e.target.checked })} className="accent-[#c98a3d]" />
             Count aspect-only roles
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.includeOffMeta} onChange={(e) => set({ includeOffMeta: e.target.checked })} className="accent-[#d9b45a]" />
+            <input type="checkbox" checked={f.includeOffMeta} onChange={(e) => set({ includeOffMeta: e.target.checked })} className="accent-[#c98a3d]" />
             Include off-meta (D)
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.favoritesOnly} onChange={(e) => set({ favoritesOnly: e.target.checked })} className="accent-[#d9b45a]" />
+            <input type="checkbox" checked={f.favoritesOnly} onChange={(e) => set({ favoritesOnly: e.target.checked })} className="accent-[#c98a3d]" />
             Favorites only
           </label>
         </div>
@@ -121,7 +121,7 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
         {f.role !== 'all' && '. Role matches use the wiki role plus editorial ratings.'}
       </p>
       {rows.length ? (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {rows.map(({ god, match }) => (
             <li key={god.id}><GodCard god={god} match={match} role={f.role} /></li>
           ))}

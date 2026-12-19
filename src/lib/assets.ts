@@ -12,3 +12,11 @@ export function imageUrl(file: string | null | undefined): string | null {
   if (!OFFICIAL_IMAGES || !file) return null;
   return ASSET_BASE + encodeURIComponent(file);
 }
+
+/** A resized copy from the wiki's thumbnail service; falls back to the full file with a custom asset folder. */
+export function thumbUrl(file: string | null | undefined, width: number): string | null {
+  if (!OFFICIAL_IMAGES || !file) return null;
+  if (env.VITE_ASSET_BASE) return ASSET_BASE + encodeURIComponent(file);
+  const f = encodeURIComponent(file);
+  return `${ASSET_BASE}thumb/${f}/${width}px-${f}`;
+}
