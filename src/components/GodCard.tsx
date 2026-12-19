@@ -10,12 +10,13 @@ import { titleCase } from '../lib/format';
 import type { RoleMatch } from '../lib/roster';
 import { cardArtFile, ROLE_COLOR } from '../lib/roleStyle';
 import { godUrl } from '../lib/url';
-import type { God, RoleId } from '../types/data';
+import type { God, RoleId, Tier } from '../types/data';
 import { GodPortrait } from './GodPortrait';
 import { RoleIcon } from './RoleIcon';
-import { TierBlock } from './ui';
+import { tierTextClass } from './ui';
 
 const ROLES: RoleId[] = ['solo', 'jungle', 'mid', 'carry', 'support'];
+const SHORT: Partial<Record<Tier, string>> = { 'not-recommended': 'NR', 'insufficient-data': '?' };
 
 /** God tile in the style of the in-game god select: card art, role stripe, tier and ranked win rate. */
 export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | null; role?: RoleId | 'all' }) {
@@ -50,12 +51,13 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
 
         <Link to={href} aria-label={god.name} className="absolute inset-0 z-[5] focus-visible:outline-none" />
 
-        <div className="absolute left-1.5 top-1.5 flex items-center gap-1" title={`${titleCase(shownRole)}${tier ? `, tier ${tier}` : ''}`}>
-          {tier && <TierBlock tier={tier} />}
-          <span className="flex h-7 items-center gap-1 rounded-[3px] px-1.5 font-cond text-[0.9rem] font-bold text-abyss shadow-[0_2px_8px_rgb(0_0_0/0.6)]" style={{ background: 'var(--role)' }}>
-            <RoleIcon role={shownRole} size={14} strokeWidth={2.4} />
-            <span className="max-[380px]:hidden">{titleCase(shownRole)}</span>
-          </span>
+        <div
+          className="absolute left-1.5 top-1.5 flex items-center gap-1.5 rounded-[3px] border bg-abyss/85 py-1 pl-1 pr-2 shadow-[0_2px_10px_rgb(0_0_0/0.55)] backdrop-blur-sm"
+          style={{ borderColor: 'color-mix(in srgb, var(--role) 70%, transparent)' }}
+          title={`${titleCase(shownRole)}${tier ? `, tier ${tier}` : ''}`}
+        >
+          <RoleIcon role={shownRole} size={22} />
+          {tier && <span className={`font-display text-[1.25rem] font-bold leading-none drop-shadow-[0_1px_0_rgb(0_0_0/0.8)] ${tierTextClass(tier)}`}>{SHORT[tier] ?? tier}</span>}
         </div>
 
         <button
