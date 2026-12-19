@@ -234,3 +234,17 @@ describe('starting purchase', () => {
     expect(startPurchase({ starterCost: 650, magical: false, roleId: 'mid', partId: 'sabre', partCost: 550 }).usePart).toBe(false);
   });
 });
+
+describe('default aspect for a role', () => {
+  it('opens the setup that fits the role best when the link has no aspect', async () => {
+    const { resolveConfig } = await import('../lib/config');
+    const d = editorialDataset();
+    d.viability = d.viability.map((v) =>
+      v.godId === 'nox' && v.roleId === 'support' ? { ...v, tier: v.aspectId === 'none' ? 'D' : 'S', tierSource: v.aspectId === 'none' ? 'usage' : 'ranked' } : v,
+    );
+    const nds = createDataSource(d);
+    expect(resolveConfig(nds, 'nox', { role: 'support' }).aspectId).toBe('silent-night');
+    expect(resolveConfig(nds, 'nox', { role: 'mid' }).aspectId).toBe('none'); // mid stays No Aspect
+    expect(resolveConfig(nds, 'nox', { role: 'support', aspect: 'none' }).aspectId).toBe('none'); // explicit choice wins
+  });
+});

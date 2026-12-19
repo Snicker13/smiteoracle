@@ -108,7 +108,7 @@ function CandidateRow({ c, i, role }: { c: CounterCandidate; i: number; role: Ro
         <span className="num w-6 text-fog">{i + 1}</span>
         <GodPortrait god={g} size={44} />
         <div className="min-w-0 flex-1">
-          <Link to={godUrl(c.godId, { aspect: NO_ASPECT, role, tab: 'builds' })} className="font-display text-lg hover:text-gold-soft">{g.name}</Link>
+          <Link to={godUrl(c.godId, { role, tab: 'builds' })} className="font-display text-lg hover:text-gold-soft">{g.name}</Link>
           <p className="num text-sm text-mist">{pct(c.overall.winRate)} win rate overall as {role} ({c.overall.games.toLocaleString('en-US')} games)</p>
         </div>
         <div className="text-right">

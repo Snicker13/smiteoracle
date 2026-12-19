@@ -92,7 +92,7 @@ export function validateDataset(ds: Dataset): ValidationReport {
     else if (!aspectIds(b.godId).has(b.aspectId)) err(`${label}: unknown aspect ${b.aspectId}`);
     const v = ds.viability.find((x) => x.godId === b.godId && x.aspectId === b.aspectId && x.roleId === b.roleId);
     if (!v) err(`${label}: no viability entry for its configuration`);
-    else if (!VIABLE_TIERS.includes(v.tier)) err(`${label}: configuration is rated ${v.tier}; builds are only allowed for S–C`);
+    else if (!VIABLE_TIERS.includes(v.tier) && !(v.editorialTier && VIABLE_TIERS.includes(v.editorialTier))) err(`${label}: configuration is rated ${v.tier}; builds are only allowed for S–C`);
     const starter = items.get(b.starter);
     if (!starter) err(`${label}: unknown starter ${b.starter}`);
     else if (starter.category !== 'starter') err(`${label}: ${b.starter} is not a starter`);

@@ -70,6 +70,15 @@ export function resolveConfig(
     else aspectNotice = `"${requested.aspect}" is not a known aspect for this god, so No Aspect is shown.`;
   }
   const validRole = ROLE_ORDER.includes(requested.role as RoleId) ? (requested.role as RoleId) : null;
+  // No aspect in the link but a role: open the setup that fits the role best (e.g. Nox Support -> Silent Night).
+  if (!requested.aspect && validRole && opts.length > 1) {
+    const score = (id: string) => {
+      const v = ds.viability(godId, id, validRole);
+      return v ? (TIER_RANK[v.tier] ?? -1) * 2 + (v.tierSource === 'ranked' ? 1 : 0) : -99;
+    };
+    aspectId = [...opts].sort((a, b) => score(b.id) - score(a.id))[0].id;
+    if (score(aspectId) <= score(NO_ASPECT)) aspectId = NO_ASPECT;
+  }
   const roleId = validRole ?? defaultRole(ds, godId, aspectId);
   return { aspectId, roleId, roleNotice: null, aspectNotice };
 }

@@ -19,7 +19,7 @@ describe('god detail page', () => {
 
   it('changes builds when the role changes', async () => {
     const user = userEvent.setup();
-    renderAt('/gods/thor?role=jungle&tab=builds');
+    renderAt('/gods/thor?role=jungle&tab=builds', editorialDataset());
     expect(screen.getByRole('heading', { name: 'Burst ganker' })).toBeInTheDocument();
     await user.click(pillar(/^Solo:/));
     expect(screen.queryByRole('heading', { name: 'Burst ganker' })).not.toBeInTheDocument();

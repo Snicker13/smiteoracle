@@ -127,7 +127,7 @@ function RankedTiers({ role, played }: { role: RoleId; played: ReturnType<typeof
                     if (!g) return null;
                     return (
                       <li key={e.godId}>
-                        <Link to={godUrl(e.godId, { aspect: NO_ASPECT, role, tab: 'builds' })} className="panel flex items-center gap-3 p-3 hover:border-rim-strong">
+                        <Link to={godUrl(e.godId, { role, tab: 'builds' })} className="panel flex items-center gap-3 p-3 hover:border-rim-strong">
                           <GodPortrait god={g} size={44} />
                           <span className="min-w-0">
                             <span className="block font-display text-lg leading-tight">{g.name}</span>

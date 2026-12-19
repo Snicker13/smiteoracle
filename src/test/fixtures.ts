@@ -18,8 +18,5 @@ export function withUnratedGod(godId: string): Dataset {
 export function editorialDataset(): Dataset {
   const d: Dataset = JSON.parse(JSON.stringify(localDataset));
   d.viability = d.viability.map((v) => (v.editorialTier ? { ...v, tier: v.editorialTier, explanation: v.editorialExplanation ?? v.explanation } : v));
-  const ok = new Set(['S', 'A', 'B', 'C']);
-  const tier = new Map(d.viability.map((v) => [`${v.godId}:${v.aspectId}:${v.roleId}`, v.tier]));
-  d.builds = d.builds.filter((b) => ok.has(tier.get(`${b.godId}:${b.aspectId}:${b.roleId}`) ?? ''));
   return d;
 }

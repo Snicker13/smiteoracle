@@ -65,7 +65,9 @@ export function GodDetailPage() {
   const update = (next: { aspect?: string; role?: RoleId; tab?: GodTab }) => {
     const p = new URLSearchParams(params);
     const a = next.aspect ?? cfg.aspectId;
-    if (a === NO_ASPECT) p.delete('aspect');
+    // Keep the aspect in the link (also No Aspect) so a role switch stays on the setup you're viewing;
+    // only links without an aspect pick the best setup for the role.
+    if (a === NO_ASPECT && options.length <= 1) p.delete('aspect');
     else p.set('aspect', a);
     p.set('role', next.role ?? cfg.roleId);
     const t = next.tab ?? tab;
@@ -300,7 +302,7 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
   const v = ds.viability(godId, aspectId, roleId);
   const aspect = ds.aspect(godId, aspectId);
   const builds = ds.builds(godId, aspectId, roleId);
-  const rec = builds[0];
+  const rec = v && isViable(v.tier) ? builds[0] : undefined;
   const hasPlayed = useHasPlayedBuilds(godId, roleId);
   const mine = myBuildsFor(godId, aspectId, roleId)[0];
   const sections = sectionMatchups(matchupsFor(ds, godId, aspectId, roleId));
