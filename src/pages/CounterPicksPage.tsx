@@ -125,7 +125,7 @@ function CandidateRow({ c, i, role }: { c: CounterCandidate; i: number; role: Ro
             </span>
           );
         })}
-        <span className={`num text-sm ${up ? 'text-good' : 'text-fog'}`}>{up ? '+' : ''}{(c.against.delta * 100).toFixed(1)} points vs his usual</span>
+        <span className={`num text-sm ${up ? 'text-good' : 'text-fog'}`}>{up ? '+' : ''}{(c.against.delta * 100).toFixed(1)} points vs usual</span>
         {c.against.games < SMALL && <Chip tone="warn" title="Fewer than 30 games against these enemies">Small sample</Chip>}
       </div>
     </li>
