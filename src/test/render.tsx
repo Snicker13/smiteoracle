@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { DataProvider } from '../data/DataContext';
 import { App } from '../App';
 import type { Dataset } from '../types/data';
@@ -11,12 +11,21 @@ function LocationSpy() {
   return null;
 }
 
-export function renderAt(url: string, dataset?: Dataset) {
+/** Lets tests press the browser's Back button. */
+export let goBack: () => void = () => {};
+function BackSpy() {
+  const navigate = useNavigate();
+  goBack = () => navigate(-1);
+  return null;
+}
+
+export function renderAt(url: string | string[], dataset?: Dataset) {
+  const entries = Array.isArray(url) ? url : [url];
   return render(
     <DataProvider dataset={dataset}>
-      <MemoryRouter initialEntries={[url]}>
+      <MemoryRouter initialEntries={entries} initialIndex={entries.length - 1}>
         <App />
-        <Routes><Route path="*" element={<LocationSpy />} /></Routes>
+        <Routes><Route path="*" element={<><LocationSpy /><BackSpy /></>} /></Routes>
       </MemoryRouter>
     </DataProvider>,
   );

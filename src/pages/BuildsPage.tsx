@@ -23,9 +23,9 @@ export default function BuildsPage() {
         intro="Every build belongs to one god, one aspect (or No Aspect) and one role. Open a build to see the full purchase order, situational swaps and ability leveling."
       />
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter by role">
-        <button type="button" aria-pressed={!role} onClick={() => setParams({})} className={`rounded-full border px-3 py-1 font-cond ${!role ? 'border-gold-dim bg-gold/10 text-gold-soft' : 'border-rim text-mist'}`}>All roles</button>
+        <button type="button" aria-pressed={!role} onClick={() => setParams({}, { replace: true })} className={`rounded-full border px-3 py-1 font-cond ${!role ? 'border-gold-dim bg-gold/10 text-gold-soft' : 'border-rim text-mist'}`}>All roles</button>
         {ds.dataset.roles.map((r) => (
-          <button key={r.id} type="button" aria-pressed={role === r.id} onClick={() => setParams({ role: r.id })} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-cond ${role === r.id ? 'border-gold-dim bg-gold/10 text-gold-soft' : 'border-rim text-mist'}`}>
+          <button key={r.id} type="button" aria-pressed={role === r.id} onClick={() => setParams({ role: r.id }, { replace: true })} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-cond ${role === r.id ? 'border-gold-dim bg-gold/10 text-gold-soft' : 'border-rim text-mist'}`}>
             <RoleIcon role={r.id} size={15} /> {r.name}
           </button>
         ))}

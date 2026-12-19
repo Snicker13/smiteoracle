@@ -24,7 +24,7 @@ export default function TierListPage() {
   const af = (['none', 'with'].includes(params.get('aspect') ?? '') ? params.get('aspect') : 'all') as AspectFilter;
   const source: Source = params.get('source') === 'editorial' ? 'editorial' : 'ranked';
   useDocumentMeta(`${titleCase(role)} tier list`, `SMITE 2 ${role} tier list from ranked games, with an editorial list as an alternative.`);
-  const set = (p: { role?: RoleId; aspect?: AspectFilter; source?: Source }) => setParams({ role: p.role ?? role, aspect: p.aspect ?? af, source: p.source ?? source });
+  const set = (p: { role?: RoleId; aspect?: AspectFilter; source?: Source }) => setParams({ role: p.role ?? role, aspect: p.aspect ?? af, source: p.source ?? source }, { replace: true });
   const played = usePlayed();
 
   const entries = ds.dataset.viability.filter(

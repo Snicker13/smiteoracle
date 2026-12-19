@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { currentLocation, renderAt } from './render';
+import { currentLocation, goBack, renderAt } from './render';
 import { editorialDataset, withUnratedGod } from './fixtures';
 import { playedFixture } from './playedFixture';
 import { setPlayedForTests } from '../data/played';
@@ -37,20 +37,24 @@ describe('god detail page', () => {
     expect(screen.getByText(/Two stuns and more mobility let Thor control trades/)).toBeInTheDocument();
   });
 
-  it('updates role viability and builds when the aspect changes, moving off an unsupported role', async () => {
+  it('keeps the role when the aspect changes, even if the role is weaker with that aspect', async () => {
     const user = userEvent.setup();
     renderAt('/gods/ra?role=mid&tab=builds', editorialDataset());
     expect(pillar(/^Support: Situational/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Intelligence burst' })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
-    expect(pillar(/^Support: Strong/)).toHaveAttribute('aria-pressed', 'true');
-    expect(pillar(/^Mid: Off-meta/)).toBeInTheDocument();
-    expect(screen.getByText(/Mid is rated "Off-meta" with Aspect of Thermotherapy/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Healer' })).toBeInTheDocument();
+    expect(pillar(/^Support: Strong/)).toBeInTheDocument();
+    expect(pillar(/^Mid: Off-meta/)).toHaveAttribute('aria-pressed', 'true');
     expect(currentLocation).toContain('aspect=thermotherapy');
-    await user.click(screen.getByRole('button', { name: 'Show Mid anyway' }));
-    expect(pillar(/^Mid:/)).toHaveAttribute('aria-pressed', 'true');
+    expect(currentLocation).toContain('role=mid');
     expect(screen.getByText(/No editorial build: rated off-meta/)).toBeInTheDocument();
+  });
+
+  it('keeps the aspect when the role changes', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/thor?aspect=thunderstruck&role=jungle', editorialDataset());
+    await user.click(pillar(/^Solo:/));
+    expect(currentLocation).toContain('aspect=thunderstruck');
+    expect(currentLocation).toContain('role=solo');
   });
 
   it('keeps the role when it is viable with the new aspect', async () => {
@@ -360,5 +364,18 @@ describe('quick search', () => {
     await user.type(box, 'thor');
     await user.click(await screen.findByRole('option', { name: /Thor/ }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Thor' })).toBeInTheDocument();
+  });
+});
+
+describe('history on the god page', () => {
+  it('goes back to the previous page, not the previous role, aspect or tab', async () => {
+    const user = userEvent.setup();
+    renderAt(['/', '/gods/thor?role=jungle'], editorialDataset());
+    await user.click(pillar(/^Solo:/));
+    await user.click(screen.getByRole('radio', { name: 'Aspect of Thunderstruck' }));
+    await user.click(screen.getByRole('tab', { name: 'Matchups' }));
+    expect(currentLocation).toContain('role=solo');
+    act(() => goBack());
+    await waitFor(() => expect(currentLocation).toBe('/'));
   });
 });

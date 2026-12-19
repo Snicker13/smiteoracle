@@ -16,7 +16,7 @@ import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useFavorites, useRecent } from '../hooks/useStoredList';
-import { aspectOptions, resolveConfig, roleAfterAspectChange, roleCells } from '../lib/config';
+import { aspectOptions, resolveConfig, roleCells } from '../lib/config';
 import { CONTEXT_LABEL, MATCHUP_LABEL, TIER_LABEL, isViable, titleCase } from '../lib/format';
 import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
@@ -92,7 +92,6 @@ export function GodDetailPage() {
   const [params, setParams] = useSearchParams();
   const { isFavorite, toggle } = useFavorites();
   const { push } = useRecent();
-  const [roleNotice, setRoleNotice] = useState<{ text: string; previous: RoleId } | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -130,18 +129,16 @@ export function GodDetailPage() {
     const t = next.tab ?? tab;
     if (t === 'builds') p.delete('tab');
     else p.set('tab', t);
-    setParams(p, { replace: false });
+    // Replace instead of push: Back (or the iPhone swipe) goes to the previous page, not the previous role or aspect.
+    setParams(p, { replace: true });
   };
 
+  // Switching the aspect keeps the role, and switching the role keeps the aspect.
   const changeAspect = (aspectId: string) => {
-    if (aspectId === cfg.aspectId) return;
-    const r = roleAfterAspectChange(ds, god.id, aspectId, cfg.roleId);
-    setRoleNotice(r.notice ? { text: r.notice, previous: cfg.roleId } : null);
-    update({ aspect: aspectId, role: r.roleId });
+    if (aspectId !== cfg.aspectId) update({ aspect: aspectId });
   };
   const changeRole = (roleId: RoleId) => {
-    setRoleNotice(null);
-    update({ role: roleId });
+    if (roleId !== cfg.roleId) update({ role: roleId });
   };
 
   const onTabKey = (e: KeyboardEvent, i: number) => {
@@ -266,17 +263,6 @@ export function GodDetailPage() {
       </section>
 
       <div className="mt-4 space-y-3">
-        {roleNotice && (
-          <Notice
-            action={
-              <button type="button" className="font-cond underline" onClick={() => { const prev = roleNotice.previous; setRoleNotice(null); update({ role: prev }); }}>
-                Show {titleCase(roleNotice.previous)} anyway
-              </button>
-            }
-          >
-            {roleNotice.text}
-          </Notice>
-        )}
         {!isViable(active.tier) && god.detailLevel === 'full' && (
           <Notice>
             {roleName} with {aspectName} is rated “{TIER_LABEL[active.tier]}”. No competitive build is offered for this setup
