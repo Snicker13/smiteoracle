@@ -176,7 +176,10 @@ export function GodDetailPage() {
                 </button>
               );
             })}
-            {options.length === 1 && (
+            {ds.dataset.aspects.filter((a) => a.godId === god.id && a.status === 'unreleased').map((a) => (
+              <p key={a.id} className="w-full text-sm text-gold-soft" title={a.summary}>{a.name}: not in the game yet. {a.statusNote}</p>
+            ))}
+            {options.length === 1 && !ds.dataset.aspects.some((a) => a.godId === god.id && a.status === 'unreleased') && (
               <p className="w-full text-sm text-fog">
                 {god.aspectCoverage === 'unknown' ? 'Aspects for this god have not been collected yet.' : god.aspectNote ?? 'This god has no aspect.'}
               </p>

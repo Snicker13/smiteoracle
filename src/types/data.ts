@@ -97,6 +97,9 @@ export interface Aspect extends Provenance {
   changes: AspectChange[];
   introducedPatch?: string;
   availableFrom?: string;
+  /** Announced (e.g. in patch notes) but not in the game yet: hidden from pickers and lists. */
+  status?: 'unreleased';
+  statusNote?: string;
 }
 
 /** Editorial 1–5 profile used for comparison and team analysis. */

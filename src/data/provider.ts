@@ -37,7 +37,7 @@ export function createDataSource(dataset: Dataset): DataSource {
     dataset,
     god: (id) => gods.get(id),
     abilities: (id) => abilities.get(id),
-    aspects: (id) => aspectsByGod.get(id) ?? [],
+    aspects: (id) => (aspectsByGod.get(id) ?? []).filter((a) => a.status !== 'unreleased'),
     aspect: (godId, aspectId) => (aspectsByGod.get(godId) ?? []).find((a) => a.id === aspectId),
     item: (id) => items.get(id),
     viability: (g, a, r) => viaKey.get(`${g}|${a}|${r}`),

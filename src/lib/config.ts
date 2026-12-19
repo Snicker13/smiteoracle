@@ -67,6 +67,7 @@ export function resolveConfig(
   let aspectId: string = NO_ASPECT;
   if (requested.aspect) {
     if (opts.some((o) => o.id === requested.aspect)) aspectId = requested.aspect;
+    else if (ds.aspect(godId, requested.aspect)?.status === 'unreleased') aspectNotice = `${ds.aspect(godId, requested.aspect)!.name} is not in the game yet, so No Aspect is shown.`;
     else aspectNotice = `"${requested.aspect}" is not a known aspect for this god, so No Aspect is shown.`;
   }
   const validRole = ROLE_ORDER.includes(requested.role as RoleId) ? (requested.role as RoleId) : null;

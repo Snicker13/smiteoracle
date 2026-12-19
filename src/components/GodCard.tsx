@@ -37,6 +37,8 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
         <p className="mt-1 truncate font-cond text-[0.85rem] text-fog">
           {aspects.length
             ? aspects.map((a) => a.name.replace('Aspect of ', '')).join(', ')
+            : ds.dataset.aspects.some((a) => a.godId === god.id && a.status === 'unreleased')
+            ? `${ds.dataset.aspects.filter((a) => a.godId === god.id && a.status === 'unreleased').map((a) => a.name.replace('Aspect of ', '')).join(', ')} not out yet`
             : god.aspectCoverage === 'unknown' ? 'Aspect data not collected' : god.aspectNote ?? 'No aspects'}
         </p>
       </div>

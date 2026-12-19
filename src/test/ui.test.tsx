@@ -202,6 +202,19 @@ describe('counter picks (live smitebrain data, mocked)', () => {
   });
 });
 
+describe('unreleased aspects', () => {
+  it("hides Ymir's Shattering from the aspect switch and says it is not out yet", () => {
+    renderAt('/gods/ymir?role=solo');
+    const asp = screen.getByRole('radiogroup', { name: 'Aspect' });
+    expect(within(asp).queryByRole('radio', { name: /Shattering/ })).toBeNull();
+    expect(within(asp).getByText(/Aspect of Shattering: not in the game yet/)).toBeInTheDocument();
+  });
+  it('explains an old link to the unreleased aspect', () => {
+    renderAt('/gods/ymir?role=solo&aspect=shattering');
+    expect(screen.getByText(/Aspect of Shattering is not in the game yet, so No Aspect is shown/)).toBeInTheDocument();
+  });
+});
+
 describe('official images', () => {
   it('shows wiki god and item icons, falling back to generated art when one fails', async () => {
     const { fireEvent } = await import('@testing-library/react');

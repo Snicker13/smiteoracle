@@ -58,7 +58,9 @@
     "slot": "4",
     "change": "Becomes a detonating field."
    }
-  ]
+  ],
+  "status": "unreleased",
+  "statusNote": "Listed in the OB50 patch notes, but not in the game yet (its release on 15 Dec 2026 was a mistake)."
  },
  {
   "id": "wind",
