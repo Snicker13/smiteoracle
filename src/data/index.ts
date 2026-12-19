@@ -12,10 +12,7 @@ import matchups from './matchups.json';
 import synergies from './synergies.json';
 import patches from './patches.json';
 import sources from './sources.json';
-import myBuilds from './my-builds.json';
-import type { MyBuild } from '../types/mybuild';
 
-export const localMyBuilds = myBuilds as unknown as MyBuild[];
 
 /** The bundled, static dataset. JSON is cast once here; validateDataset() checks it at build and test time. */
 export const localDataset: Dataset = {

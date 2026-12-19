@@ -184,24 +184,6 @@ describe('played builds snapshot', () => {
   });
 });
 
-describe("Sama's builds", () => {
-  const sample = [
-    { id: 'achilles-solo-1', godId: 'achilles', roleId: 'solo' as const, starter: 'warriors-axe', relics: ['blink-rune'], items: ['runeforged-hammer'], addedAt: '2026-12-18' },
-    { id: 'achilles-solo-prowess', godId: 'achilles', roleId: 'solo' as const, aspectId: 'prowess', starter: 'warriors-axe', relics: [], items: [], addedAt: '2026-12-18' },
-  ];
-  it('validates ids against the dataset', async () => {
-    const { validateMyBuilds } = await import('../lib/validateMyBuilds');
-    expect(validateMyBuilds(localDataset, sample)).toEqual([]);
-    expect(validateMyBuilds(localDataset, [{ ...sample[0], items: ['no-such-item'] }])[0]).toMatch(/unknown item/);
-  });
-  it('matches god, role and aspect (no aspect = any aspect)', async () => {
-    const { myBuildsFor } = await import('../components/MyBuilds');
-    expect(myBuildsFor('achilles', 'none', 'solo', sample).map((b) => b.id)).toEqual(['achilles-solo-1']);
-    expect(myBuildsFor('achilles', 'prowess', 'solo', sample)).toHaveLength(2);
-    expect(myBuildsFor('achilles', 'none', 'jungle', sample)).toHaveLength(0);
-  });
-});
-
 describe('ranked tier list', () => {
   const god = (games: number, winRate: number) => ({ games, winRate, lo: 0, hi: 1, pickRate: 0.1, roles: { jungle: { games, winRate, lo: 0, hi: 1, share: 1, aspects: [], starters: [], relics: [], core: [], matchups: [] } } });
   const make = (rows: [string, number, number][]) => ({

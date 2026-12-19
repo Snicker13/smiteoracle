@@ -6,7 +6,6 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
 import { LiveMatchupPanel, WatchOutFor } from '../components/LiveMatchups';
-import { MyBuildCard, MyBuildSummary, myBuildsFor } from '../components/MyBuilds';
 import { PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
@@ -407,7 +406,6 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
   const builds = ds.builds(godId, aspectId, roleId);
   const rec = v && isViable(v.tier) ? builds[0] : undefined;
   const hasPlayed = useHasPlayedBuilds(godId, roleId);
-  const mine = myBuildsFor(godId, aspectId, roleId)[0];
 
   if (!v)
     return (
@@ -474,10 +472,8 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
           </section>
         ) : null}
         <section className="panel p-5">
-          <h3 className="font-display text-lg">{mine ? 'Build' : hasPlayed ? 'What top players build' : 'Recommended build'}</h3>
-          {mine ? (
-            <div className="mt-2"><MyBuildSummary b={mine} onOpen={() => onTab('builds')} /></div>
-          ) : hasPlayed ? (
+          <h3 className="font-display text-lg">{hasPlayed ? 'What top players build' : 'Recommended build'}</h3>
+          {hasPlayed ? (
             <div className="mt-2"><TopPlayedBuild godId={godId} roleId={roleId} onOpen={() => onTab('builds')} /></div>
           ) : rec ? (
             <>
@@ -505,7 +501,6 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
 function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
   return (
     <div className="space-y-8">
-      {myBuildsFor(godId, aspectId, roleId).map((b) => <MyBuildCard key={b.id} b={b} />)}
       <PlayedBuild godId={godId} roleId={roleId} aspectId={aspectId} />
       <EditorialBuilds godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} />
     </div>

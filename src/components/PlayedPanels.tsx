@@ -1,4 +1,3 @@
-import { myBuildsFor } from './MyBuilds';
 import { useState } from 'react';
 import { imageUrl } from '../lib/assets';
 import { useData } from '../data/DataContext';
@@ -208,11 +207,9 @@ function StartLoadout({ sb, godId, roleId }: { sb: PlayedStarterBuild; godId: st
 /** Ability leveling from SmiteOracle's editorial build for this setup (match data has no skill order). */
 export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectId: string; roleId: RoleId }) {
   const ds = useData();
-  const mine = myBuildsFor(godId, aspectId, roleId).find((b) => b.skillOrder);
   const own = ds.builds(godId, aspectId, roleId)[0];
   const fallback = own ? undefined : ds.dataset.builds.find((b) => b.godId === godId && b.aspectId === aspectId) ?? ds.dataset.builds.find((b) => b.godId === godId);
-  const editorial = own ?? fallback;
-  const b = mine ? { abilityOrder: { ...mine.skillOrder!, note: undefined as string | undefined } } : editorial;
+  const b = own ?? fallback;
   const abil = ds.abilities(godId)?.abilities ?? [];
   const name = (slot: string) => abil.find((a) => a.slot === slot)?.name ?? `Ability ${slot}`;
   return (
@@ -236,7 +233,7 @@ export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectI
           </ol>
           {b.abilityOrder.note && <p className="mt-2 text-sm text-fog">{b.abilityOrder.note}</p>}
           <p className="mt-3 text-xs text-fog">
-            {mine ? 'Sama\'s skill order.' : <>SmiteOracle&apos;s own recommendation from the kit; match data has no skill order.{fallback && ` Taken from the ${titleCase(fallback.roleId)} build, as this role has none of its own.`}</>}
+            SmiteOracle&apos;s own recommendation from the kit; match data has no skill order.{fallback && ` Taken from the ${titleCase(fallback.roleId)} build, as this role has none of its own.`}
           </p>
         </>
       ) : (
