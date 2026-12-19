@@ -48,7 +48,8 @@ export function HomePage() {
       ) : null}
 
       <section aria-labelledby="home-roster">
-        <h2 id="home-roster" className="mb-1 font-display text-2xl font-bold">Find a god</h2>
+        <h2 id="home-roster" className="font-display text-2xl font-bold">Find a god</h2>
+        <span className="ornament mb-2 mt-2" aria-hidden="true" />
         {!favorites.length && <p className="mb-4 text-fog">Tap the star on a god to pin it at the top of this page.</p>}
         <RosterBrowser headingId="home-roster" />
       </section>

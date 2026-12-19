@@ -7,23 +7,26 @@
 @import '@fontsource/barlow-condensed/latin-500.css';
 @import '@fontsource/barlow-condensed/latin-600.css';
 
+/* Look: the SMITE 2 game menus. Deep blue-teal, gold trim, a soft divine glow. */
 @theme {
-  --color-abyss: #0f1013;
-  --color-deep: #15161a;
-  --color-slate: #1c1e24;
-  --color-rim: #2c2f37;
-  --color-rim-strong: #454a55;
-  --color-gold: #c98a3d;
-  --color-gold-soft: #f3b562;
-  --color-gold-dim: #7d5728;
-  --color-ichor: #9a8cf8;
-  --color-aegean: #5aa9e6;
-  --color-parchment: #ede6da;
-  --color-mist: #a9a49b;
-  --color-fog: #75716a;
+  --color-abyss: #06131d;
+  --color-deep: #0b1e2b;
+  --color-slate: #10293a;
+  --color-rim: #24445a;
+  --color-rim-strong: #3b6680;
+  --color-gold: #d4af6a;
+  --color-gold-soft: #f1d79c;
+  --color-gold-dim: #7f6535;
+  --color-trim: #6f5a30;
+  --color-glow: #46d3e6;
+  --color-ichor: #a99bfa;
+  --color-aegean: #5ab4ec;
+  --color-parchment: #eef2f4;
+  --color-mist: #a4b8c4;
+  --color-fog: #6e8796;
   --color-good: #4cc38a;
-  --color-bad: #ec6a5e;
-  --color-even: #b3bacb;
+  --color-bad: #ef6b60;
+  --color-even: #b3c2cb;
 
   --color-role-solo: #e2574c;
   --color-role-jungle: #6cbf5b;
@@ -31,12 +34,12 @@
   --color-role-carry: #e9b949;
   --color-role-support: #3db7c8;
 
-  --color-tier-s: #e9c46a;
-  --color-tier-a: #a594f9;
-  --color-tier-b: #5aa9e6;
-  --color-tier-c: #79b8a3;
-  --color-tier-d: #8c93a8;
-  --color-tier-nr: #5b6478;
+  --color-tier-s: #f0c75e;
+  --color-tier-a: #b09dfb;
+  --color-tier-b: #5ab4ec;
+  --color-tier-c: #7cc4aa;
+  --color-tier-d: #8fa0ad;
+  --color-tier-nr: #5b7180;
 
   --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -48,52 +51,62 @@
     background: var(--color-abyss);
     color: var(--color-parchment);
     font-family: var(--font-sans);
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
     min-height: 100vh;
     background:
-      radial-gradient(1100px 480px at 50% -12%, rgb(201 138 61 / 0.10), transparent 65%),
-      repeating-linear-gradient(135deg, rgb(255 255 255 / 0.012) 0 2px, transparent 2px 9px),
-      var(--color-abyss);
+      radial-gradient(900px 520px at 50% -8%, rgb(70 211 230 / 0.16), transparent 62%),
+      radial-gradient(700px 600px at 100% 100%, rgb(212 175 106 / 0.06), transparent 60%),
+      linear-gradient(180deg, #081a27, #050f17 70%);
     background-attachment: fixed;
   }
-  ::selection { background: rgb(201 138 61 / 0.4); }
-  .font-display { letter-spacing: 0.02em; }
+  ::selection { background: rgb(212 175 106 / 0.35); }
+  .font-display { letter-spacing: 0.02em; font-weight: 700; }
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 3px;
   }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
+
+  /* Page and section titles: gold leaf lettering like the game's menus. */
+  main h1.font-display,
+  main h2.font-display {
+    background: linear-gradient(180deg, #fff3d2 10%, #e2bf78 55%, #a88444);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
+  }
+  select option { background: var(--color-deep); color: var(--color-parchment); }
 }
 
 @layer components {
-  /* HUD panel: corners cut at 45°, the 1px edge drawn by the parent background behind an inset fill. */
+  /* Game-menu panel: dark glass with a gold trim line and an inner bevel. */
   .panel {
-    --cut: 12px;
-    --edge: var(--color-rim);
-    --fill: linear-gradient(180deg, #1a1c21, #141519);
     position: relative;
-    isolation: isolate;
-    background: var(--edge);
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    background: linear-gradient(180deg, rgb(16 41 58 / 0.92), rgb(8 24 35 / 0.95));
+    border: 1px solid var(--color-trim);
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(241 215 156 / 0.16), 0 8px 30px rgb(0 0 0 / 0.3);
   }
-  .panel::before {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    z-index: -1;
-    background: var(--fill);
-    clip-path: polygon(0 0, calc(100% - var(--cut) + 0.4px) 0, 100% calc(var(--cut) - 0.4px), 100% 100%, calc(var(--cut) - 0.4px) 100%, 0 calc(100% - var(--cut) + 0.4px));
+  .panel.border-gold\/60 { border-color: var(--color-gold); }
+
+  /* Gold rule with a diamond, set under a section title. */
+  .ornament {
+    display: block;
+    width: 220px;
+    height: 9px;
+    background:
+      linear-gradient(45deg, transparent 40%, var(--color-gold) 41% 59%, transparent 60%) center / 9px 9px no-repeat,
+      linear-gradient(90deg, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent) center / 100% 1px no-repeat;
   }
-  .panel:is(:hover, :focus-within).panel-hover { --edge: var(--color-rim-strong); }
-  .panel.border-gold\/60 { --edge: var(--color-gold-dim); }
-  /* Thin bronze tick in the cut corner, the HUD signature. */
-  .hud-tick { position: absolute; top: 0; right: 0; width: calc(var(--cut, 12px) * 1.45); height: 2px; background: var(--color-gold); transform-origin: right top; transform: rotate(45deg) translate(1px, -1px); }
-  .hairline-gold { box-shadow: inset 0 1px 0 rgb(201 138 61 / 0.45); }
+
+  .hairline-gold { box-shadow: inset 0 1px 0 rgb(212 175 106 / 0.45); }
   .label {
     font-family: var(--font-cond);
     font-weight: 500;
@@ -102,10 +115,10 @@
     font-size: 0.875rem;
   }
   .num { font-family: var(--font-cond); font-variant-numeric: tabular-nums; }
-  .link { color: var(--color-gold-soft); text-decoration: underline; text-decoration-color: rgb(201 138 61 / 0.4); text-underline-offset: 3px; }
+  .link { color: var(--color-gold-soft); text-decoration: underline; text-decoration-color: rgb(212 175 106 / 0.4); text-underline-offset: 3px; }
   .link:hover { text-decoration-color: var(--color-gold); }
 
-  /* Temple-column role pillars: the signature element of the configuration view. */
+  /* Role pillars on the god page: gold capitals, a glow on the chosen role. */
   .pillar {
     position: relative;
     display: flex;
@@ -114,16 +127,16 @@
     gap: 0.25rem;
     padding: 0.9rem 0.25rem 0.75rem;
     border: 1px solid var(--color-rim);
-    border-radius: 3px;
-    background: linear-gradient(180deg, #1c1e24, #131418);
-    transition: border-color 150ms ease, background 150ms ease;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgb(16 41 58 / 0.9), rgb(8 24 35 / 0.95));
+    transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
   }
   .pillar::before, .pillar::after {
     content: '';
     position: absolute;
     left: -5px; right: -5px;
     height: 5px;
-    background: var(--color-rim);
+    background: var(--color-trim);
     border-radius: 1px;
     transition: background 150ms ease;
   }
@@ -131,26 +144,23 @@
   .pillar::after { bottom: -5px; }
   .pillar:hover { border-color: var(--color-rim-strong); }
   .pillar[aria-pressed='true'] {
-    border-color: var(--color-gold-dim);
-    background: linear-gradient(180deg, rgb(201 138 61 / 0.16), rgb(15 16 19 / 0.95) 70%);
+    border-color: var(--color-gold);
+    background: linear-gradient(180deg, rgb(70 211 230 / 0.14), rgb(8 24 35 / 0.95) 70%);
+    box-shadow: 0 0 18px rgb(70 211 230 / 0.18);
   }
   .pillar[aria-pressed='true']::before, .pillar[aria-pressed='true']::after { background: var(--color-gold); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
-
-@layer components {
-  /* God select tile: card art in a cut-corner frame, role-colored stripe along the bottom. */
+  /* God select tile: card art in a gold frame, role-colored stripe along the bottom, glow on hover. */
   .god-tile { position: relative; }
   .god-tile-frame {
-    --cut: 14px;
     position: relative;
     aspect-ratio: 2 / 3;
     overflow: hidden;
     background: var(--color-slate);
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    border: 1px solid #b8955a;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.7), inset 0 0 0 3px rgb(212 175 106 / 0.25);
+    transition: box-shadow 200ms ease, border-color 200ms ease;
   }
   .god-tile-frame::after {
     content: '';
@@ -159,30 +169,37 @@
     height: 3px;
     background: var(--role, var(--color-gold));
   }
+  .god-tile:is(:hover, :focus-within) .god-tile-frame {
+    border-color: var(--color-gold-soft);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.7), 0 0 18px rgb(70 211 230 / 0.45), 0 0 2px rgb(70 211 230 / 0.9);
+  }
   .god-tile-art {
     height: 100%;
     width: 100%;
     object-fit: cover;
     object-position: 50% 15%;
     transition: transform 250ms ease, filter 250ms ease;
-    filter: saturate(0.92);
+    filter: saturate(0.95);
   }
   .god-tile:is(:hover, :focus-within) .god-tile-art { transform: scale(1.05); filter: saturate(1.08); }
   .god-tile-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(15 16 19 / 0.15) 0%, transparent 30%, rgb(15 16 19 / 0.6) 58%, rgb(15 16 19 / 0.96) 100%);
+    background: linear-gradient(180deg, transparent 35%, rgb(6 19 29 / 0.7) 62%, rgb(6 19 29 / 0.97) 100%);
   }
-  .god-tile:focus-within .god-tile-frame { outline: 2px solid var(--color-gold); outline-offset: -2px; }
-}
+  .god-tile:focus-within .god-tile-frame { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
-@layer components {
+  /* Main menu: a glowing line under the current page. */
   .nav-link.is-active::after {
     content: '';
     position: absolute;
     left: 0.6rem; right: 0.6rem; bottom: -0.55rem;
-    height: 3px;
-    background: var(--color-gold);
-    clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+    height: 2px;
+    background: var(--color-glow);
+    box-shadow: 0 0 10px var(--color-glow);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

@@ -14,8 +14,8 @@ function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="SmiteOracle home">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M8 4h40l12 12v44H20L8 48z" fill="#15161a" stroke="#c98a3d" strokeWidth="3" strokeLinejoin="miter" />
-        <path d="M23 43l11-24 11 24M27.5 35h13" fill="none" stroke="#f3b562" strokeWidth="3.5" strokeLinecap="square" strokeLinejoin="miter" />
+        <path d="M8 4h40l12 12v44H20L8 48z" fill="#0b1e2b" stroke="#d4af6a" strokeWidth="3" strokeLinejoin="miter" />
+        <path d="M23 43l11-24 11 24M27.5 35h13" fill="none" stroke="#f1d79c" strokeWidth="3.5" strokeLinecap="square" strokeLinejoin="miter" />
       </svg>
       <span className="font-display text-xl font-bold tracking-wide text-parchment">Smite<span className="text-gold-soft">Oracle</span></span>
     </Link>
@@ -40,7 +40,7 @@ export function Layout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2 focus:text-abyss">
         Skip to content
       </a>
-      <header className="sticky top-0 z-30 border-b border-rim bg-abyss/90 backdrop-blur" style={{ boxShadow: '0 1px 0 rgb(201 138 61 / 0.25)' }}>
+      <header className="sticky top-0 z-30 border-b border-trim bg-gradient-to-b from-[#0b2131] to-[#071722]/95 shadow-[0_1px_0_rgb(0_0_0/0.6),0_6px_24px_rgb(70_211_230/0.08)] backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Wordmark />
           <nav aria-label="Main" className="hidden sm:block">

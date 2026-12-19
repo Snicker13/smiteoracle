@@ -4,8 +4,8 @@ import { imageUrl } from '../lib/assets';
 import { gold, statLabel } from '../lib/format';
 
 const CAT_STYLE: Record<Item['category'], { ring: string; fill: string; label: string }> = {
-  starter: { ring: '#c98a3d', fill: '#2a2312', label: 'Starter' },
-  'upgraded-starter': { ring: '#f3b562', fill: '#30270f', label: 'Upgraded starter' },
+  starter: { ring: '#d4af6a', fill: '#2a2312', label: 'Starter' },
+  'upgraded-starter': { ring: '#f1d79c', fill: '#30270f', label: 'Upgraded starter' },
   offensive: { ring: '#ec6a5e', fill: '#2a1418', label: 'Offensive' },
   defensive: { ring: '#5aa9e6', fill: '#0f2033', label: 'Defensive' },
   hybrid: { ring: '#9a8cf8', fill: '#1d1838', label: 'Hybrid' },

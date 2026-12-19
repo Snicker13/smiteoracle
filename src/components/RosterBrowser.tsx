@@ -100,15 +100,15 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
             </select>
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.includeAspects} onChange={(e) => set({ includeAspects: e.target.checked })} className="accent-[#c98a3d]" />
+            <input type="checkbox" checked={f.includeAspects} onChange={(e) => set({ includeAspects: e.target.checked })} className="accent-[#d4af6a]" />
             Count aspect-only roles
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.includeOffMeta} onChange={(e) => set({ includeOffMeta: e.target.checked })} className="accent-[#c98a3d]" />
+            <input type="checkbox" checked={f.includeOffMeta} onChange={(e) => set({ includeOffMeta: e.target.checked })} className="accent-[#d4af6a]" />
             Include off-meta (D)
           </label>
           <label className="flex items-center gap-2 text-mist">
-            <input type="checkbox" checked={f.favoritesOnly} onChange={(e) => set({ favoritesOnly: e.target.checked })} className="accent-[#c98a3d]" />
+            <input type="checkbox" checked={f.favoritesOnly} onChange={(e) => set({ favoritesOnly: e.target.checked })} className="accent-[#d4af6a]" />
             Favorites only
           </label>
         </div>

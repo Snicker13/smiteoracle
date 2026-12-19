@@ -70,7 +70,7 @@ export default function ItemsPage() {
           </select>
         </label>
         <label className="flex items-center gap-2 pb-2 text-mist">
-          <input type="checkbox" checked={onlyDetailed} onChange={(e) => setOnlyDetailed(e.target.checked)} className="accent-[#c98a3d]" /> Only items with stats
+          <input type="checkbox" checked={onlyDetailed} onChange={(e) => setOnlyDetailed(e.target.checked)} className="accent-[#d4af6a]" /> Only items with stats
         </label>
       </div>
       <p className="label mb-3" aria-live="polite">{items.length} items</p>

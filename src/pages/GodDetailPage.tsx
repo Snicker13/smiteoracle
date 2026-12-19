@@ -1,5 +1,7 @@
+import { thumbUrl } from '../lib/assets';
+import { cardArtFile } from '../lib/roleStyle';
 import { Check, Columns2, ExternalLink, Link2, Package, Star, Swords, Users } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
@@ -28,6 +30,23 @@ const TABS: { id: GodTab; label: string }[] = [
   { id: 'matchups', label: 'Matchups' },
   { id: 'abilities', label: 'Abilities' },
 ];
+
+function GodHeaderArt({ name }: { name: string }) {
+  const [failed, setFailed] = useState(false);
+  const src = failed ? null : thumbUrl(cardArtFile(name), 400);
+  if (!src) return null;
+  const mask = 'radial-gradient(52% 64% at 58% 42%, #000 15%, transparent 68%)';
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      onError={() => setFailed(true)}
+      className="pointer-events-none absolute -top-8 right-0 h-[270px] w-[min(58%,680px)] object-cover object-[50%_20%] opacity-60 max-sm:h-[260px] max-sm:w-[75%] max-sm:opacity-25"
+      style={{ maskImage: mask, WebkitMaskImage: mask } as CSSProperties}
+    />
+  );
+}
 
 export function GodDetailPage() {
   const { godId = '' } = useParams();
@@ -108,9 +127,11 @@ export function GodDetailPage() {
   const fav = isFavorite(god.id);
 
   return (
-    <div>
+    <div className="relative">
+      {/* God art behind the header, faded into the page like the in-game god screen. */}
+      <GodHeaderArt name={god.name} />
       {/* Identity */}
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+      <header className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
         <GodPortrait god={god} size={104} className="max-sm:!h-20 max-sm:!w-20" />
         <div className="min-w-0 flex-1">
@@ -126,10 +147,10 @@ export function GodDetailPage() {
         </div>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => toggle(god.id)} aria-pressed={fav} className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-2 font-cond text-mist hover:border-gold-dim hover:text-gold-soft">
+          <button type="button" onClick={() => toggle(god.id)} aria-pressed={fav} className="inline-flex items-center gap-1.5 rounded border border-trim bg-abyss/80 px-3 py-2 font-cond text-parchment backdrop-blur-sm hover:border-gold hover:text-gold-soft">
             <Star size={16} fill={fav ? 'currentColor' : 'none'} className={fav ? 'text-gold' : ''} /> {fav ? 'Favorite' : 'Add favorite'}
           </button>
-          <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-2 font-cond text-mist hover:border-gold-dim hover:text-gold-soft">
+          <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 rounded border border-trim bg-abyss/80 px-3 py-2 font-cond text-parchment backdrop-blur-sm hover:border-gold hover:text-gold-soft">
             {linkCopied ? <Check size={16} /> : <Link2 size={16} />} {linkCopied ? 'Link copied' : 'Share'}
           </button>
         </div>

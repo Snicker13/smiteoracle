@@ -45,7 +45,7 @@ export function GodPortrait({ god, size = 56, className = '' }: { god: God; size
       </defs>
       <circle cx="32" cy="32" r="31" fill={`url(#${id})`} stroke="#8c7438" strokeWidth="1.2" />
       <circle cx="32" cy="32" r="26.5" fill="none" stroke={`hsl(${h} 60% 70% / 0.35)`} strokeWidth="0.8" strokeDasharray="1.5 3" />
-      <text x="32" y="33" textAnchor="middle" dominantBaseline="central" fontFamily="Cinzel, serif" fontSize="21" fill="#f3b562">
+      <text x="32" y="33" textAnchor="middle" dominantBaseline="central" fontFamily="Cinzel, serif" fontSize="21" fill="#f1d79c">
         {initials(god.name)}
       </text>
     </svg>
