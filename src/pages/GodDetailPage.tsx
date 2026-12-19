@@ -321,7 +321,7 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
             <div>
               <h2 className="font-display text-2xl">{TIER_LABEL[v.tier]} in {titleCase(roleId)}</h2>
               <div className="mt-1 flex flex-wrap gap-2">
-                <EditorialChip confidence={v.confidence} />
+                {v.tierSource === 'ranked' ? <Chip tone="good" title="Tier from ranked match results (most played setup for this role)">Ranked data</Chip> : v.tierSource === 'usage' ? <Chip tone="warn" title="Rarely played in ranked for this role">Rarely played</Chip> : <EditorialChip confidence={v.confidence} />}
                 {isOutdated(v, ds.dataset.meta) && <OutdatedChip patch={v.patch} />}
               </div>
             </div>
