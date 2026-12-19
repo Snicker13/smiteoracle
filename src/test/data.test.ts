@@ -9,9 +9,9 @@ import { recommendPicks, analyzeTeam } from '../lib/analysis';
 import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
 import type { Dataset } from '../types/data';
-import { withUnratedGod } from './fixtures';
+import { editorialDataset, withUnratedGod } from './fixtures';
 
-const ds = createDataSource(localDataset);
+const ds = createDataSource(editorialDataset());
 const clone = (): Dataset => JSON.parse(JSON.stringify(localDataset));
 
 describe('dataset integrity', () => {

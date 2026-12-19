@@ -2,7 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { currentLocation, renderAt } from './render';
-import { withUnratedGod } from './fixtures';
+import { editorialDataset, withUnratedGod } from './fixtures';
 import { playedFixture } from './playedFixture';
 import { setPlayedForTests } from '../data/played';
 
@@ -39,7 +39,7 @@ describe('god detail page', () => {
 
   it('updates role viability and builds when the aspect changes, moving off an unsupported role', async () => {
     const user = userEvent.setup();
-    renderAt('/gods/ra?role=mid&tab=builds');
+    renderAt('/gods/ra?role=mid&tab=builds', editorialDataset());
     expect(pillar(/^Support: Situational/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Intelligence burst' })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
@@ -55,7 +55,7 @@ describe('god detail page', () => {
 
   it('keeps the role when it is viable with the new aspect', async () => {
     const user = userEvent.setup();
-    renderAt('/gods/thor?role=jungle');
+    renderAt('/gods/thor?role=jungle', editorialDataset());
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thunderstruck' }));
     expect(pillar(/^Jungle:/)).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText(/is shown instead/)).not.toBeInTheDocument();

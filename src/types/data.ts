@@ -125,6 +125,11 @@ export interface RoleViability extends Provenance {
   weaknesses?: string[];
   profile?: Profile;
   stats: MatchStats | null;
+  /** Set when ranked data changed the rating: the original editorial tier and text. */
+  editorialTier?: Tier;
+  editorialExplanation?: string;
+  /** 'ranked' when the tier comes from match data (see scripts/apply-ranked-tiers.ts). */
+  tierSource?: 'ranked' | 'usage';
 }
 
 export type ItemCategory =
