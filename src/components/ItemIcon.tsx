@@ -78,18 +78,18 @@ export function ItemIcon({ item, size = 44, showName = false, note }: { item: It
   );
 }
 
-export function ItemDetails({ item, note }: { item: Item; note?: string }) {
+export function ItemDetails({ item, note, hideName = false }: { item: Item; note?: string; hideName?: boolean }) {
   return (
     <span className="block">
       <span className="flex items-baseline justify-between gap-2">
-        <span className="font-display text-base text-parchment">{item.name}</span>
+        {!hideName && <span className="font-display text-base text-parchment">{item.name}</span>}
         <span className="num text-gold-soft">{item.cost ? gold(item.cost) : item.category === 'relic' ? 'Free' : '—'}</span>
       </span>
       <span className="label block">{categoryLabel(item.category)}{item.tier ? `, tier ${item.tier}` : ''}</span>
       {item.stats && item.stats.length > 0 && (
         <span className="mt-2 block space-y-0.5">
           {item.stats.map((st) => (
-            <span key={st.stat} className="num flex justify-between text-parchment">
+            <span key={st.stat + (st.unit ?? "")} className="num flex justify-between text-parchment">
               <span className="text-mist">{statLabel(st.stat)}</span>
               <span>+{st.value}{st.unit}</span>
             </span>
@@ -98,6 +98,7 @@ export function ItemDetails({ item, note }: { item: Item; note?: string }) {
       )}
       {item.passive && <span className="mt-2 block leading-snug text-mist"><b className="font-semibold text-parchment">Passive.</b> {item.passive}</span>}
       {item.active && <span className="mt-2 block leading-snug text-mist"><b className="font-semibold text-parchment">Active.</b> {item.active}{item.cooldown ? ` Cooldown ${item.cooldown}s.` : ''}</span>}
+      {item.effect && <span className="mt-2 block whitespace-pre-line leading-snug text-mist">{item.effect}{item.cooldown ? `\nCooldown ${item.cooldown}s.` : ''}</span>}
       {item.stats == null && <span className="mt-2 block text-fog">Stats and effects not collected yet.</span>}
       {note && <span className="mt-2 block border-t border-rim pt-2 leading-snug text-gold-soft">{note}</span>}
     </span>

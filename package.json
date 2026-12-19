@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate-data.ts",
     "check-sources": "tsx scripts/check-sources.ts",
-    "sync-played": "tsx scripts/sync-smitebrain.ts && tsx scripts/apply-ranked-tiers.ts",
+    "sync-played": "tsx scripts/sync-smitebrain.ts && tsx scripts/sync-trends.ts && tsx scripts/fill-items.ts && tsx scripts/apply-ranked-tiers.ts",
     "sync-images": "tsx scripts/sync-images.ts",
     "lint:types": "tsc -b --noEmit",
     "split-played": "tsx scripts/split-played.ts"

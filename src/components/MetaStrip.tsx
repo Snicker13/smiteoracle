@@ -10,6 +10,7 @@ import type { God, RoleId } from '../types/data';
 import { GodPortrait } from './GodPortrait';
 import { SmitebrainCredit } from './PlayedPanels';
 import { RoleIcon } from './RoleIcon';
+import { TrendBadge } from './Trend';
 import { tierTextClass } from './ui';
 
 const ROLES: { id: RoleId; name: string }[] = [
@@ -65,7 +66,7 @@ export function MetaStrip() {
                       <span className="num text-2xl leading-none text-parchment">{(top.winRate * 100).toFixed(1)}%</span>
                     </p>
                     <h3 className="mt-1.5 font-display text-xl font-bold leading-tight">{god.name}</h3>
-                    <p className="num text-sm text-mist">{top.games.toLocaleString('en-US')} games</p>
+                    <p className="num flex items-center gap-2 text-sm text-mist">{top.games.toLocaleString('en-US')} games <TrendBadge trend={data?.gods[top.godId]?.roles[r.id]?.trend} /></p>
                     {next.length > 0 && (
                       <div className="relative z-10 mt-2 flex items-center gap-1.5">
                         <span className="font-cond text-xs text-fog">Next</span>

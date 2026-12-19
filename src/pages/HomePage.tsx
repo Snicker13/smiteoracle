@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GodPortrait } from '../components/GodPortrait';
 import { MetaStrip } from '../components/MetaStrip';
+import { Movers } from '../components/Movers';
 import { RosterBrowser } from '../components/RosterBrowser';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -40,6 +41,7 @@ export function HomePage() {
     <div className="space-y-14">
       <h1 className="sr-only">SmiteOracle: SMITE 2 roles, builds and counters</h1>
       <MetaStrip />
+      <Movers />
       {favorites.length || recent.length ? (
         <div className="grid gap-8 md:grid-cols-2">
           <GodStrip title="Favorites" ids={favorites} empty="Star a god to pin it here. Favorites stay in this browser." />

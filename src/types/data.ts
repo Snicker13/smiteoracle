@@ -156,6 +156,10 @@ export interface Item extends Provenance {
   cooldown?: number | null;
   upgradesTo?: string | null; // item id
   notes?: string;
+  /** Full effect text from the game, when passive and active are not split (filled from smitebrain). */
+  effect?: string | null;
+  /** Where stats and effect came from, when not the wiki page in sourceUrl. */
+  statsSource?: { name: string; url: string };
   /** File name of the item icon on the SMITE 2 Wiki (loaded at runtime, not bundled). */
   image?: string | null;
 }

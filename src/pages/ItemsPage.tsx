@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { usePlayed } from '../data/played';
@@ -25,7 +26,7 @@ export default function ItemsPage() {
     () =>
       ds.dataset.items
         .filter((i) => cat === 'all' || i.category === cat)
-        .filter((i) => !q || i.name.toLowerCase().includes(q.toLowerCase()) || (i.passive ?? '').toLowerCase().includes(q.toLowerCase()))
+        .filter((i) => !q || i.name.toLowerCase().includes(q.toLowerCase()) || ((i.passive ?? '') + ' ' + (i.effect ?? '')).toLowerCase().includes(q.toLowerCase()))
         .filter((i) => !stat || i.stats?.some((s) => s.stat === stat))
         .filter((i) => !onlyDetailed || i.stats != null)
         .sort((a, b) =>
@@ -77,7 +78,8 @@ export default function ItemsPage() {
       {played.status === 'ready' && <div className="mb-3"><SmitebrainCredit source={played.data.source} /></div>}
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((i) => (
-          <li key={i.id} className="panel flex gap-3 p-3">
+          <li key={i.id} className="panel group relative flex gap-3 p-3 hover:border-gold">
+            <Link to={`/items/${i.id}`} aria-label={`${i.name} details`} className="absolute inset-0 z-[1]" />
             <ItemIcon item={i} size={48} />
             <div className="min-w-0 flex-1 text-sm">
               <ItemDetails item={i} />
@@ -86,9 +88,11 @@ export default function ItemsPage() {
                   Bought in {(stats[i.id].useRate * 100).toFixed(1)}% of ranked games · {(stats[i.id].winRate * 100).toFixed(1)}% won
                 </p>
               )}
-              <div className="mt-2 flex flex-wrap items-center gap-2">
+              <div className="relative z-[2] mt-2 flex flex-wrap items-center gap-2">
                 <SourceChip status={i.verification} />
-                {i.sourceUrl && <a className="link text-[0.8rem]" href={i.sourceUrl} target="_blank" rel="noreferrer">Wiki</a>}
+                {i.statsSource
+                  ? <a className="link text-[0.8rem]" href={i.statsSource.url} target="_blank" rel="noreferrer">Stats by {i.statsSource.name}</a>
+                  : i.sourceUrl && <a className="link text-[0.8rem]" href={i.sourceUrl} target="_blank" rel="noreferrer">Wiki</a>}
               </div>
               {i.notes && <p className="mt-1 text-[0.8rem] text-fog">{i.notes}</p>}
             </div>

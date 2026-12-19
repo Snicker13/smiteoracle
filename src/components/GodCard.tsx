@@ -13,6 +13,7 @@ import { godUrl } from '../lib/url';
 import type { God, RoleId, Tier } from '../types/data';
 import { GodPortrait } from './GodPortrait';
 import { RoleIcon } from './RoleIcon';
+import { TrendBadge } from './Trend';
 import { tierTextClass } from './ui';
 
 const ROLES: RoleId[] = ['solo', 'jungle', 'mid', 'carry', 'support'];
@@ -75,7 +76,7 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
           <p className="mt-0.5 truncate font-cond text-[0.8rem] text-mist">{god.pantheon}, {god.attackRange} {god.damageType}</p>
           <p className="num mt-1 truncate text-[0.85rem] text-parchment">
             {ranked && ranked.games >= 50
-              ? <>{titleCase(shownRole)} <span className={ranked.winRate >= 0.5 ? 'text-good' : 'text-bad'}>{(ranked.winRate * 100).toFixed(1)}%</span></>
+              ? <>{titleCase(shownRole)} <span className={ranked.winRate >= 0.5 ? 'text-good' : 'text-bad'}>{(ranked.winRate * 100).toFixed(1)}%</span> <TrendBadge trend={ranked.trend} className="text-[0.8rem]" /></>
               : played.status === 'ready' ? <span className="text-fog">Rarely played as {titleCase(shownRole)}</span> : '\u00a0'}
           </p>
           {aspectName && <p className="truncate font-cond text-[0.8rem] text-ichor">with {aspectName}</p>}

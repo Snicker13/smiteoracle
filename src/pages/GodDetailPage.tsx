@@ -10,6 +10,8 @@ import { MyBuildCard, MyBuildSummary, myBuildsFor } from '../components/MyBuilds
 import { PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
+import { TrendBadge } from '../components/Trend';
+import { usePlayed } from '../data/played';
 import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -20,16 +22,51 @@ import { matchupsFor, sectionMatchups } from '../lib/matchups';
 import { isOutdated } from '../lib/outdated';
 import { encodeConfig, godUrl, type GodTab } from '../lib/url';
 import { smitesourceUrl } from '../lib/external';
-import type { Matchup, Profile, RoleId } from '../types/data';
+import type { Matchup, Profile, RoleId, Tier } from '../types/data';
 import { NO_ASPECT } from '../types/data';
 import { NotFoundPage } from './NotFoundPage';
 
 const TABS: { id: GodTab; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
   { id: 'builds', label: 'Builds' },
+  { id: 'overview', label: 'Overview' },
   { id: 'matchups', label: 'Matchups' },
   { id: 'abilities', label: 'Abilities' },
 ];
+
+/** Tier, ranked win rate and this week's trend for the chosen role, right under the god's name. */
+function RankedSummary({ godId, roleId, roleName, tier }: { godId: string; roleId: RoleId; roleName: string; tier: Tier }) {
+  const played = usePlayed();
+  const r = played.status === 'ready' ? played.data.gods[godId]?.roles[roleId] : undefined;
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={`${roleName} at a glance`}>
+      <span className="flex items-center gap-2">
+        <RoleIcon role={roleId} size={20} />
+        <TierBadge tier={tier} showLabel />
+      </span>
+      {played.status === 'ready' && (r && r.games >= 50 ? (
+        <span className="num flex flex-wrap items-center gap-x-3 text-[1.05rem] text-parchment">
+          <span><span className={`text-xl font-semibold ${r.winRate >= 0.5 ? 'text-good' : 'text-bad'}`}>{(r.winRate * 100).toFixed(1)}%</span> win rate</span>
+          <span className="text-mist">{r.games.toLocaleString('en-US')} games</span>
+          <span className="text-mist">{Math.round(r.share * 100)}% of picks</span>
+          <TrendBadge trend={r.trend} className="text-[1rem]" />
+        </span>
+      ) : <span className="font-cond text-mist">Rarely played as {roleName} at high rank</span>)}
+    </div>
+  );
+}
+
+/** Ranked use and win rate of one aspect choice in the chosen role, shown on the aspect button. */
+function AspectStat({ godId, roleId, aspectId }: { godId: string; roleId: RoleId; aspectId: string }) {
+  const played = usePlayed();
+  if (played.status !== 'ready') return null;
+  const a = played.data.gods[godId]?.roles[roleId]?.aspects.find((x) => x.aspectId === aspectId);
+  if (!a || a.games < 20) return <span className="mt-0.5 block font-cond text-[0.78rem] text-fog">rarely played</span>;
+  return (
+    <span className="num mt-0.5 block text-[0.8rem] text-mist">
+      {Math.round(a.useRate * 100)}% of games, <span className={a.winRate >= 0.5 ? 'text-good' : 'text-bad'}>{(a.winRate * 100).toFixed(1)}%</span> won
+    </span>
+  );
+}
 
 function GodHeaderArt({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
@@ -74,7 +111,7 @@ export function GodDetailPage() {
   if (!god || !cfg) return <NotFoundPage message={`No god with the id "${godId}" is in the roster.`} />;
 
   const tabParam = params.get('tab') as GodTab | null;
-  const tab: GodTab = TABS.some((t) => t.id === tabParam) ? tabParam! : 'overview';
+  const tab: GodTab = TABS.some((t) => t.id === tabParam) ? tabParam! : 'builds';
   const mode = params.get('mode') ?? 'conquest';
   const cells = roleCells(ds, god.id, cfg.aspectId);
   const active = cells.find((c) => c.roleId === cfg.roleId)!;
@@ -91,7 +128,7 @@ export function GodDetailPage() {
     else p.set('aspect', a);
     p.set('role', next.role ?? cfg.roleId);
     const t = next.tab ?? tab;
-    if (t === 'overview') p.delete('tab');
+    if (t === 'builds') p.delete('tab');
     else p.set('tab', t);
     setParams(p, { replace: false });
   };
@@ -144,6 +181,7 @@ export function GodDetailPage() {
             {god.specializations?.map((s) => <Chip key={s}>{s}</Chip>)}
             {god.sourceUrl && <a href={god.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex"><SourceChip status={god.verification} /></a>}
           </div>
+          <RankedSummary godId={god.id} roleId={cfg.roleId} roleName={roleName} tier={active.tier} />
         </div>
         </div>
         <div className="flex gap-2">
@@ -178,7 +216,7 @@ export function GodDetailPage() {
           <span className="text-ichor">{aspectName}</span>
           <span className="text-fog">as</span>
           <span className="text-gold-soft">{roleName}</span>
-          <span className="text-fog">in Conquest, patch {ds.dataset.meta.currentPatch}</span>
+          <span className="hidden text-fog sm:inline">in Conquest, patch {ds.dataset.meta.currentPatch}</span>
         </p>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-end">
           <div role="radiogroup" aria-label="Aspect" className="flex flex-wrap gap-2">
@@ -195,6 +233,7 @@ export function GodDetailPage() {
                   className={`rounded border px-3 py-2 text-left font-cond text-[0.98rem] leading-tight transition-colors ${on ? 'border-ichor/70 bg-ichor/10 text-parchment' : 'border-rim text-mist hover:text-parchment'}`}
                 >
                   {o.name}
+                  {options.length > 1 && <AspectStat godId={god.id} roleId={cfg.roleId} aspectId={o.id} />}
                 </button>
               );
             })}
@@ -246,30 +285,8 @@ export function GodDetailPage() {
         )}
       </div>
 
-      {/* Tools that open with this god pre-filled */}
-      <nav aria-label={`Tools for ${god.name}`} className="mt-6 flex flex-wrap gap-2">
-        {[
-          { to: `/counter-picks?enemy=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Swords, label: `Counter picks vs ${god.name}` },
-          { to: `/compare?a=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Columns2, label: `Compare ${god.name}` },
-          { to: `/team-builder?${cfg.roleId}=${god.id}:${cfg.aspectId}`, icon: Users, label: `Team with ${god.name}` },
-          { to: '/items', icon: Package, label: 'Item database' },
-        ].map(({ to, icon: Icon, label }) => (
-          <Link key={label} to={to} className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft">
-            <Icon size={16} aria-hidden="true" /> {label}
-          </Link>
-        ))}
-        <a
-          href={smitesourceUrl(god.id)}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft"
-        >
-          <ExternalLink size={16} aria-hidden="true" /> Win rates and community builds on SmiteSource
-        </a>
-      </nav>
-
       {/* Tabs */}
-      <div role="tablist" aria-label={`${god.name} sections`} className="mt-8 flex gap-1 overflow-x-auto border-b border-rim">
+      <div role="tablist" aria-label={`${god.name} sections`} className="mt-6 flex gap-1 overflow-x-auto border-b border-rim">
         {TABS.map((t, i) => (
           <button
             key={t.id}
@@ -293,11 +310,86 @@ export function GodDetailPage() {
         {tab === 'matchups' && <MatchupsTab godId={god.id} aspectId={cfg.aspectId} roleId={cfg.roleId} />}
         {tab === 'abilities' && <AbilitiesTab godId={god.id} aspectId={cfg.aspectId} aspectName={aspect?.name} />}
       </div>
+      {/* Tools that open with this god pre-filled */}
+      <h2 className="mt-10 font-display text-xl font-bold">More for {god.name}</h2>
+      <nav aria-label={`Tools for ${god.name}`} className="mt-3 flex flex-wrap gap-2">
+        {[
+          { to: `/counter-picks?enemy=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Swords, label: `Counter picks vs ${god.name}` },
+          { to: `/compare?a=${encodeConfig({ godId: god.id, aspectId: cfg.aspectId, roleId: cfg.roleId })}`, icon: Columns2, label: `Compare ${god.name}` },
+          { to: `/team-builder?${cfg.roleId}=${god.id}:${cfg.aspectId}`, icon: Users, label: `Team with ${god.name}` },
+          { to: '/items', icon: Package, label: 'Item database' },
+        ].map(({ to, icon: Icon, label }) => (
+          <Link key={label} to={to} className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft">
+            <Icon size={16} aria-hidden="true" /> {label}
+          </Link>
+        ))}
+        <a
+          href={smitesourceUrl(god.id)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded border border-rim px-3 py-1.5 font-cond text-mist hover:border-gold-dim hover:text-gold-soft"
+        >
+          <ExternalLink size={16} aria-hidden="true" /> Win rates and community builds on SmiteSource
+        </a>
+      </nav>
+
     </div>
   );
 }
 
 /* ---------- Overview ---------- */
+
+/** With or without the aspect, per role: how often each is played in ranked and how often it wins. */
+function AspectComparison({ godId, activeRole }: { godId: string; activeRole: RoleId }) {
+  const ds = useData();
+  const played = usePlayed();
+  const options = aspectOptions(ds, godId);
+  if (options.length < 2 || played.status !== 'ready') return null;
+  const pg = played.data.gods[godId];
+  const roles = ds.dataset.roles.map((r) => ({ role: r, data: pg?.roles[r.id] })).filter((x) => x.data && x.data.games >= 50);
+  if (!roles.length) return null;
+  const cols = options.map((o) => o.id);
+  const name = (id: string) => (id === NO_ASPECT ? 'No Aspect' : options.find((o) => o.id === id)?.name.replace('Aspect of ', '') ?? id);
+  return (
+    <section className="panel p-5" aria-labelledby="aspect-compare">
+      <h3 id="aspect-compare" className="font-display text-xl">Aspect or not</h3>
+      <p className="mt-1 text-sm text-mist">Ranked Conquest, Master and above, last 30 days. Share of the role&apos;s games, then win rate.</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[22rem] border-collapse text-left">
+          <thead>
+            <tr className="border-b border-rim text-[0.85rem] text-fog">
+              <th className="py-1.5 font-medium">Role</th>
+              {cols.map((c) => <th key={c} className="py-1.5 font-medium">{name(c)}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {roles.map(({ role, data }) => (
+              <tr key={role.id} className={`border-b border-rim/60 ${role.id === activeRole ? 'bg-slate/50' : ''}`}>
+                <th scope="row" className="py-2 pr-3 font-cond font-medium text-parchment">
+                  <span className="flex items-center gap-1.5"><RoleIcon role={role.id} size={16} />{role.name}</span>
+                </th>
+                {cols.map((c) => {
+                  const a = data!.aspects.find((x) => x.aspectId === c);
+                  return (
+                    <td key={c} className="num py-2 pr-3">
+                      {a && a.games >= 20 ? (
+                        <>
+                          <span className="text-mist">{Math.round(a.useRate * 100)}%</span>{' '}
+                          <span className={`font-semibold ${a.winRate >= 0.5 ? 'text-good' : 'text-bad'}`}>{(a.winRate * 100).toFixed(1)}%</span>
+                          <span className="block text-xs text-fog">{a.games.toLocaleString('en-US')} games</span>
+                        </>
+                      ) : <span className="text-fog">{a ? `${a.games} games` : '—'}</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 const PROFILE_LABELS: [keyof Profile, string][] = [
   ['damage', 'Damage'], ['survivability', 'Survivability'], ['mobility', 'Mobility'], ['crowdControl', 'Crowd control'],
@@ -383,6 +475,8 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
             {aspect.sourceUrl && <a className="link mt-3 inline-block text-sm" href={aspect.sourceUrl} target="_blank" rel="noreferrer">Source</a>}
           </section>
         )}
+
+        <AspectComparison godId={godId} activeRole={roleId} />
       </div>
 
       <aside className="space-y-6">

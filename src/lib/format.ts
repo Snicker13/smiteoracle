@@ -48,7 +48,7 @@ export const STAT_LABELS: Record<string, string> = {
   criticalChance: 'Critical Chance', penetration: 'Penetration', 'penetration%': 'Penetration (%)', lifesteal: 'Lifesteal', cooldownRate: 'Cooldown Rate',
   maxHealth: 'Max Health', maxMana: 'Max Mana', healthRegen: 'Health Regen', manaRegen: 'Mana Regen',
   physicalProtection: 'Physical Protection', magicalProtection: 'Magical Protection', tenacity: 'Tenacity',
-  plating: 'Plating', dampening: 'Dampening',
+  plating: 'Plating', dampening: 'Dampening', echo: 'Echo', pathfinding: 'Pathfinding', movementSpeed: 'Movement Speed',
 };
 
 export const statLabel = (k: string) => STAT_LABELS[k] ?? k;

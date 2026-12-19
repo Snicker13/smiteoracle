@@ -8,7 +8,8 @@ export function godUrl(godId: string, opts: { aspect?: string; role?: RoleId; ta
   if (opts.aspect && opts.aspect !== NO_ASPECT) p.set('aspect', opts.aspect);
   if (opts.role) p.set('role', opts.role);
   if (opts.mode && opts.mode !== 'conquest') p.set('mode', opts.mode);
-  if (opts.tab && opts.tab !== 'overview') p.set('tab', opts.tab);
+  // Builds is the default tab, so it needs no parameter.
+  if (opts.tab && opts.tab !== 'builds') p.set('tab', opts.tab);
   const q = p.toString();
   return `/gods/${godId}${q ? `?${q}` : ''}`;
 }

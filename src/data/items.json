@@ -5,15 +5,36 @@
   "category": "starter",
   "tier": 1,
   "cost": 550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 100,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Selflessness",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "Starter_T1_Selflessness.png"
+  "verification": "verified",
+  "image": "Starter_T1_Selflessness.png",
+  "effect": "Ally god within 8.8m is hit by Hard CC:\n  • Shield them for 25+5% of your Max Health\n  • Cooldown: 20s\n\nRequires Level 20 to upgrade.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/selflessness"
+  }
  },
  {
   "id": "leather-cowl",
@@ -21,15 +42,31 @@
   "category": "starter",
   "tier": 1,
   "cost": 600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "lifesteal",
+    "value": 4,
+    "unit": "%"
+   },
+   {
+    "stat": "manaRegen",
+    "value": 1.5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Leather_Cowl",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "Starter_T1_Leather_Cowl.png"
+  "verification": "verified",
+  "image": "Starter_T1_Leather_Cowl.png",
+  "effect": "Adaptive Stat:  +15 Strength or +25 Intelligence (based on highest item stat).\n\nWithin 8.8m of a God: +15% Attack Speed and +2.5% Movement Speed.\n\nAlone: +5% Movement Speed and +7.5% Attack Speed.\n\nRequires Level 20 to upgrade.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/leather-cowl"
+  }
  },
  {
   "id": "bluestone-pendant",
@@ -64,15 +101,31 @@
   "category": "starter",
   "tier": 1,
   "cost": 600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 100,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 4,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Vampiric_Shroud",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "Starter_T1_Vampiric_Shroud.png"
+  "verification": "verified",
+  "image": "Starter_T1_Vampiric_Shroud.png",
+  "effect": "Adaptive Stat:  +10 Strength or +20 Intelligence (based on highest item stat).\n\nAbility Hit:\n  • +4 Health Heal\n  • +4 Mana Recovery\n\nOnce per target, per Ability.\n\nRequires Level 20 to upgrade.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/vampiric-shroud"
+  }
  },
  {
   "id": "war-flag",
@@ -166,15 +219,31 @@
   "category": "starter",
   "tier": 1,
   "cost": 650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "manaRegen",
+    "value": 2,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sands_of_Time",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "Starter_T1_Sands_of_Time.png"
+  "verification": "verified",
+  "image": "Starter_T1_Sands_of_Time.png",
+  "effect": "Adaptive Stat:  +15 Strength or +25 Intelligence (based on highest item stat).\n\n+0.4 Mana per second per 10% of missing Mana.\n\nRequires Level 20 to upgrade.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sands-of-time"
+  }
  },
  {
   "id": "bumbas-golden-dagger",
@@ -263,15 +332,26 @@
   "category": "starter",
   "tier": 1,
   "cost": 650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 100,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Death%27s_Toll",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "Starter_T1_Death's_Toll.png"
+  "verification": "verified",
+  "image": "Starter_T1_Death's_Toll.png",
+  "effect": "Adaptive Stat:  +15 Strength or +25 Intelligence (based on highest item stat).\n\nAttack Hit:\n  • +2 (+0.3% Max Health) Heal\n  • +1 (+0.1% Max Mana) Restore\n\nRequires Level 20 to upgrade.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/deaths-toll"
+  }
  },
  {
   "id": "heroism",
@@ -279,15 +359,36 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 1800,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Heroism",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Heroism.png"
+  "verification": "verified",
+  "image": "Starter_T2_Heroism.png",
+  "effect": "+1 Gold per second.\n\nWhen an ally within 8.8m is hit by Hard Crowd Control:\n  • Give them a Shield equal to 50 +10% of your Max Health\n\nCooldown: 15s\n\nRequires Level 20.",
+  "cooldown": 15,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/heroism"
+  }
  },
  {
   "id": "war-banner",
@@ -295,15 +396,36 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 1850,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 30,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/War_Banner",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_War_Banner.png"
+  "verification": "verified",
+  "image": "Starter_T2_War_Banner.png",
+  "effect": "Kill or Assist Minion or Jungle Monster: You and allies within 8.8m gain:\n  • +1% Health Heal\n  • +1.25% Mana Restore\n  • +3.5% Movement Speed\n  • +6.5% Attack Speed\n\nMovement and Attack Speed Buff lasts 10s, Stacks up to 6 times.\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/war-banner"
+  }
  },
  {
   "id": "bluestone-brooch",
@@ -311,15 +433,36 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2100,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2.5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bluestone_Brooch",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Bluestone_Brooch.png"
+  "verification": "verified",
+  "image": "Starter_T2_Bluestone_Brooch.png",
+  "effect": "Adaptive Stat:  +30 Strength or +50 Intelligence (based on highest item stat).\n\nAbility Hit: +100 Physical Damage over 2s\n  • Gods take additional damage = 7.5% of their current Health\n  • Subsequent hits on the same target: 50% bonus damage for 3s\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bluestone-brooch"
+  }
  },
  {
   "id": "hunters-cowl",
@@ -327,15 +470,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2100,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "lifesteal",
+    "value": 5,
+    "unit": "%"
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2.5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Hunter%27s_Cowl",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Hunter's_Cowl.png"
+  "verification": "verified",
+  "image": "Starter_T2_Hunter's_Cowl.png",
+  "effect": "Adaptive Stat:  +55 Strength or +80 Intelligence (based on highest item stat).\n\nWithin 8.8m of a God: +30% Attack Speed, +5% Lifesteal and +15% Movement Speed.\n\nAlone: +10% Movement Speed, +15% Attack Speed and +2.5% Lifesteal.\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/hunters-cowl"
+  }
  },
  {
   "id": "blood-soaked-shroud",
@@ -343,15 +502,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2100,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 350,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 8,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Blood-soaked_Shroud",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Blood-soaked_Shroud.png"
+  "verification": "verified",
+  "image": "Starter_T2_Blood-soaked_Shroud.png",
+  "effect": "Adaptive Stat:  +40 Strength or +70 Intelligence (based on highest item stat).\n\nAbility Hit:\n  • +1% Max Health Heal\n  • +1% Max Mana Recovery\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/blood-soaked-shroud"
+  }
  },
  {
   "id": "sharpshooters-arrow",
@@ -359,15 +534,36 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 25,
+    "unit": "%"
+   },
+   {
+    "stat": "criticalChance",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sharpshooter%27s_Arrow",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Sharpshooter's_Arrow.png"
+  "verification": "verified",
+  "image": "Starter_T2_Sharpshooter's_Arrow.png",
+  "effect": "+5% Gold Gain from Kills and Assists.\nBasic Attacks gain Increased damage to enemy gods farther away, capping at +10% at 6m.\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sharpshooters-arrow"
+  }
  },
  {
   "id": "bumbas-spear",
@@ -375,15 +571,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 30,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bumba%27s_Spear",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Bumba's_Spear.png"
+  "verification": "verified",
+  "image": "Starter_T2_Bumba's_Spear.png",
+  "effect": "Adaptive Stat:  +35 Strength or +60 Intelligence (based on highest item stat).\n\nOn Attack Hit: 25% bonus Physical Damage to Enemies within 1.92m of the target\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bumbas-spear"
+  }
  },
  {
   "id": "archmages-gem",
@@ -391,15 +603,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxMana",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 4,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Archmage%27s_Gem",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Archmage's_Gem.png"
+  "verification": "verified",
+  "image": "Starter_T2_Archmage's_Gem.png",
+  "effect": "Adaptive Stat:  +60 Strength or +90 Intelligence (based on highest item stat).\n\nAbility Hit a God: Deal bonus Magical Damage.\n   • Damage = 40% of your Intelligence & 50% of your Strength\n\nCooldown: 20s\n\nRequires Level 20.",
+  "cooldown": 20,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/archmages-gem"
+  }
  },
  {
   "id": "sundering-axe",
@@ -407,15 +635,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sundering_Axe",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Sundering_Axe.png"
+  "verification": "verified",
+  "image": "Starter_T2_Sundering_Axe.png",
+  "effect": "Adaptive Stat:  +30 Strength or +50 Intelligence (based on highest item stat).\n\nDamage a God:\n  • +150 (+10% of your Item Protections) Bonus True Damage\n  • +125 Heal\n\nHits only one God per activation\n\nRequires Level 20.",
+  "cooldown": 8,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sundering-axe"
+  }
  },
  {
   "id": "deaths-embrace",
@@ -423,15 +667,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Death%27s_Embrace",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Death's_Embrace.png"
+  "verification": "verified",
+  "image": "Starter_T2_Death's_Embrace.png",
+  "effect": "Adaptive Stat:  +40 Strength or +70 Intelligence (based on highest item stat).\n\nAttack Hit:\n  • +1% Max Health Heal\n  • +2% Max Mana Restore\n  • -0.33s Non Ultimate Cooldowns\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/deaths-embrace"
+  }
  },
  {
   "id": "bumbas-hammer",
@@ -439,15 +699,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bumba%27s_Hammer",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Bumba's_Hammer.png"
+  "verification": "verified",
+  "image": "Starter_T2_Bumba's_Hammer.png",
+  "effect": "Adaptive Stat:  +35 Strength or +60 Intelligence (based on highest item stat).\n\nAbility Used:\n  • Next Attack deals +60 True Damage to enemies within 1.92m of the target\n  • Hit this Attack: -.66s Cooldowns, +60 Heal\n\nRequires Level 20.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bumbas-hammer"
+  }
  },
  {
   "id": "pendulum-of-the-ages",
@@ -455,15 +731,31 @@
   "category": "upgraded-starter",
   "tier": 2,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "manaRegen",
+    "value": 4,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Pendulum_of_the_Ages",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost from the wiki item list. Requires level 20 to upgrade from its starter.",
-  "image": "Starter_T2_Pendulum_of_the_Ages.png"
+  "verification": "verified",
+  "image": "Starter_T2_Pendulum_of_the_Ages.png",
+  "effect": "Adaptive Stat:  +45 Strength or +70 Intelligence (based on highest item stat).\n\n+4 Mana per second per 10% of missing Mana.\n\n +3 Strength or +7 Intelligence (based on highest item stat) per 10% of available Mana.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/pendulum-of-the-ages"
+  }
  },
  {
   "id": "lotus-sickle",
@@ -471,15 +763,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2150,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 3,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Lotus_Sickle",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Lotus_Sickle.png"
+  "verification": "verified",
+  "image": "T3_Lotus_Sickle.png",
+  "effect": "Ability Buffed, Healed, or Shielded another Allied God: Grant a Lotus stack (Max 3 Stacks). When an ally hits an enemy with an Attack, a stack is consumed to deal 30 ( +20% Strength, +10% Intelligence, and +20% Attack Damage) bonus Magical Damage.\n  • Applies one stack per target per ability use.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/lotus-sickle"
+  }
  },
  {
   "id": "blood-bound-book",
@@ -487,15 +805,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2250,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 80,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Blood-Bound_Book",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Blood-Bound_Book.png"
+  "verification": "verified",
+  "image": "T3_Blood-Bound_Book.png",
+  "effect": "On Use: + Health Shield for 6s.\n  • Shield = 7.5% Max Health & 75% Intelligence from Items\n  • While Shielded: +10% Lifesteal and 10% Penetration\n\nKill a God: -25% Cooldown.",
+  "cooldown": 80,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/blood-bound-book"
+  }
  },
  {
   "id": "bancrofts-talon",
@@ -503,15 +837,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2300,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bancroft%27s_Talon",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Bancroft's_Talon.png"
+  "verification": "verified",
+  "image": "T3_Bancroft's_Talon.png",
+  "effect": "Gain bonus Intelligence and Lifesteal scaled from missing Health.\n  • Caps at +60 Intelligence and +10% Lifesteal at 40% Health",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bancrofts-talon"
+  }
  },
  {
   "id": "eros-bow",
@@ -519,15 +879,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2300,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2.5,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 25,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Eros%27_Bow",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Eros'_Bow.png"
+  "verification": "verified",
+  "image": "T3_Eros'_Bow.png",
+  "effect": "On Use: Mark an ally god as your Beloved\n  • Only one ally may be Marked at a time\n  • Mark breaks if ally is more than 20m away\n\nOn Attack Hit:\n  • Grant yourself 1 stack of Devotion.\n  • Stacks up to 10 times.\n\nAbility Buffed, Healed, or Shielded your Beloved:\n  • Consume your Devotion\n  • Grant your Beloved Passion, Increasing their Strength by 5 and Intelligence by 7.5 per stack consumed for 10s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/eros-bow"
+  }
  },
  {
   "id": "book-of-thoth",
@@ -567,15 +953,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2350,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "criticalChance",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Rage",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Rage.png"
+  "verification": "verified",
+  "image": "T3_Rage.png",
+  "effect": "God Kill or Assist:\n  • +4% Critical Strike Chance (Max 20%)\n\nAfter 5 God Kills or Assists:\n  • +10% additional Critical Strike Chance",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/rage"
+  }
  },
  {
   "id": "transcendence",
@@ -583,15 +985,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 4,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Transcendence",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Transcendence.png"
+  "verification": "verified",
+  "image": "T3_Transcendence.png",
+  "effect": "+Strength equal to 3% of Mana from Items.\n\nDeal 700 Damage to Minions or Jungle Monsters:\n+1 Evolve Stack\n+1 Mana Infusion Stack (Max 50 Stacks)\n  • Damage dealt to Gods counts double\n\nPer Mana Infusion Stack: +10 Mana.\n\nAt 50 Evolve Stacks, item evolves and gains:\n  • +10 Penetration\n  • +100 Mana",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/transcendence"
+  }
  },
  {
   "id": "sun-beam-bow",
@@ -599,15 +1022,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sun_Beam_Bow",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Sun_Beam_Bow.png"
+  "verification": "verified",
+  "image": "T3_Sun_Beam_Bow.png",
+  "effect": "Adaptive Stat:  +20 Strength or +40 Intelligence (based on highest item stat).\n\nOn Use: Fire +2 Projectiles per Attack\n  • Deals 10 +30% Attack Damage as Magical Damage\n  • 8.8m Range\n  • Toggleable\n  • -5% Max Mana per second while active.\n\nStructures and Bosses take 25% damage from Sun Beam Bow.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sun-beam-bow"
+  }
  },
  {
   "id": "jotunns-revenge",
@@ -652,15 +1091,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackDamage",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Tyrfing",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Tyrfing.png"
+  "verification": "verified",
+  "image": "T3_Tyrfing.png",
+  "effect": "Attacks deal +15 bonus Physical Damage.\n\nOn God hit:\n  • Increase bonus Damage by +15 for 4s\n  • Stacks once, +1 Stack per 4 Levels (Max 6 Stacks)",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/tyrfing"
+  }
  },
  {
   "id": "chronos-pendant",
@@ -754,15 +1214,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2450,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 75,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 3,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Polynomicon",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Polynomicon.png"
+  "verification": "verified",
+  "image": "T3_Polynomicon.png",
+  "effect": "Ability Used: Your next Attack deals bonus Magical Damage\n • Damage = 80% of your Intelligence",
+  "cooldown": 2,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/polynomicon"
+  }
  },
  {
   "id": "dagger-of-frenzy",
@@ -770,15 +1251,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 25,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Dagger_of_Frenzy",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Dagger_of_Frenzy.png"
+  "verification": "verified",
+  "image": "T3_Dagger_of_Frenzy.png",
+  "effect": "On Use:\n• +10 (+4 per Level) Attack Damage\n• +20% (+1% per Level) Attack Speed\nBuff lasts 6 Attacks.\n\nKilling a God refreshes Cooldown.",
+  "cooldown": 15,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/dagger-of-frenzy"
+  }
  },
  {
   "id": "death-metal",
@@ -786,15 +1283,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "intelligence",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "criticalChance",
+    "value": 25,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Death_Metal",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Death_Metal.png"
+  "verification": "verified",
+  "image": "T3_Death_Metal.png",
+  "effect": "On Use:\n  • Lose all Intelligence. Gain 66% of it as Strength.\n  • +25% Crit Chance\n\nBuff lasts 6s.",
+  "cooldown": 45,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/death-metal"
+  }
  },
  {
   "id": "nimble-ring",
@@ -802,15 +1320,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Nimble_Ring",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Nimble_Ring.png"
+  "verification": "verified",
+  "image": "T3_Nimble_Ring.png",
+  "effect": "For every 10 Intelligence:\n  • +1 Attack Damage\n  • +1% Attack Speed",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/nimble-ring"
+  }
  },
  {
   "id": "devourers-gauntlet",
@@ -867,15 +1406,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Barbed_Carver",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Barbed_Carver.png"
+  "verification": "verified",
+  "image": "T3_Barbed_Carver.png",
+  "effect": "Ability Hit: Target gains +1 Stack of Jagged Wounds for 5s (max 3)\n  • Triggers once per Ability, per target\n\nEach Stack: +8% (+1% per 10% Lifesteal) Attack and Ability Damage as Physical Damage.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/barbed-carver"
+  }
  },
  {
   "id": "soul-gem",
@@ -883,15 +1438,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Soul_Gem",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Soul_Gem.png"
+  "verification": "verified",
+  "image": "T3_Soul_Gem.png",
+  "effect": "Ability Hit: +1 Stack.\n\nThree Stacks: Next Ability Hit:\n  • Deals Bonus Damage (40% Intelligence)\n  • +20(+6 per Level) Heal you and allies within 3.2m\n  • Removes the Stacks",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/soul-gem"
+  }
  },
  {
   "id": "daybreak-gavel",
@@ -899,15 +1480,26 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Daybreak_Gavel",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Daybreak_Gavel.png"
+  "verification": "verified",
+  "image": "T3_Daybreak_Gavel.png",
+  "effect": "Adaptive Stat:  +40 Strength or +60 Intelligence (based on highest item stat).\n\n Healed yourself with a Healing Ability: +1 Stack (max 3)\n\nNon-Healing Ability Use: Consume all Stacks, +10 Strength or +15 Intelligence (based on highest item stat) for 8s per Stack (max 3)",
+  "cooldown": 4,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/daybreak-gavel"
+  }
  },
  {
   "id": "bracer-of-the-abyss",
@@ -915,15 +1507,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 30,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bracer_of_The_Abyss",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Bracer_of_The_Abyss.png"
+  "verification": "verified",
+  "image": "T3_Bracer_of_The_Abyss.png",
+  "effect": "Hit enemy Gods or Jungle Bosses: +8 Attack Damage for 10s.\n\nStacks up to 8 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bracer-of-the-abyss"
+  }
  },
  {
   "id": "lernaean-bow",
@@ -931,15 +1539,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 30,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Lernaean_Bow",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Lernaean_Bow.png"
+  "verification": "verified",
+  "image": "T3_Lernaean_Bow.png",
+  "effect": "On Use: Fire 3 arrows that pierce enemies in a 10.5m line.\n  •   Deals 40% of your Attack Damage as Physical Damage\n  • -50% Shield\n  • Can Critically Strike",
+  "cooldown": 30,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/lernaean-bow"
+  }
  },
  {
   "id": "vital-amplifier",
@@ -947,15 +1571,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 3,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Vital_Amplifier",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Vital_Amplifier.png"
+  "verification": "verified",
+  "image": "T3_Vital_Amplifier.png",
+  "effect": "Adaptive Stat:  +30 Strength or +45 Intelligence (based on highest item stat).\n\nHeal yourself with an Ability:\n  • +7.5% Attack Speed\n  • Basic Attacks Gain +5% Damage (Ranged)\n  • Basic Attacks Gain +10% Damage (Melee)\n  • Buff lasts 6s, Stacks up to 3x",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/vital-amplifier"
+  }
  },
  {
   "id": "mercurys-talaria",
@@ -963,15 +1608,26 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "pathfinding",
+    "value": 12,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Mercury%27s_Talaria",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Mercury'sTalaria.png"
+  "verification": "verified",
+  "image": "T3_Mercury'sTalaria.png",
+  "effect": "Adaptive Stat:  +40 Strength or +70 Intelligence (based on highest item stat).\n\nWhile out of combat: Store energy as you move. Your next non-Ultimate Ability that hits an enemy God deals up to 10% more Damage based on stored energy.\n\n  • Movement Ability deals up to 20% more Damage instead",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/mercurys-talaria"
+  }
  },
  {
   "id": "damaru",
@@ -979,15 +1635,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "echo",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Damaru",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Damaru.png"
+  "verification": "verified",
+  "image": "T3_Damaru.png",
+  "effect": "Adaptive Stat:  +40 Strength or +60 Intelligence (based on highest item stat).\n\nEach time you Echo hitting a God or Jungle Boss: Gain +1 Stack of Rhythm\n  • Each Stack of Rhythm gives +2% Movement Speed for 5s up to 5 stacks.\nAt 5 Stacks of Rhythm: Remove all stacks and gain Harmonized\n  • Harmonized gives +15% Movement Speed for 10s.\n  • While Harmonized you cannot gain Rhythm",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/damaru"
+  }
  },
  {
   "id": "the-executioner",
@@ -1044,15 +1721,26 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 50,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Oath-Sworn_Spear",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Oath-Sworn_Spear.png"
+  "verification": "verified",
+  "image": "T3_Oath-Sworn_Spear.png",
+  "effect": "Ability Hit: Target's Physical Protection is reduced by 6 for 4s.\n  • On God Kill or Assist: This effect increases by 2 Physical Protection.\n  • This effect caps at 20 total Physical Protection reduction.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/oath-sworn-spear"
+  }
  },
  {
   "id": "necronomicon",
@@ -1060,15 +1748,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 300,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Necronomicon",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Necronomicon.png"
+  "verification": "verified",
+  "image": "T3_Necronomicon.png",
+  "effect": "God Kill or Assist: +1 Stack of:\n  • +30 Intelligence\n\nStacks up to 6 times.\n\nOn Death: Lose 4 Stacks.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/necronomicon"
+  }
  },
  {
   "id": "bloodforge",
@@ -1103,15 +1812,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 65,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Gem_of_Focus",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Gem_of_Focus.png"
+  "verification": "verified",
+  "image": "T3_Gem_of_Focus.png",
+  "effect": "Ability Used: Gain a stack of Momentum.\n\nMomentum grants +7% Pathfinding for 8s. Stacks up to 3 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/gem-of-focus"
+  }
  },
  {
   "id": "bragis-harp",
@@ -1119,15 +1844,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "intelligence",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bragi%27s_Harp",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Bragi's_Harp.png"
+  "verification": "verified",
+  "image": "T3_Bragi's_Harp.png",
+  "effect": "Attack Hit: +10 (+3 per Level) bonus Magical Damage.\n\nStructures and Bosses take half damage from Bragi's Harp",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bragis-harp"
+  }
  },
  {
   "id": "typhons-heart",
@@ -1135,15 +1881,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 80,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Typhon%27s_Heart",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Typhon's_Heart.png"
+  "verification": "verified",
+  "image": "T3_Typhon's_Heart.png",
+  "effect": "On Minion or Jungle Kill: +1 Stack\nOn God Kill: +30 Stacks\nOn Assist: +15 Stacks\n\nAt 30 Stacks: Summon a Monster of Typhon\n  • Health = 200 (+55 per Level)\n  • Damage = 300% of your Lifesteal and 30% of your Intelligence\n  • Your Lifesteal heals the monster\n\nIf another would be summoned:\n  • Fully Heal current monster\n  • Buff it with +25% Health, Attack Speed, and Movement Speed (Stacks up to 5x)",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/typhons-heart"
+  }
  },
  {
   "id": "gluttonous-grimoire",
@@ -1151,15 +1913,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Gluttonous_Grimoire",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Gluttonous_Grimoire.png"
+  "verification": "verified",
+  "image": "T3_Gluttonous_Grimoire.png",
+  "effect": "Store 50% of your Lifesteal healing as bonus Magical Damage on your next Attack.\n  • If at full Health: Store 65% instead\n  • Stored damage is capped to 10% of your Max Health + 50% of your Intelligence",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/gluttonous-grimoire"
+  }
  },
  {
   "id": "ancient-signet",
@@ -1167,15 +1955,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 90,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Ancient_Signet",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Ancient_Signet.png"
+  "verification": "verified",
+  "image": "T3_Ancient_Signet.png",
+  "effect": "Ability Hit: +20 (+12 per Level) bonus Magical Damage\n\nKill or Assist a Minion:\n  • -2s Cooldown",
+  "cooldown": 15,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/ancient-signet"
+  }
  },
  {
   "id": "musashis-dual-swords",
@@ -1183,15 +1992,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "criticalChance",
+    "value": 30,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Musashi%27s_Dual_Swords",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Musashi's_Dual_Swords.png"
+  "verification": "verified",
+  "image": "T3_Musashi's_Dual_Swords.png",
+  "effect": "Critically Strike: +15% Movement Speed for 5s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/musashis-dual-swords"
+  }
  },
  {
   "id": "dominance",
@@ -1199,15 +2024,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 4,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Dominance",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Dominance.png"
+  "verification": "verified",
+  "image": "T3_Dominance.png",
+  "effect": "Basic Attacks gain an additional +20% Penetration\n • This effect ignores the Penetration cap",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/dominance"
+  }
  },
  {
   "id": "qins-blade",
@@ -1242,15 +2093,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/The_Reaper",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_The_Reaper.png"
+  "verification": "verified",
+  "image": "T3_The_Reaper.png",
+  "effect": "Kill a God:\n  • Heal +15% of Slain God's Max Health\n    • Assist a God: Heal +7.5% of Slain God's Max Health.\n\nDuring Moonlight Phase:\n  • Heal +15% of Slain God's Max Health, on Kill or Assist",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/the-reaper"
+  }
  },
  {
   "id": "hastened-fatalis",
@@ -1258,15 +2130,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 25,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Hastened_Fatalis",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Hastened_Fatalis.png"
+  "verification": "verified",
+  "image": "T3_Hastened_Fatalis.png",
+  "effect": "Attack Hits a God: -6.25% Attack Movement Penalty.\n\nMelee hits grant 4 Stacks.\nStacks up to 8 times.\n\nBuff lasts 2s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/hastened-fatalis"
+  }
  },
  {
   "id": "avenging-blade",
@@ -1274,15 +2162,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Avenging_Blade",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_AvengingBlade_OB23.png"
+  "verification": "verified",
+  "image": "T3_AvengingBlade_OB23.png",
+  "effect": "Attack hit a God: Debuff that God.\n  • -3.5% Protections\n\nWhen Debuffed God Is in Jungle OR Heals 5% of their Health:\n  • Stacks become twice as effective.\n\nDebuff lasts 4s, Stacks up to 3 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/avenging-blade"
+  }
  },
  {
   "id": "the-cosmic-horror",
@@ -1290,15 +2194,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   },
+   {
+    "stat": "echo",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/The_Cosmic_Horror",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_The_Cosmic_Horror.png"
+  "verification": "verified",
+  "image": "T3_The_Cosmic_Horror.png",
+  "effect": "Each time you Echo: +1 Stack.\n\nAt 3 Stacks: Next time you Echo:\n  • Spawn a tentacle that deals Bonus Magical Damage (20 + 30% Intelligence)\n  • Stacks are removed when a tentacle spawns.\n  • Tentacles can spawn once every second.\n  • Tentacles will only spawn when hitting a God or Jungle Boss",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/the-cosmic-horror"
+  }
  },
  {
   "id": "spear-of-desolation",
@@ -1306,15 +2236,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 75,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Spear_of_Desolation",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Spear_of_Desolation.png"
+  "verification": "verified",
+  "image": "T3_Spear_of_Desolation.png",
+  "effect": "God Kill:\n  • -3s Non Ultimate Cooldowns\n  • -10s Ultimate Cooldowns\n\nGod Assist:\n  • -1.5s Non Ultimate Cooldowns\n  • -5s Ultimate Cooldowns",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/spear-of-desolation"
+  }
  },
  {
   "id": "tekko-kagi",
@@ -1322,15 +2273,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Tekko-Kagi",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Tekko-Kagi.png"
+  "verification": "verified",
+  "image": "T3_Tekko-Kagi.png",
+  "effect": "Ability Used: Gain a stack of Momentum.\n\nMomentum grants +7% Pathfinding for 8s. Stacks up to 3 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/tekko-kagi"
+  }
  },
  {
   "id": "spear-of-the-magus",
@@ -1338,15 +2310,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 90,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Spear_of_the_Magus",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Spear_of_the_Magus.png"
+  "verification": "verified",
+  "image": "T3_Spear_of_the_Magus.png",
+  "effect": "Ability Hit a God: That God is marked for 8s. Marked Gods take 5% increased damage from all sources.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/spear-of-the-magus"
+  }
  },
  {
   "id": "riptalon",
@@ -1354,15 +2342,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   },
+   {
+    "stat": "lifesteal",
+    "value": 7.5,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Riptalon",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Riptalon.png"
+  "verification": "verified",
+  "image": "T3_Riptalon.png",
+  "effect": "While Below 50% Health:\n  • Basic Attacks gain +25% Damage\n  • +7.5% Lifesteal",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/riptalon"
+  }
  },
  {
   "id": "toxic-blade",
@@ -1370,15 +2384,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 100,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Toxic_Blade",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Toxic_Blade.png"
+  "verification": "verified",
+  "image": "T3_Toxic_Blade.png",
+  "effect": "Hit a God with an Attack: Apply 40% Healing Reduction and 7% Attack Speed reduction for 5s. Gain 7% Attack Speed for 5s.\n• Attack Speed Buff and Debuff can stack up to 3 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/toxic-blade"
+  }
  },
  {
   "id": "doom-orb",
@@ -1386,15 +2426,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 75,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Doom_Orb",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Doom_Orb.png"
+  "verification": "verified",
+  "image": "T3_Doom_Orb.png",
+  "effect": "Kill or Assist a Minion: +1 Stack.\n\nKill or Assist a God: +5 Stacks.\n\nPer Stack: +8 Intelligence\n\nMax 5 Stacks.\n\nStacks last 15s. Stacks fall off one at a time",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/doom-orb"
+  }
  },
  {
   "id": "silverbranch-bow",
@@ -1402,15 +2468,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "attackDamage",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 30,
+    "unit": "%"
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Silverbranch_Bow",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Silverbranch_Bow.png"
+  "verification": "verified",
+  "image": "T3_Silverbranch_Bow.png",
+  "effect": "Every third Attack Hit: Fire a homing Silver Arrow at your target.\n  • Damage = 25% of your Basic Attack Damage as Physical Damage\n  • Fire 1 arrow for every 1 Attack Speed you have.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/silverbranch-bow"
+  }
  },
  {
   "id": "demon-blade",
@@ -1418,15 +2505,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 15,
+    "unit": "%"
+   },
+   {
+    "stat": "criticalChance",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Demon_Blade",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Demon_Blade.png"
+  "verification": "verified",
+  "image": "T3_Demon_Blade.png",
+  "effect": "Critically Strike: +35% Attack Speed for 3s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/demon-blade"
+  }
  },
  {
   "id": "pendulum-blade",
@@ -1434,15 +2542,36 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Pendulum_Blade",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Pendulum_Blade.png"
+  "verification": "verified",
+  "image": "T3_Pendulum_Blade.png",
+  "effect": "On Use: -4s Ability Cooldowns.",
+  "cooldown": 40,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/pendulum-blade"
+  }
  },
  {
   "id": "jade-scepter",
@@ -1450,15 +2579,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 100,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Jade_Scepter",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Jade_Scepter.png"
+  "verification": "verified",
+  "image": "T3_Jade_Scepter.png",
+  "effect": "On Use: Place a jade current at a target location.\n  • After 1s it erupts, knocking away all gods. Enemies are knocked towards the caster.",
+  "cooldown": 60,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/jade-scepter"
+  }
  },
  {
   "id": "the-crusher",
@@ -1493,15 +2638,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2800,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "echo",
+    "value": 10,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Totem_of_Death",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Totem_of_Death.png"
+  "verification": "verified",
+  "image": "T3_Totem_of_Death.png",
+  "effect": "Adaptive Stat:  +40 Strength or +55 Intelligence (based on highest item stat).\n\nEach time you Echo:\n • Deals Bonus Magical Damage equal to 25 + 4% of target's Missing Health\n • Can only affect Gods.\n • Can only occur once every second.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/totem-of-death"
+  }
  },
  {
   "id": "the-world-stone",
@@ -1509,15 +2670,41 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2800,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 70,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 3,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/The_World_Stone",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_The_World_Stone.png"
+  "verification": "verified",
+  "image": "T3_The_World_Stone.png",
+  "effect": "-25% Cooldown for your Ultimate Ability.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/the-world-stone"
+  }
  },
  {
   "id": "omen-drum",
@@ -1525,15 +2712,26 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2800,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "echo",
+    "value": 30,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Omen_Drum",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_OmenDrum.png"
+  "verification": "verified",
+  "image": "T3_OmenDrum.png",
+  "effect": "Adaptive Stat:  +50 Strength or +75 Intelligence (based on highest item stat).\n\nEach time you Echo: Gain +1 Stack of Dark Resonance\n  • Each Stack of Dark Resonance grants +12.5% Echo Damage up to 20 stacks.\n  • Stacks last 6 seconds and stacks are halved when duration ends.\nWhile Damaru is Harmonized:\n  • Gain  +100% Echo Damage",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/omen-drum"
+  }
  },
  {
   "id": "titans-bane",
@@ -1622,15 +2820,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 2900,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 75,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Staff_of_Myrddin",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Staff_of_Myrddin.png"
+  "verification": "verified",
+  "image": "T3_Staff_of_Myrddin.png",
+  "effect": "On Use: Next non-Ultimate Ability used will have no cooldown.",
+  "cooldown": 80,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/staff-of-myrddin"
+  }
  },
  {
   "id": "soul-reaver",
@@ -1744,15 +2958,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 3500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 130,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Dreamer%27s_Idol",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Dreamer's_Idol.png"
+  "verification": "verified",
+  "image": "T3_Dreamer's_Idol.png",
+  "effect": "On Use:\n  • +25% Intelligence\n  • Become Immune to Displacement\n\nBuff lasts 10s.",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/dreamers-idol"
+  }
  },
  {
   "id": "avatars-parashu",
@@ -1760,15 +2990,31 @@
   "category": "offensive",
   "tier": 3,
   "cost": 3700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 90,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Avatar%27s_Parashu",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Avatar's_Parashu.png"
+  "verification": "verified",
+  "image": "T3_Avatar's_Parashu.png",
+  "effect": "On Use: +25% Strength and Immune to Displacement for 10s.",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/avatars-parashu"
+  }
  },
  {
   "id": "gauntlet-of-thebes",
@@ -1803,15 +3049,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2250,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 325,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 6,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 6,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Yogi%27s_Necklace",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Yogi's_Necklace.png"
+  "verification": "verified",
+  "image": "T3_Yogi's_Necklace.png",
+  "effect": "Heal +0.5% of Max Health per second.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/yogis-necklace"
+  }
  },
  {
   "id": "eye-of-providence",
@@ -1819,15 +3091,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2300,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Eye_of_Providence",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Eye_of_Providence.png"
+  "verification": "verified",
+  "image": "T3_Eye_of_Providence.png",
+  "effect": "Destroy a Ward: +50 Gold\n\nOpen Consumable Slot: Gain a Sentry Ward once every 120s\n  • If there is no open consumable slot, gain a Sentry Ward and restart timer the next time one is open.\n\n(Max 2 Wards can be Placed)",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/eye-of-providence"
+  }
  },
  {
   "id": "chandras-grace",
@@ -1835,15 +3128,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2300,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 300,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Chandra%27s_Grace",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Chandra's_Grace.png"
+  "verification": "verified",
+  "image": "T3_Chandra's_Grace.png",
+  "effect": "+15% Increased Healing and Shielding\n\nEvery 15s: Lowest Health ally within 8.8m gain:\n  • +20 Health Regen\n  • +20 Mana Regen\n  •  0.1s off Cooldowns, every 0.2s for 3s\n\nBuff lasts 3s.\n\nDuring Moonlight Phase: On trigger:\n • You also gain the Buff",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/chandras-grace"
+  }
  },
  {
   "id": "spectral-armor",
@@ -1878,15 +3197,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2350,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "dampening",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 2.5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Alchemist_Coat",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_AlchemistCoat.png"
+  "verification": "verified",
+  "image": "T3_AlchemistCoat.png",
+  "effect": "Use a Consumable: Gain 10 Dampening for 8s.\n\n  • Open inventory slot: Gain a Multi Potion once every 45s",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/alchemist-coat"
+  }
  },
  {
   "id": "genjis-guard",
@@ -1894,15 +3239,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2350,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Genji%27s_Guard",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Genji's_Guard.png"
+  "verification": "verified",
+  "image": "T3_Genji's_Guard.png",
+  "effect": "Hit by Magical Ability Damage: -3s Cooldowns.",
+  "cooldown": 20,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/genjis-guard"
+  }
  },
  {
   "id": "amanita-charm",
@@ -1910,15 +3281,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2350,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Amanita_Charm",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Amanita_Charm.png"
+  "verification": "verified",
+  "image": "T3_Amanita_Charm.png",
+  "effect": "On Use: Create a Healing Mushroom (6.4m radius) for 4.5s.\n • +3% Health Heal every 1.5s\n • +1 Stack of Damage Reduction per Heal\n • 10% Attack and Ability Damage Reduction per Stack\n • 5% Ultimate Damage Reduction per Stack\n • All Stacks removed after triggering",
+  "cooldown": 60,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/amanita-charm"
+  }
  },
  {
   "id": "phoenix-feather",
@@ -1926,15 +3323,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2350,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "dampening",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Phoenix_Feather",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Phoenix_Feather.png"
+  "verification": "verified",
+  "image": "T3_Phoenix_Feather.png",
+  "effect": "On Use: Fire 3 Pulses that Heal you and True Damage enemies within 3.2m.\n  • Heal = +75 Health +7.5% Missing Health\n  • True Damage = +3% Max Health from Items",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/phoenix-feather"
+  }
  },
  {
   "id": "breastplate-of-valor",
@@ -1979,15 +3397,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "plating",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Leviathan%27s_Hide",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Leviathan's_Hide.png"
+  "verification": "verified",
+  "image": "T3_Leviathan's_Hide.png",
+  "effect": "Damaged by God Attack: That God is -10% Strength & Attack Damage for 4s.\n\nAttack an Enemy God: +8 Max Health Permanently.\n\nDamaged by an Enemy God: -0.5s once per Ability Cast or Attack.",
+  "cooldown": 10,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/leviathans-hide"
+  }
  },
  {
   "id": "magis-cloak",
@@ -1995,15 +3434,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 35,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Magi%27s_Cloak",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Magi's_Cloak.png"
+  "verification": "verified",
+  "image": "T3_Magi's_Cloak.png",
+  "effect": "Every 90s: Gain a Hard Crowd Control protective bubble.\n  • When triggered, gain Crowd Control Immunity for 1.5s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/magis-cloak"
+  }
  },
  {
   "id": "shield-of-the-phoenix",
@@ -2011,15 +3466,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "plating",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 225,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shield_of_the_Phoenix",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Shield_of_the_Phoenix.png"
+  "verification": "verified",
+  "image": "T3_Shield_of_the_Phoenix.png",
+  "effect": "Ability Hit a God:\n  • +1.5% Health Heal\n  • +2% Mana Restore\n\nTriggers once per Ability, per god.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shield-of-the-phoenix"
+  }
  },
  {
   "id": "kinetic-cuirass",
@@ -2027,15 +3508,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "plating",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Kinetic_Cuirass",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_KineticCuirass.png"
+  "verification": "verified",
+  "image": "T3_KineticCuirass.png",
+  "effect": "Damaged by 4 Attacks from gods: Gain Kinetic. Stacks up to 2 times.\n\nKinetic makes your next Attack unleash a shockwave, even if it misses, dealing 40 (+4% of your Health) Physical Damage.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/kinetic-cuirass"
+  }
  },
  {
   "id": "midgardian-mail",
@@ -2043,15 +3550,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "plating",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Midgardian_Mail",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_MidgardianMail.png"
+  "verification": "verified",
+  "image": "T3_MidgardianMail.png",
+  "effect": "Hit by a basic attack: the enemy has their Attack Speed reduced by 10% for 3s. Stacks up to 4 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/midgardian-mail"
+  }
  },
  {
   "id": "stampede",
@@ -2059,15 +3587,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Stampede",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Stampede.png"
+  "verification": "verified",
+  "image": "T3_Stampede.png",
+  "effect": "On Use: You and allies within 6.4m gain:\n  • Slow Immunity\n  • +60% Movement Speed that decays to +20% over 4s",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/stampede"
+  }
  },
  {
   "id": "screeching-gargoyle",
@@ -2075,15 +3624,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Screeching_Gargoyle",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Screeching_Gargoyle.png"
+  "verification": "verified",
+  "image": "T3_Screeching_Gargoyle.png",
+  "effect": "On Use: Enemies in front of you:\n  • Silenced for 1s\n  • -10% Protections for 4s\n\nCooldown: 90s\n\nDuring Moonlight Phase:\n  • Hits enemies around you\n  • Silence lasts 1.5s\n  • -15% Protections",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/screeching-gargoyle"
+  }
  },
  {
   "id": "prophetic-cloak",
@@ -2091,15 +3656,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 22,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 22,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Prophetic_Cloak",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Prophetic_Cloak.png"
+  "verification": "verified",
+  "image": "T3_Prophetic_Cloak.png",
+  "effect": "Damage a God: +1 Protection Stack against the damage type they deal. Cooldown: 5s.\n\nAt +15 of each Protection Stack, item evolves:\n  • +10 Physical Protection and Magical Protection\n  • +6% Damage Mitigation (or +12% if total Protections › 300)",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/prophetic-cloak"
+  }
  },
  {
   "id": "contagion",
@@ -2107,15 +3693,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 425,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 6,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Contagion",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Contagion.png"
+  "verification": "verified",
+  "image": "T3_Contagion.png",
+  "effect": "Damaged by an Attack or Ability: Apply +1 Stack of Contagion (1 per hit)\n  • If an enemy Lifesteals 100 Health from you: Apply +4 Stacks\n  • Maximum 8 Stacks\n\nAttack or Hard Crowd Control an afflicted enemy:\n  • Deal Magical Damage = 0.7% Max Health per stack in a 4m radius\n  • Remove the Stacks",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/contagion"
+  }
  },
  {
   "id": "erosion",
@@ -2123,15 +3725,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Erosion",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Erosion.png"
+  "verification": "verified",
+  "image": "T3_Erosion.png",
+  "effect": "-30% Shields applied to enemy Gods within 11.2m.\n\nWhen this occurs: +10% of your Physical and Magical Protections for 6s.\n  • Can stack up to 2 times",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/erosion"
+  }
  },
  {
   "id": "berserkers-shield",
@@ -2139,15 +3762,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Berserker%27s_Shield",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Berserker's_Shield.png"
+  "verification": "verified",
+  "image": "T3_Berserker's_Shield.png",
+  "effect": "When falling below 60% Health: Become Berserk for 8s.\n\nWhile Berserk:\n  • +15 of Physical and Magical Protections\n  • +25% Attack Speed",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/berserkers-shield"
+  }
  },
  {
   "id": "gladiators-shield",
@@ -2256,15 +3905,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Umbral_Link",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Umbral_Link.png"
+  "verification": "verified",
+  "image": "T3_Umbral_Link.png",
+  "effect": "Above 50% Health: Split your Lifesteal Healing with allies within 11.2m.\n  • +10 Physical and Magical Protections for 8s per unique ally Healed",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/umbral-link"
+  }
  },
  {
   "id": "oni-hunters-garb",
@@ -2272,15 +3937,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 8,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Oni_Hunter%27s_Garb",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Oni_Hunter's_Garb.png"
+  "verification": "verified",
+  "image": "T3_Oni_Hunter's_Garb.png",
+  "effect": "For each enemy god within 8.8m: +4% Damage Mitigation\n  • Max 3 stacks",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/oni-hunters-garb"
+  }
  },
  {
   "id": "shoguns-ofuda",
@@ -2288,15 +3979,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "dampening",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shogun%27s_Ofuda",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Shogun's_Ofuda.png"
+  "verification": "verified",
+  "image": "T3_Shogun's_Ofuda.png",
+  "effect": "+20% Attack Speed for you and allies within 8.8m.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shoguns-ofuda"
+  }
  },
  {
   "id": "ancile",
@@ -2304,15 +4021,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Ancile",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Ancile.png"
+  "verification": "verified",
+  "image": "T3_Ancile.png",
+  "effect": "On Use: Your next Ability that damages a god Silences them for 1.5s",
+  "cooldown": 70,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/ancile"
+  }
  },
  {
   "id": "shroud-of-vengeance",
@@ -2320,15 +4053,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "tenacity",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shroud_of_Vengeance",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_ShroudofVengeance.png"
+  "verification": "verified",
+  "image": "T3_ShroudofVengeance.png",
+  "effect": "When Hard Crowd Controlled: Release a shockwave around yourself, dealing 50 (+40% of your Protections, up to 650) Physical Damage.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shroud-of-vengeance"
+  }
  },
  {
   "id": "stygian-anchor",
@@ -2336,15 +4090,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Stygian_Anchor",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_StygianAnchor.png"
+  "verification": "verified",
+  "image": "T3_StygianAnchor.png",
+  "effect": "On God Damage Dealt: Apply 40% Healing Reduction for 5s & Apply 1 Stack of Stygian Sludge for 3s. (Max 5) Stacks fall off one at a time.\n  • Triggers once per Ability, per god.\n\nPer Stack:\n  • -3% Attack Speed\n  • 5% of their Healing Echoed to you\n\nHealing Reduction does not stack with other similar effects.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/stygian-anchor"
+  }
  },
  {
   "id": "void-shield",
@@ -2352,15 +4122,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Void_Shield",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Void_Shield.png"
+  "verification": "verified",
+  "image": "T3_Void_Shield.png",
+  "effect": "Enemies Within 8.8m: -10% Physical Protection.\n\nRange Scaling Debuff:\n  • +50% at Close Range\n  • -50% at Maximum Range",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/void-shield"
+  }
  },
  {
   "id": "regrowth-striders",
@@ -2368,15 +4154,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 3,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Regrowth_Striders",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Regrowth_Striders.png"
+  "verification": "verified",
+  "image": "T3_Regrowth_Striders.png",
+  "effect": "Heal yourself with an Ability:\n  • +25% Movement Speed (decays to 0%) for 4s\n  • Cooldown: 10s\n\nGain any Movement Speed buff:\n  • +5% Health Heal over 10s",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/regrowth-striders"
+  }
  },
  {
   "id": "void-stone",
@@ -2384,15 +4191,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Void_Stone",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Void_Stone.png"
+  "verification": "verified",
+  "image": "T3_Void_Stone.png",
+  "effect": "Enemies Within 8.8m: -10% Magical Protection.\n\nRange Scaling Debuff:\n  • +50% at Close Range\n  • -50% at Maximum Range",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/void-stone"
+  }
  },
  {
   "id": "stone-of-binding",
@@ -2459,15 +4282,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 12,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Glorious_Pridwen",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Glorious_Pridwen.png"
+  "verification": "verified",
+  "image": "T3_Glorious_Pridwen.png",
+  "effect": "On Use:\n  • Explode (4.8m radius):\n     • Deal Magical Damage (40% of Protections)\n  • Gain a Shield (125% of Protections) for 5s.\n  • When the Shield expires or breaks: Explode again: Deal Magic Damage (70% of your Protections).",
+  "cooldown": 45,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/glorious-pridwen"
+  }
  },
  {
   "id": "hide-of-the-nemean-lion",
@@ -2475,15 +4319,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 350,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Hide_of_the_Nemean_Lion",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Hide_of_the_Nemean_Lion.png"
+  "verification": "verified",
+  "image": "T3_Hide_of_the_Nemean_Lion.png",
+  "effect": "On Use: Reflect:\n  • 40% of pre-mitigated Attack Damage\n  • 20% of pre-mitigated Ability Damage\n  • Damage is Reflected as Physical Damage\n\nBuff lasts 4s.",
+  "cooldown": 60,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/hide-of-the-nemean-lion"
+  }
  },
  {
   "id": "wyrmskin-hide",
@@ -2491,15 +4356,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "dampening",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Wyrmskin_Hide",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_WyrmskinHide.png"
+  "verification": "verified",
+  "image": "T3_WyrmskinHide.png",
+  "effect": "Hit a God (once every 8s): Gain 1 Dampening per level against them.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/wyrmskin-hide"
+  }
  },
  {
   "id": "ragnaroks-wake",
@@ -2507,15 +4398,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 55,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Ragnarok%27s_Wake",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Ragnarok's_Wake.png"
+  "verification": "verified",
+  "image": "T3_Ragnarok's_Wake.png",
+  "effect": "On Use: Buildup for 2s before flying for 2.5s to your target location as a meteor of Ragnarok. Can travel up to 30m.\n  • Enemies near where you land take Deal 600 Magical Damage and are knocked straight up.",
+  "cooldown": 140,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/ragnaroks-wake"
+  }
  },
  {
   "id": "freyas-tears",
@@ -2523,15 +4430,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Freya%27s_Tears",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Freya's_Tears.png"
+  "verification": "verified",
+  "image": "T3_Freya's_Tears.png",
+  "effect": "On 25% of your Health Lost:\n  • +15 Physical and Magical Protections for 5s\n  • Can stack up to 2 times",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/freyas-tears"
+  }
  },
  {
   "id": "mantle-of-discord",
@@ -2539,15 +4467,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "tenacity",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Mantle_Of_Discord",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Mantle_of_Discord.png"
+  "verification": "verified",
+  "image": "T3_Mantle_of_Discord.png",
+  "effect": "Damaged while below 40% Health:\n  • Stuns enemies within 3.2m for 1s\n  • +Crowd Control Immunity for 1s\n  • +15 Dampening for 6s",
+  "cooldown": 110,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/mantle-of-discord"
+  }
  },
  {
   "id": "heartwood-charm",
@@ -2555,15 +4504,41 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Heartwood_Charm",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Heartwood_Charm.png"
+  "verification": "verified",
+  "image": "T3_Heartwood_Charm.png",
+  "effect": "+10% Increased Healing and Shielding\n\nPassive: When you  heal with abilities, store 20% of that  healing.\n\nOn Use: Heal all allies within 6.4m for the amount of healing stored.\n  • Up to 350 healing can be stored this way.",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/heartwood-charm"
+  }
  },
  {
   "id": "doublet-of-binding",
@@ -2571,15 +4546,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "dampening",
+    "value": 5,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 400,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Doublet_of_Binding",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_DoubletofBinding.png"
+  "verification": "verified",
+  "image": "T3_DoubletofBinding.png",
+  "effect": "On Use: Gain Protective Link to a target.\n\nProtective Link redirects 20% of Damage they take, up to 600 Health. This Damage is mitigated by your Dampening.",
+  "cooldown": 45,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/doublet-of-binding"
+  }
  },
  {
   "id": "draconic-scale",
@@ -2587,15 +4583,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Draconic_Scale",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Draconic_Scale.png"
+  "verification": "verified",
+  "image": "T3_Draconic_Scale.png",
+  "effect": "Damaged by a God:\n  • Gain 4 Protections against that God's damage type\n  • Stacks last 1.5s (max 7)\n  • Stacks decay 1 at a time",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/draconic-scale"
+  }
  },
  {
   "id": "resolute-mantle",
@@ -2603,15 +4620,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 550,
+    "unit": ""
+   },
+   {
+    "stat": "tenacity",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Resolute_Mantle",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_ResoluteMantle.png"
+  "verification": "verified",
+  "image": "T3_ResoluteMantle.png",
+  "effect": "When Hard Crowd Controlled by an Ability:\n  • +25 Health Regen and +5 Tenacity for 4s\n  • This effect can stack\n\n  • When stacks fall off, gain 0.5 Health Regen and 1 Tenacity permanently\n  • Stacks up to 20 times",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/resolute-mantle"
+  }
  },
  {
   "id": "circes-hexstone",
@@ -2619,15 +4652,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 300,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 10,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Circe%27s_Hexstone",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Circe's_Hexstone.png"
+  "verification": "verified",
+  "image": "T3_Circe's_Hexstone.png",
+  "effect": "On Use:\n  • Become Polymorphed\n  • Dash Forward, dealing 50 Physical Damage\n  • +CC Immune\n  • +60 Physical and Magical Protection\n\nOn Enemy God Hit:\n  • Knock Up\n  • Bonus Damage equal to 12.5% of Current Health\n  • -60s Cooldown",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/circes-hexstone"
+  }
  },
  {
   "id": "xibalban-effigy",
@@ -2635,15 +4689,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 6,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Xibalban_Effigy",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Xibalban_Effigy.png"
+  "verification": "verified",
+  "image": "T3_Xibalban_Effigy.png",
+  "effect": "On Use: Take 50% Damage for 4s.\n • After: Take Physical Damage equal to mitigated Damage\n • Cannot drop below 5% Health\n\nCooldown: 90s\n\nDuring Moonlight Phase:\n • Only 50% of the mitigated Damage is dealt back",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/xibalban-effigy"
+  }
  },
  {
   "id": "radiant-bulwark",
@@ -2651,15 +4726,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "plating",
+    "value": 15,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Radiant_Bulwark",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_RadiantBulwark.png"
+  "verification": "verified",
+  "image": "T3_RadiantBulwark.png",
+  "effect": "On Use: Create a wall of light that protects allies behind you for 6s. Grants them all your Plating, Dampening, and half of your Protections from enemies on the other side and yourself 20% Damage Mitigation.\n\n  • You are Silenced, Disarmed, and cannot turn while channeling",
+  "cooldown": 100,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/radiant-bulwark"
+  }
  },
  {
   "id": "dwarven-plate",
@@ -2667,15 +4763,31 @@
   "category": "defensive",
   "tier": 3,
   "cost": 2800,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 35,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Dwarven_Plate",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Dwarven_Plate.png"
+  "verification": "verified",
+  "image": "T3_Dwarven_Plate.png",
+  "effect": "+35 bonus Physical Protections from items\n+15 bonus Magical Protections from items\n\nOn Use: Switch which Protection is increased more.",
+  "cooldown": 30,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/dwarven-plate"
+  }
  },
  {
   "id": "hussars-wings",
@@ -2683,15 +4795,36 @@
   "category": "defensive",
   "tier": 3,
   "cost": 3500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 35,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 500,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Hussar%27s_Wings",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Hussar's_Wings.png"
+  "verification": "verified",
+  "image": "T3_Hussar's_Wings.png",
+  "effect": "You are Immune to Slows.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/hussars-wings"
+  }
  },
  {
   "id": "rod-of-asclepius",
@@ -2768,15 +4901,41 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 150,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 3,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Scepter_of_Dominion",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Scepter_of_Dominion.png"
+  "verification": "verified",
+  "image": "T3_Scepter_of_Dominion.png",
+  "effect": "On Use: Create a zone that puts gods into Stasis.\n  • The Zone appears after 1s\n  • The Stasis lasts 2s\n  • Per enemy god in Stasis: +15 Intelligence for 8s",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/scepter-of-dominion"
+  }
  },
  {
   "id": "shield-splitter",
@@ -2784,15 +4943,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2400,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "physicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shield_Splitter",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Shield_Splitter.png"
+  "verification": "verified",
+  "image": "T3_Shield_Splitter.png",
+  "effect": "On Use: Fire a projectile 11.2m forward.\n  • +40 (+5 per Level) True Damage\n  • If an enemy is Shielded:\n    • -70% Shield\n    • You gain a Shield equal to the amount of Shield reduced",
+  "cooldown": 15,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shield-splitter"
+  }
  },
  {
   "id": "gem-of-isolation",
@@ -2800,15 +4980,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2450,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "tenacity",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Gem_of_Isolation",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Gem_of_Isolation.png"
+  "verification": "verified",
+  "image": "T3_Gem_of_Isolation.png",
+  "effect": "Damaging Ability Hit: 15% Slow.\n\nThe Slow lasts for 2s.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/gem-of-isolation"
+  }
  },
  {
   "id": "soul-locket",
@@ -2816,15 +5017,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2450,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "manaRegen",
+    "value": 5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Soul_Locket",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Soul_Locket.png"
+  "verification": "verified",
+  "image": "T3_Soul_Locket.png",
+  "effect": "+10% Increased Healing and Shielding\n\nAbility Buffed, Healed, or Shielded another Allied God: Gain a Soul stack (Max 25).\n  • Applies one stack per target per ability use.\n\nOn Use: Gain Spirit Walk for 2.5s, consuming your Soul stacks and granting you 10% Damage Reduction plus 2.4% for each stack consumed and +20% Movement Speed.\n  • Can pass through players and player-made walls",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/soul-locket"
+  }
  },
  {
   "id": "golden-blade",
@@ -2832,15 +5054,41 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2450,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "attackDamage",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "attackSpeed",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Golden_Blade",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Golden_Blade.png"
+  "verification": "verified",
+  "image": "T3_Golden_Blade.png",
+  "effect": "Attacks deal bonus Physical Damage.\n  • Damage = +10 + 20% of your Item Protections\n  • Damages all Enemies within 2.5m",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/golden-blade"
+  }
  },
  {
   "id": "brawlers-beat-stick",
@@ -2848,15 +5096,31 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 15,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Brawler%27s_Beat_Stick",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Brawler's_Beat_Stick.png"
+  "verification": "verified",
+  "image": "T3_Brawler's_Beat_Stick.png",
+  "effect": "Adaptive Stat: +35 Strength or +50 Intelligence (based on highest item stat).\n\nOn God Damage Dealt: Apply 40% Healing Reduction for 5s\n\nWhile in Combat: +2% Strength, +2% Intelligence, and +2% Protections every 1.5s. Stacks up to 5 times.\n\nWhile Out of Combat: -1 stack every 0.5s\n\nHealing Reduction does not stack with other similar effects. Combat lasts for 6s upon dealing or taking damage.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/brawlers-beat-stick"
+  }
  },
  {
   "id": "helm-of-radiance",
@@ -2864,15 +5128,31 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 65,
+    "unit": ""
+   },
+   {
+    "stat": "physicalProtection",
+    "value": 35,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Helm_of_Radiance",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Helm_of_Radiance.png"
+  "verification": "verified",
+  "image": "T3_Helm_of_Radiance.png",
+  "effect": "Take Physical Damage: +7 Physical Protection for 6s.\n\nStacks up to 4 times.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/helm-of-radiance"
+  }
  },
  {
   "id": "ethereal-staff",
@@ -2880,15 +5160,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   },
+   {
+    "stat": "tenacity",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Ethereal_Staff",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Ethereal_Staff.png"
+  "verification": "verified",
+  "image": "T3_Ethereal_Staff.png",
+  "effect": "Ability Hit a God: Steal 5% Max Health and Mana from a single target\n  • Triggers once per Ability\n  • Stacks last 60s\n  • Stacks decay 1 at a time",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/ethereal-staff"
+  }
  },
  {
   "id": "runeforged-hammer",
@@ -2896,15 +5197,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 350,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 3,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Runeforged_Hammer",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Runeforged_Hammer.png"
+  "verification": "verified",
+  "image": "T3_Runeforged_Hammer.png",
+  "effect": "Hard Crowd Control a God:\n  • Mark them with a Rune for 5s\n  • Attack to forge the Rune, dealing +50 (+65% of your Item Protections) as Magical Damage\n\nHard Crowd Control a God: -6s Item Cooldown.",
+  "cooldown": 30,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/runeforged-hammer"
+  }
  },
  {
   "id": "eye-of-the-storm",
@@ -2912,15 +5234,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 50,
+    "unit": ""
+   },
+   {
+    "stat": "penetration",
+    "value": 10,
+    "unit": ""
+   },
+   {
+    "stat": "echo",
+    "value": 30,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Eye_of_the_Storm",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Eye_of_the_Storm.png"
+  "verification": "verified",
+  "image": "T3_Eye_of_the_Storm.png",
+  "effect": "Each time you Echo: Gain +1 Stack\n\nAt 10 Stacks Next time you Echo:\n  • Open a storm within 4.8m, dealing Physical Damage every .5s for 3s.\n  • Damage = 10 + 15% of your Strength\n  • Storm will only spawn when hitting a God or Jungle Boss",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/eye-of-the-storm"
+  }
  },
  {
   "id": "eye-of-erebus",
@@ -2928,15 +5271,31 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2600,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "maxHealth",
+    "value": 350,
+    "unit": ""
+   },
+   {
+    "stat": "cooldownRate",
+    "value": 15,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Eye_of_Erebus",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Eye_of_Erebus.png"
+  "verification": "verified",
+  "image": "T3_Eye_of_Erebus.png",
+  "effect": "Adaptive Stat: +35 Strength or +50 Intelligence (based on highest item stat).\n\nOn Use: Spawn a Watchful Eye that lasts 40s\n • Enemy enters range: Fires a seeking projectile:\n     • Magical Damage equal to 15% of Enemy Max Health\n     • Reveal and +25% Slow for 2.5s\n\nCooldown: 40s\n\nDuring Moonlight Phase:\n • Each time you deal damage to a god: -2s Cooldown of this item (Once per target, per Attack or Ability).",
+  "cooldown": 40,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/eye-of-erebus"
+  }
  },
  {
   "id": "sanguine-lash",
@@ -2944,15 +5303,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2650,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 30,
+    "unit": ""
+   },
+   {
+    "stat": "strength",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "lifesteal",
+    "value": 5,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sanguine_Lash",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Sanguine_Lash.png"
+  "verification": "verified",
+  "image": "T3_Sanguine_Lash.png",
+  "effect": "Enemy gods Within 4m: -0.75% Health (max 200) as Physical Damage per 1s.\n  • +.66% for every 10% Lifesteal\n\nOn Use:\n  • Now damages every 0.33s for 4s.\n  •",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sanguine-lash"
+  }
  },
  {
   "id": "tritons-conch",
@@ -2960,15 +5340,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "strength",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "intelligence",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 250,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Triton%27s_Conch",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Triton's_Conch.png"
+  "verification": "verified",
+  "image": "T3_Triton's_Conch.png",
+  "effect": "You and allies within 8.8m:\n  • +5 (+0.5 per Level) Strength\n  • +5 (+1 per Level) Intelligence",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/tritons-conch"
+  }
  },
  {
   "id": "helm-of-darkness",
@@ -2976,15 +5377,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2700,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 45,
+    "unit": ""
+   },
+   {
+    "stat": "physicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 25,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Helm_of_Darkness",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Helm_of_Darkness.png"
+  "verification": "verified",
+  "image": "T3_Helm_of_Darkness.png",
+  "effect": "On Use: Become Stealthed and pass through players and walls for 7s.\n\nCannot use while Casting.\n\nCooldown: 90s\n\nDuring Moonlight Phase:\n • While Stealthed: +15% Movement Speed\n • Pass through an enemy god:\n     • Physical Damage equal to 15% of your Max Health",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/helm-of-darkness"
+  }
  },
  {
   "id": "shifters-shield",
@@ -2992,15 +5414,41 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 25,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 200,
+    "unit": ""
+   },
+   {
+    "stat": "healthRegen",
+    "value": 4,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shifter%27s_Shield",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Shifter's_Shield.png"
+  "verification": "verified",
+  "image": "T3_Shifter's_Shield.png",
+  "effect": "Over 75% Health: +30 Strength or +40 Intelligence (whichever is higher).\n\nUnder 75% Health: +20 Physical and Magical Protection.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shifters-shield"
+  }
  },
  {
   "id": "sphere-of-negation",
@@ -3008,15 +5456,31 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 2750,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 50,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sphere_of_Negation",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Sphere_of_Negation.png"
+  "verification": "verified",
+  "image": "T3_Sphere_of_Negation.png",
+  "effect": "Passive: Gain +2% Max Health Magical Shield every 3s, up to a maximum of +14% Max Health.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sphere-of-negation"
+  }
  },
  {
   "id": "wish-granting-pearl",
@@ -3024,15 +5488,36 @@
   "category": "hybrid",
   "tier": 3,
   "cost": 3550,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "intelligence",
+    "value": 120,
+    "unit": ""
+   },
+   {
+    "stat": "maxHealth",
+    "value": 425,
+    "unit": ""
+   },
+   {
+    "stat": "maxMana",
+    "value": 200,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Wish-Granting_Pearl",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Name and cost taken from the wiki item list; stats and effects not collected yet.",
-  "image": "T3_Wish-Granting_Pearl.png"
+  "verification": "verified",
+  "image": "T3_Wish-Granting_Pearl.png",
+  "effect": null,
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/wish-granting-pearl"
+  }
  },
  {
   "id": "purification-beads",
@@ -3073,15 +5558,20 @@
   "category": "relic",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Agility_Relic",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Base relics are chosen for free at match start; upgraded relics cost gold in the shop.",
-  "image": "Relic_Agility_Relic.png"
+  "verification": "verified",
+  "image": "Relic_Agility_Relic.png",
+  "effect": "On Use: Dash in the direction you are currently moving\n\nRanged Gods: +40% Attack projectile speed\n\nMelee Gods: -15% Attack movement penalty",
+  "cooldown": 20,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/agility-relic"
+  }
  },
  {
   "id": "aegis-of-acceleration",
@@ -3140,15 +5630,31 @@
   "category": "relic",
   "tier": null,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "magicalProtection",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "stat": "physicalProtection",
+    "value": 20,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Shell_of_Rebuke",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Shell_of_Rebuke.png"
+  "verification": "verified",
+  "image": "T3_Shell_of_Rebuke.png",
+  "effect": "+7.5% of all Stats from Items.\n\nOn Use: Create a field of rebuke for allies that mitigates 25% Damage, up to 300 (+40 Per Level).\n\nUpon Entering Field:\n  • +100 (+10 per Level) Shield for 3s. While it holds gain player and player-made wall passthrough.",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/shell-of-rebuke"
+  }
  },
  {
   "id": "sundering-echo",
@@ -3156,15 +5662,20 @@
   "category": "relic",
   "tier": null,
   "cost": 2500,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Sundering_Echo",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Sundering_Echo.png"
+  "verification": "verified",
+  "image": "T3_Sundering_Echo.png",
+  "effect": "Adaptive Stat: +20 Strength or +35 Intelligence (based on highest item stat).\n\n+7.5% of all Stats from Items.\n\nOn Use:\n  • Bleed enemies, dealing 25 (+4 per Level) True Damage 4 times over 4s. Jungle Monsters and Bosses take 50 (+8 per Level) instead.\n  • Apply 40% Healing Reduction for 5s\n  • Enemies who die while bleeding explode, applying the bleed to nearby enemies.\n\n -30s Cooldown if only used on Jungle Monsters/Bosses.",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/sundering-echo"
+  }
  },
  {
   "id": "talisman-of-purification",
@@ -3172,15 +5683,26 @@
   "category": "relic",
   "tier": null,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "cooldownRate",
+    "value": 20,
+    "unit": "%"
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Talisman_of_Purification",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Talisman_of_Purification.png"
+  "verification": "verified",
+  "image": "T3_Talisman_of_Purification.png",
+  "effect": "+7.5% of all Stats from Items.\n\nOn Use: You and Allies within 6.4m:\n • Are Cleansed of all Crowd Control\n • Gain Crowd Control Immunity for 1s",
+  "cooldown": 140,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/talisman-of-purification"
+  }
  },
  {
   "id": "agility-greaves",
@@ -3188,15 +5710,26 @@
   "category": "relic",
   "tier": null,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "movementSpeed",
+    "value": 5,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Agility_Greaves",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Agility_Greaves.png"
+  "verification": "verified",
+  "image": "T3_Agility_Greaves.png",
+  "effect": "+7.5% of all Stats from Items.\n\nOn Use: Dash in the direction you are currently moving\n\nRanged Gods: +40% Attack projectile speed. +80% for 3s after using this active.\n\nMelee Gods: -15% Attack movement penalty. -30% for 3s after using this active.",
+  "cooldown": 20,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/agility-greaves"
+  }
  },
  {
   "id": "time-lock-aegis",
@@ -3204,15 +5737,31 @@
   "category": "relic",
   "tier": null,
   "cost": 2500,
-  "stats": null,
+  "stats": [
+   {
+    "stat": "physicalProtection",
+    "value": 15,
+    "unit": ""
+   },
+   {
+    "stat": "magicalProtection",
+    "value": 15,
+    "unit": ""
+   }
+  ],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Time-lock_Aegis",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Time-lock_Aegis.png"
+  "verification": "verified",
+  "image": "T3_Time-lock_Aegis.png",
+  "effect": "+6% of all Stats from Items.\n\nOn Use: Become time-locked, unable to move and act. You are  Immune (to damage and healing) for 2.25s.\n  • While Time-Locked, rapidly restore 15s worth of Regen and 7.5s of Cooldowns.\n  • Reactivate to exit early.",
+  "cooldown": 140,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/time-lock-aegis"
+  }
  },
  {
   "id": "blinking-abyss",
@@ -3220,15 +5769,20 @@
   "category": "relic",
   "tier": null,
   "cost": 2600,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Blinking_Abyss",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Upgraded relic bought in the shop.",
-  "image": "T3_Blinking_Abyss.png"
+  "verification": "verified",
+  "image": "T3_Blinking_Abyss.png",
+  "effect": "Adaptive Stat: +20 Strength or +35 Intelligence (based on highest item stat).\n\n+5% of all Stats from Items.\n\nOn Use: Teleport up to 5.6m. Can be used in combat, but not while firing an ability.\n\n1s after Teleport: Deal 25 (+10% Strength & Intelligence) Magical Damage in a 3.2m radius. If this damages a god, reduce cooldown by -65s.",
+  "cooldown": 200,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/blinking-abyss"
+  }
  },
  {
   "id": "meditation",
@@ -3236,15 +5790,20 @@
   "category": "curio",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Meditation",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Curio listed on the wiki item page; effect not collected yet.",
-  "image": "Curio_Meditation.png"
+  "verification": "verified",
+  "image": "Curio_Meditation.png",
+  "effect": "On Use: Restore 40 + 12% missing Health and Mana over 6s for all nearby allies\n\nCancelled upon taking damage greater than 4% of Max Health",
+  "cooldown": 150,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/meditation"
+  }
  },
  {
   "id": "heimdallrs-sight",
@@ -3252,15 +5811,20 @@
   "category": "curio",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Heimdallr%27s_Sight",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Curio listed on the wiki item page; effect not collected yet.",
-  "image": "Curio_Heimdallr's_Sight.png"
+  "verification": "verified",
+  "image": "Curio_Heimdallr's_Sight.png",
+  "effect": "On Use: Pulse a reveal area 4 times over 4s\n  • Reveals enemies within 8.8m\n  • Reveals Stealthed enemies and Wards",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/heimdallrs-sight"
+  }
  },
  {
   "id": "gjallarflare",
@@ -3268,15 +5832,20 @@
   "category": "curio",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Gjallarflare",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Curio listed on the wiki item page; effect not collected yet.",
-  "image": "Curio_Gjallarflare.png"
+  "verification": "verified",
+  "image": "Curio_Gjallarflare.png",
+  "effect": "On Use: Fire a traveling flare\n  • Reveals enemies within 8.8m\n  • Travels for 5s up to 44m\n\nOn Refire/Expire: Detonate Flare\n  • Reveals enemies within 13.2m for 6s",
+  "cooldown": 120,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/gjallarflare"
+  }
  },
  {
   "id": "bifrost-shard",
@@ -3284,15 +5853,20 @@
   "category": "curio",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Bifrost_Shard",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Curio listed on the wiki item page; effect not collected yet.",
-  "image": "Curio_Bifrost_Shard.png"
+  "verification": "verified",
+  "image": "Curio_Bifrost_Shard.png",
+  "effect": "On Use: Place a Ward.\n  • Reveals enemies within 7.2m\n  • Lasts 90s or until destroyed\n\nCooldown: 90s\n\n(Max 2 Wards can be Placed)",
+  "cooldown": 90,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/bifrost-shard"
+  }
  },
  {
   "id": "battle-cry",
@@ -3300,15 +5874,20 @@
   "category": "curio",
   "tier": null,
   "cost": 0,
-  "stats": null,
+  "stats": [],
   "passive": null,
   "active": null,
   "sourceUrl": "https://wiki.smite2.com/w/Battle_Cry",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "patch": "OB50",
-  "verification": "partial",
-  "notes": "Curio listed on the wiki item page; effect not collected yet.",
-  "image": "Curio_Battle_Cry.png"
+  "verification": "verified",
+  "image": "Curio_Battle_Cry.png",
+  "effect": "On God Kill or Death: Gain 1 Stack (Max 5)\n\nOn Use: Consume all Stacks\n  •  Per Stack: +3% of all Stats from Items & +3% Movement Speed\n\nBuff lasts 6s. Stacks fall off one at a time.",
+  "cooldown": null,
+  "statsSource": {
+   "name": "smitebrain",
+   "url": "https://smitebrain.com/items/battle-cry"
+  }
  },
  {
   "id": "health-potion",

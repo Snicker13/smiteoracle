@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { GodPortrait } from '../components/GodPortrait';
+import { TrendBadge } from '../components/Trend';
 import { RoleIcon } from '../components/RoleIcon';
 import { EditorialChip, PageHeader, TierBadge } from '../components/ui';
 import { useData } from '../data/DataContext';
@@ -121,18 +122,23 @@ function RankedTiers({ role, played }: { role: RoleId; played: ReturnType<typeof
                 <span className="label">{TIER_LABEL[t]}</span>
               </div>
               {rows.length ? (
-                <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-2 sm:gap-2 xl:grid-cols-3">
                   {rows.map((e) => {
                     const g = ds.god(e.godId);
                     if (!g) return null;
+                    const trend = played.data.gods[e.godId]?.roles[role]?.trend;
                     return (
                       <li key={e.godId}>
-                        <Link to={godUrl(e.godId, { role, tab: 'builds' })} className="panel flex items-center gap-3 p-3 hover:border-rim-strong">
+                        <Link to={godUrl(e.godId, { role, tab: 'builds' })} className="panel flex h-full flex-col items-center gap-1 px-1.5 py-2 text-center hover:border-rim-strong sm:flex-row sm:gap-3 sm:p-3 sm:text-left">
                           <GodPortrait god={g} size={44} />
-                          <span className="min-w-0">
-                            <span className="block font-display text-lg leading-tight">{g.name}</span>
-                            <span className="num block text-sm text-mist">{(e.winRate * 100).toFixed(1)}% win rate · {e.games.toLocaleString('en-US')} games</span>
-                            {e.niche && <span className="mt-0.5 inline-block font-cond text-sm text-gold-soft" title={`Only ${Math.round(e.share * 100)}% of this god's games are in this role: likely a few specialists. Capped at B.`}>Niche pick ({Math.round(e.share * 100)}% of games)</span>}
+                          <span className="w-full min-w-0">
+                            <span className="block truncate font-display text-[0.85rem] leading-tight sm:text-lg">{g.name}</span>
+                            <span className="num flex flex-wrap items-center justify-center gap-x-1.5 text-sm text-mist sm:justify-start">
+                              <span>{(e.winRate * 100).toFixed(1)}%<span className="hidden sm:inline"> win rate</span></span>
+                              <span className="hidden sm:inline">· {e.games.toLocaleString('en-US')} games</span>
+                              <TrendBadge trend={trend} />
+                            </span>
+                            {e.niche && <span className="mt-0.5 inline-block font-cond text-sm text-gold-soft" title={`Only ${Math.round(e.share * 100)}% of this god's games are in this role: likely a few specialists. Capped at B.`}>Niche<span className="hidden sm:inline"> pick ({Math.round(e.share * 100)}% of games)</span></span>}
                           </span>
                         </Link>
                       </li>

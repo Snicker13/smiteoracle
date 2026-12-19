@@ -1,8 +1,9 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useData } from '../data/DataContext';
 import { ErrorBoundary } from './ErrorBoundary';
+import { GodSearch } from './GodSearch';
 
 export const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -24,10 +25,12 @@ function Wordmark() {
 
 export function Layout() {
   const [open, setOpen] = useState(false);
+  const [searchFirst, setSearchFirst] = useState(false);
   const loc = useLocation();
   const { dataset } = useData();
   useEffect(() => {
     setOpen(false);
+    setSearchFirst(false);
     // Newer browsers return a Promise from scrollTo, so never return its result from the effect.
     window.scrollTo(0, 0);
   }, [loc.pathname]);
@@ -50,20 +53,30 @@ export function Layout() {
               ))}
             </ul>
           </nav>
+          <div className="ml-auto hidden w-56 sm:block lg:w-64"><GodSearch /></div>
           <span className="hidden border border-gold-dim px-2 py-0.5 font-cond text-sm text-gold-soft xl:inline" style={{ clipPath: 'polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)' }}>Patch {dataset.meta.currentPatch}</span>
           <button
             type="button"
-            className="rounded p-2 text-mist sm:hidden"
+            className="ml-auto rounded p-2 text-mist sm:hidden"
+            aria-label="Find a god"
+            onClick={() => { setSearchFirst(true); setOpen(true); }}
+          >
+            <Search size={21} />
+          </button>
+          <button
+            type="button"
+            className="-ml-2 rounded p-2 text-mist sm:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => { setSearchFirst(false); setOpen((o) => !o); }}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
         {open && (
           <nav id="mobile-nav" aria-label="Main" className="border-t border-rim bg-deep sm:hidden">
+            <div className="px-4 pt-3"><GodSearch autoFocus={searchFirst} onDone={() => setOpen(false)} /></div>
             <ul className="mx-auto grid max-w-7xl grid-cols-3 gap-1 px-4 py-3">
               {NAV.map((n) => (
                 <li key={n.to}><NavLink to={n.to} end={n.end} className={linkClass}>{n.label}</NavLink></li>

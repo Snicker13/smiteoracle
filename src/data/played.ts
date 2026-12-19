@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { PlayedData, PlayedGod } from '../types/played';
+import type { ItemUsage, PlayedData, PlayedGod } from '../types/played';
 
 /**
  * Ranked stats are split at build time (scripts/split-played.ts): a small index with every god's role
@@ -26,6 +26,25 @@ export function loadPlayedGod(godId: string): Promise<PlayedGod | null> {
   if (override !== undefined) return override ? Promise.resolve(override.gods[godId] ?? null) : Promise.reject(new Error('no played data'));
   if (!godCache.has(godId)) godCache.set(godId, getJson<PlayedGod>(`${base}${godId}.json`).catch(() => null));
   return godCache.get(godId)!;
+}
+
+let usageCache: Promise<ItemUsage> | null = null;
+/** For item pages: which gods and roles buy each item (precomputed at build time). */
+export function loadItemUsage(): Promise<ItemUsage> {
+  if (override !== undefined) return Promise.reject(new Error('no item usage in tests'));
+  usageCache ??= getJson<ItemUsage>(`${base}item-usage.json`);
+  return usageCache;
+}
+
+export type ItemUsageState = { status: 'loading' } | { status: 'ready'; usage: ItemUsage } | { status: 'error' };
+export function useItemUsage(): ItemUsageState {
+  const [state, setState] = useState<ItemUsageState>({ status: 'loading' });
+  useEffect(() => {
+    let alive = true;
+    loadItemUsage().then((usage) => alive && setState({ status: 'ready', usage }), () => alive && setState({ status: 'error' }));
+    return () => { alive = false; };
+  }, []);
+  return state;
 }
 
 /** Tests can inject data (or null for "unavailable") instead of loading files. */

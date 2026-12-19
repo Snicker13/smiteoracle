@@ -67,8 +67,15 @@ export interface PlayedPath {
   slots: PlayedSlot[];
 }
 
+/** Ranked results of the last 7 days against the 7 days before. */
+export interface PlayedTrend {
+  recent: { games: number; winRate: number };
+  previous: { games: number; winRate: number };
+}
+
 export interface PlayedRole extends PlayedRate {
   share: number; // share of this god's games played in this role
+  trend?: PlayedTrend;
   aspects: PlayedAspect[];
   starters: PlayedItem[];
   relics: PlayedItem[];
@@ -82,6 +89,7 @@ export interface PlayedRole extends PlayedRate {
 
 export interface PlayedGod extends PlayedRate {
   pickRate: number;
+  trend?: PlayedTrend;
   roles: Partial<Record<RoleId, PlayedRole>>;
 }
 
@@ -99,6 +107,7 @@ export interface PlayedSource {
   fetchedAt: string;
   sample: { matches: number; games: number; winRate: number };
   buildRanks?: string[];
+  trendWindow?: { recent: string; previous: string; fetchedAt: string };
 }
 
 export interface PlayedData {
@@ -107,3 +116,14 @@ export interface PlayedData {
   /** Per item, all gods and roles: games it was in, win rate, share of games (useRate). */
   items?: Record<string, PlayedRate & { useRate: number }>;
 }
+
+/** Which gods buy an item, per role (from each god's most-bought items in ranked games). */
+export interface ItemUsageRow {
+  godId: string;
+  role: RoleId;
+  kind: 'core' | 'starter' | 'relic';
+  games: number;
+  winRate: number;
+  useRate: number;
+}
+export type ItemUsage = Record<string, ItemUsageRow[]>;

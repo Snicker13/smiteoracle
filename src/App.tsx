@@ -12,6 +12,7 @@ const CounterPicksPage = lazy(() => import('./pages/CounterPicksPage'));
 const ComparePage = lazy(() => import('./pages/ComparePage'));
 const TeamBuilderPage = lazy(() => import('./pages/TeamBuilderPage'));
 const ItemsPage = lazy(() => import('./pages/ItemsPage'));
+const ItemDetailPage = lazy(() => import('./pages/ItemDetailPage'));
 const PatchNotesPage = lazy(() => import('./pages/PatchNotesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 
@@ -28,6 +29,7 @@ export function App() {
           <Route path="compare" element={<ComparePage />} />
           <Route path="team-builder" element={<TeamBuilderPage />} />
           <Route path="items" element={<ItemsPage />} />
+          <Route path="items/:itemId" element={<ItemDetailPage />} />
           <Route path="patch-notes" element={<PatchNotesPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />

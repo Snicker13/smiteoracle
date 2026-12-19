@@ -69,7 +69,7 @@ describe('god detail page', () => {
   });
 
   it('shows insufficient data for gods without a reviewed guide and never shows percentages', () => {
-    const { container } = renderAt('/gods/agni', withUnratedGod('agni'));
+    const { container } = renderAt('/gods/agni?tab=overview', withUnratedGod('agni'));
     expect(screen.getAllByRole('button', { name: /Insufficient data/ })).toHaveLength(5);
     expect(screen.getByText(/No editorial assessment exists/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /SmiteSource/ })).toHaveAttribute('href', 'https://smitesource.com/god/agni');
@@ -339,8 +339,26 @@ describe('played builds (smitebrain)', () => {
   });
 
   it('shows the ranked win rate on the overview instead of "insufficient data"', async () => {
-    renderAt('/gods/yemoja?aspect=none&role=support');
+    renderAt('/gods/yemoja?aspect=none&role=support&tab=overview');
     expect(await screen.findByText(/win rate as Support over/)).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'smitebrain' }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('god page layout', () => {
+  it('opens on the Builds tab by default', () => {
+    renderAt('/gods/thor?role=jungle');
+    expect(screen.getByRole('tab', { name: 'Builds' })).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
+describe('quick search', () => {
+  it('finds a god from the top bar and opens the god page', async () => {
+    const user = userEvent.setup();
+    renderAt('/tier-lists');
+    const box = screen.getAllByRole('combobox', { name: 'Find a god' })[0];
+    await user.type(box, 'thor');
+    await user.click(await screen.findByRole('option', { name: /Thor/ }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Thor' })).toBeInTheDocument();
   });
 });
