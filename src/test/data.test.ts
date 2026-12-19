@@ -223,3 +223,14 @@ describe('ranked tier list', () => {
     expect(unranked).toEqual(['tiny']);
   });
 });
+
+describe('starting purchase', () => {
+  it('gives a jungler the first part plus potions, and a magical god a Mana Potion', async () => {
+    const { startPurchase } = await import('../components/PlayedPanels');
+    expect(startPurchase({ starterCost: 600, magical: true, roleId: 'jungle', partId: 'gem', partCost: 450 })).toEqual({ items: ['gem', 'health-potion', 'health-potion', 'mana-potion'], usePart: true });
+    expect(startPurchase({ starterCost: 650, magical: false, roleId: 'carry', partId: 'bow', partCost: 300 }).items).toEqual(['bow', 'health-potion', 'health-potion', 'multi-potion']);
+    expect(startPurchase({ starterCost: 600, magical: false, roleId: 'support', partId: 'shield', partCost: 300 }).items).toEqual(['health-chalice', 'multi-potion', 'multi-potion']);
+    // part too expensive to leave room for potions: Chalice instead
+    expect(startPurchase({ starterCost: 650, magical: false, roleId: 'mid', partId: 'sabre', partCost: 550 }).usePart).toBe(false);
+  });
+});
