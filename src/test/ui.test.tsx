@@ -371,3 +371,15 @@ describe('history on the god page', () => {
     await waitFor(() => expect(currentLocation).toBe('/'));
   });
 });
+
+describe('random god picker', () => {
+  it('rolls a god that is played in the chosen role and links to its build', async () => {
+    const user = userEvent.setup();
+    renderAt('/', editorialDataset());
+    const panel = screen.getByRole('region', { name: 'Random god' });
+    await user.click(within(panel).getByRole('button', { name: 'Support' }));
+    const open = await within(panel).findByRole('link', { name: 'Open build' }, { timeout: 2000 });
+    expect(open.getAttribute('href')).toContain('role=support');
+    expect(within(panel).getByText('Your Support pick')).toBeInTheDocument();
+  });
+});
