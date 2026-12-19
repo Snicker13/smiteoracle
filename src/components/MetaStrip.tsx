@@ -10,7 +10,7 @@ import type { God, RoleId } from '../types/data';
 import { GodPortrait } from './GodPortrait';
 import { SmitebrainCredit } from './PlayedPanels';
 import { RoleIcon } from './RoleIcon';
-import { tierTextClass } from './ui';
+import { TierBlock } from './ui';
 
 const ROLES: { id: RoleId; name: string }[] = [
   { id: 'solo', name: 'Solo' }, { id: 'jungle', name: 'Jungle' }, { id: 'mid', name: 'Mid' }, { id: 'carry', name: 'Carry' }, { id: 'support', name: 'Support' },
@@ -53,19 +53,18 @@ export function MetaStrip() {
               <div className="god-tile-frame">
                 {god ? <Art god={god} /> : <div className="h-full animate-pulse bg-slate" />}
                 <div className="god-tile-shade" aria-hidden="true" />
-                <div className="absolute inset-x-0 top-0 flex items-center gap-1.5 px-3 py-2" style={{ background: 'linear-gradient(90deg, color-mix(in srgb, var(--role) 32%, transparent), transparent)' }}>
-                  <RoleIcon role={r.id} size={17} style={{ color: 'var(--role)' }} />
-                  <span className="font-cond text-[1.05rem] font-semibold text-parchment">{r.name}</span>
+                {god && <Link to={godUrl(god.id, { role: r.id, tab: 'builds' })} aria-label={`${god.name}, best ${r.name}`} className="absolute inset-0 z-[5]" />}
+                <div className="absolute inset-x-0 top-0 flex items-center gap-2 px-3 py-2 text-abyss shadow-[0_2px_10px_rgb(0_0_0/0.5)]" style={{ background: 'var(--role)' }}>
+                  <RoleIcon role={r.id} size={18} strokeWidth={2.4} />
+                  <span className="font-cond text-[1.15rem] font-bold">{r.name}</span>
                 </div>
                 {god && top && (
                   <div className="absolute inset-x-0 bottom-0 px-3 pb-3">
-                    <p className="flex items-baseline gap-2">
-                      <span className={`font-display text-3xl font-bold leading-none ${tierTextClass(top.tier)}`}>{top.tier}</span>
-                      <span className="num text-2xl leading-none text-parchment">{(top.winRate * 100).toFixed(1)}%</span>
+                    <p className="flex items-center gap-2.5">
+                      <TierBlock tier={top.tier} size="lg" />
+                      <span className="num text-[1.7rem] font-semibold leading-none text-parchment drop-shadow">{(top.winRate * 100).toFixed(1)}%<span className="ml-1 text-sm font-normal text-mist">win rate</span></span>
                     </p>
-                    <h3 className="mt-1.5 font-display text-xl font-bold leading-tight">
-                      <Link to={godUrl(god.id, { role: r.id, tab: 'builds' })} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{god.name}</Link>
-                    </h3>
+                    <h3 className="mt-2 font-display text-xl font-bold leading-tight">{god.name}</h3>
                     <p className="num text-sm text-mist">{top.games.toLocaleString('en-US')} games</p>
                     {next.length > 0 && (
                       <div className="relative z-10 mt-2 flex items-center gap-1.5">

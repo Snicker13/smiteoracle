@@ -29,6 +29,30 @@ export function TierBadge({ tier, size = 'md', showLabel = false }: { tier: Tier
   );
 }
 
+const TIER_SOLID: Record<Tier, string> = {
+  S: 'bg-tier-s text-abyss',
+  A: 'bg-tier-a text-abyss',
+  B: 'bg-tier-b text-abyss',
+  C: 'bg-tier-c text-abyss',
+  D: 'bg-tier-d text-abyss',
+  'not-recommended': 'bg-tier-nr text-parchment',
+  'insufficient-data': 'bg-slate text-mist',
+};
+
+/** Filled tier block for use on top of god art, where outlined badges get lost. */
+export function TierBlock({ tier, size = 'md' }: { tier: Tier; size?: 'md' | 'lg' }) {
+  const dims = size === 'lg' ? 'h-12 min-w-12 text-[1.9rem]' : 'h-7 min-w-7 text-[1.05rem]';
+  return (
+    <span
+      className={`inline-grid place-items-center rounded-[3px] px-1 font-display font-bold leading-none shadow-[0_2px_8px_rgb(0_0_0/0.6),inset_0_0_0_1px_rgb(255_255_255/0.25)] ${dims} ${TIER_SOLID[tier]}`}
+      title={TIER_LABEL[tier]}
+      aria-label={`Tier: ${TIER_LABEL[tier]}`}
+    >
+      {TIER_SHORT[tier]}
+    </span>
+  );
+}
+
 export function tierTextClass(t: Tier) {
   return TIER_CLASS[t].split(' ')[0];
 }

@@ -10,13 +10,12 @@ import { titleCase } from '../lib/format';
 import type { RoleMatch } from '../lib/roster';
 import { cardArtFile, ROLE_COLOR } from '../lib/roleStyle';
 import { godUrl } from '../lib/url';
-import type { God, RoleId, Tier } from '../types/data';
+import type { God, RoleId } from '../types/data';
 import { GodPortrait } from './GodPortrait';
 import { RoleIcon } from './RoleIcon';
-import { tierTextClass } from './ui';
+import { TierBlock } from './ui';
 
 const ROLES: RoleId[] = ['solo', 'jungle', 'mid', 'carry', 'support'];
-const SHORT: Partial<Record<Tier, string>> = { 'not-recommended': 'NR', 'insufficient-data': '?' };
 
 /** God tile in the style of the in-game god select: card art, role stripe, tier and ranked win rate. */
 export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | null; role?: RoleId | 'all' }) {
@@ -49,9 +48,14 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
         )}
         <div className="god-tile-shade" aria-hidden="true" />
 
-        <div className="absolute left-2 top-2 flex items-center gap-1 rounded-sm bg-abyss/80 py-0.5 pl-1.5 pr-2 backdrop-blur-sm" title={`${titleCase(shownRole)}${tier ? `, tier ${tier}` : ''}`}>
-          <RoleIcon role={shownRole} size={15} style={{ color: 'var(--role)' }} />
-          {tier && <span className={`font-display text-[0.95rem] font-bold leading-none ${tierTextClass(tier)}`}>{SHORT[tier] ?? tier}</span>}
+        <Link to={href} aria-label={god.name} className="absolute inset-0 z-[5] focus-visible:outline-none" />
+
+        <div className="absolute left-1.5 top-1.5 flex items-center gap-1" title={`${titleCase(shownRole)}${tier ? `, tier ${tier}` : ''}`}>
+          {tier && <TierBlock tier={tier} />}
+          <span className="flex h-7 items-center gap-1 rounded-[3px] px-1.5 font-cond text-[0.9rem] font-bold text-abyss shadow-[0_2px_8px_rgb(0_0_0/0.6)]" style={{ background: 'var(--role)' }}>
+            <RoleIcon role={shownRole} size={14} strokeWidth={2.4} />
+            <span className="max-[380px]:hidden">{titleCase(shownRole)}</span>
+          </span>
         </div>
 
         <button
@@ -65,9 +69,7 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
         </button>
 
         <div className="absolute inset-x-0 bottom-0 px-2.5 pb-2.5">
-          <h3 className="font-display text-[1.05rem] font-bold leading-tight text-parchment drop-shadow">
-            <Link to={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{god.name}</Link>
-          </h3>
+          <h3 className="font-display text-[1.05rem] font-bold leading-tight text-parchment drop-shadow">{god.name}</h3>
           <p className="mt-0.5 truncate font-cond text-[0.8rem] text-mist">{god.pantheon}, {god.attackRange} {god.damageType}</p>
           <p className="num mt-1 truncate text-[0.85rem] text-parchment">
             {ranked && ranked.games >= 50
