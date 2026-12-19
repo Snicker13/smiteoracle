@@ -5,9 +5,7 @@ import { useFavorites } from '../hooks/useStoredList';
 import type { God, RoleId } from '../types/data';
 import type { RoleMatch } from '../lib/roster';
 import { godUrl } from '../lib/url';
-import { titleCase } from '../lib/format';
 import { GodPortrait } from './GodPortrait';
-import { RoleIcon } from './RoleIcon';
 import { TierBadge } from './ui';
 
 export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | null; role?: RoleId | 'all' }) {
@@ -32,9 +30,6 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
           {god.pantheon}, {god.attackRange} {god.damageType}
         </p>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span className="inline-flex items-center gap-1 text-mist" title="Role listed on the SMITE 2 Wiki">
-            <RoleIcon role={god.wikiRole} size={14} /> {titleCase(god.wikiRole)}
-          </span>
           {match?.tier && <TierBadge tier={match.tier} size="sm" />}
           {aspectName && <span className="font-cond text-ichor">with {aspectName}</span>}
           {match?.via === 'wiki' && !match.tier && <span className="font-cond text-fog">wiki role, not rated</span>}
