@@ -9,9 +9,11 @@ export interface RankedEntry {
   winRate: number;
   games: number;
   share: number; // share of this god's games in the role
+  niche: boolean; // under NICHE_SHARE of the god's games: likely a few specialists, capped at B
 }
 
-export const MIN_ROLE_GAMES = 50; // fewer ranked games in a role: not ranked
+export const MIN_ROLE_GAMES = 50;
+export const NICHE_SHARE = 0.1; // a role under 10% of a god's games is a niche pick: at most B // fewer ranked games in a role: not ranked
 const PRIOR_GAMES = 100; // how strongly small samples are pulled toward the role average
 // Share of ranked gods per tier, top to bottom.
 const CUTS: [RankedTier, number][] = [['S', 0.1], ['A', 0.3], ['B', 0.6], ['C', 0.85], ['D', 1]];
@@ -35,8 +37,10 @@ export function rankRole(data: PlayedData, role: RoleId): { entries: RankedEntry
   const n = scored.length;
   const entries = scored.map((x, i) => {
     const pos = (i + 1) / n;
-    const tier = (CUTS.find(([, cut]) => pos <= cut + 1e-9) ?? CUTS[CUTS.length - 1])[0];
-    return { ...x, tier };
+    const raw = (CUTS.find(([, cut]) => pos <= cut + 1e-9) ?? CUTS[CUTS.length - 1])[0];
+    const niche = x.share < NICHE_SHARE;
+    const tier: RankedTier = niche && (raw === 'S' || raw === 'A') ? 'B' : raw;
+    return { ...x, tier, niche };
   });
   return { entries, roleAvg, unranked };
 }

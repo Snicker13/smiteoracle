@@ -43,6 +43,12 @@ export function MyBuildCard({ b }: { b: MyBuild }) {
         {b.relics.length > 0 && <div><h4 className="label mb-2">Relics</h4><Icons ids={b.relics} /></div>}
       </div>
       <div><h4 className="label mb-2">Build order</h4><Icons ids={b.items} numbered /></div>
+      {b.skillOrder && (
+        <div>
+          <h4 className="label mb-1">Skill order</h4>
+          <p className="num text-parchment">Levels 1–3: {b.skillOrder.firstLevels.join(' › ')}; then max {b.skillOrder.priority.join(' › ')}</p>
+        </div>
+      )}
       <p className="text-xs text-fog">Added {new Date(b.addedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
     </section>
   );

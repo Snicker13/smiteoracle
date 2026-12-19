@@ -37,10 +37,11 @@ const optName = (godId: string, aspectId: string) => (aspectId === 'none' ? 'No 
 
 const rankedTier = new Map<string, Tier>();
 const roleAvg = new Map<RoleId, number>();
+const niche = new Map<string, number>();
 for (const role of ROLES) {
   const r = rankRole(played, role);
   roleAvg.set(role, r.roleAvg);
-  for (const e of r.entries) rankedTier.set(`${e.godId}:${role}`, e.tier);
+  for (const e of r.entries) { rankedTier.set(`${e.godId}:${role}`, e.tier); if (e.niche) niche.set(`${e.godId}:${role}`, e.share); }
 }
 
 let toRanked = 0, toD = 0, restored = 0, minor = 0, unplayed = 0;
@@ -60,7 +61,8 @@ for (const v of viability) {
     const rt = rankedTier.get(`${v.godId}:${v.roleId}`);
     if (use >= MAIN && rt && mine) {
       v.tier = rt;
-      v.explanation = `Ranked: ${(mine.winRate * 100).toFixed(1)}% win rate over ${mine.games} games with this setup; ${pct(use)} of ${god}'s ${title(v.roleId)} games use it. ${orig.explanation}`;
+      const ns = niche.get(`${v.godId}:${v.roleId}`);
+      v.explanation = `Ranked: ${(mine.winRate * 100).toFixed(1)}% win rate over ${mine.games} games with this setup; ${pct(use)} of ${god}'s ${title(v.roleId)} games use it.${ns !== undefined ? ` Niche pick: only ${pct(ns)} of ${god}'s games are ${title(v.roleId)}, likely a few specialists, so it is capped at B.` : ''} ${orig.explanation}`;
       v.tierSource = 'ranked';
       changed = true; toRanked++;
     } else if (role.games >= MIN_ROLE && use < RARE && main && main.aspectId !== v.aspectId) {

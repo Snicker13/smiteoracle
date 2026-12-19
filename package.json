@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run validate && tsc -b && vite build",
+    "dev": "tsx scripts/split-played.ts && vite",
+    "build": "npm run validate && tsx scripts/split-played.ts && tsc -b && vite build",
     "build:preview-hash": "tsc -b && vite build --mode hash",
     "preview": "vite preview",
     "test": "vitest run",
@@ -14,7 +14,8 @@
     "check-sources": "tsx scripts/check-sources.ts",
     "sync-played": "tsx scripts/sync-smitebrain.ts && tsx scripts/apply-ranked-tiers.ts",
     "sync-images": "tsx scripts/sync-images.ts",
-    "lint:types": "tsc -b --noEmit"
+    "lint:types": "tsc -b --noEmit",
+    "split-played": "tsx scripts/split-played.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",

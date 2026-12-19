@@ -1,14 +1,18 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ConfigPicker, type PickerValue } from '../components/ConfigPicker';
 import { GodPortrait } from '../components/GodPortrait';
 import { ItemIcon } from '../components/ItemIcon';
-import { EditorialChip, InsufficientData, PageHeader, TierBadge } from '../components/ui';
+import { Chip, EditorialChip, InsufficientData, PageHeader, TierBadge } from '../components/ui';
+import { TopPlayedBuild } from '../components/PlayedPanels';
+import { WatchOutFor } from '../components/LiveMatchups';
+import { usePlayed } from '../data/played';
+import { fetchHeadToHead } from '../lib/matchupApi';
+import { useEffect, useState } from 'react';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { hardCcCount } from '../lib/analysis';
 import { buildTotals } from '../lib/buildMath';
-import { gold, titleCase } from '../lib/format';
-import { matchupsFor, sectionMatchups } from '../lib/matchups';
+import { gold, isViable, titleCase } from '../lib/format';
 import { decodeConfig, encodeConfig, godUrl } from '../lib/url';
 import type { Profile, RoleId } from '../types/data';
 import { NO_ASPECT } from '../types/data';
@@ -20,11 +24,13 @@ const KEYS: [keyof Profile, string][] = [
 
 function Side({ v }: { v: PickerValue }) {
   const ds = useData();
+  const played = usePlayed();
+  const navigate = useNavigate();
   const god = ds.god(v.godId);
   if (!god || !v.roleId) return <InsufficientData title="Choose a god and role" />;
   const via = ds.viability(god.id, v.aspectId, v.roleId);
-  const build = ds.builds(god.id, v.aspectId, v.roleId)[0];
-  const counters = sectionMatchups(matchupsFor(ds, god.id, v.aspectId, v.roleId)).counters;
+  const build = via && isViable(via.tier) ? ds.builds(god.id, v.aspectId, v.roleId)[0] : undefined;
+  const ranked = played.status === 'ready' ? played.data.gods[god.id]?.roles[v.roleId] : undefined;
   const asp = v.aspectId === NO_ASPECT ? 'No Aspect' : ds.aspect(god.id, v.aspectId)?.name;
   return (
     <div className="space-y-4">
@@ -38,23 +44,61 @@ function Side({ v }: { v: PickerValue }) {
       </div>
       <p className="text-[0.95rem] text-mist">{via?.explanation ?? 'No assessment for this configuration.'}</p>
       <div>
-        <p className="label mb-1">Recommended build</p>
-        {build ? (
+        <p className="label mb-1">Ranked, all aspects</p>
+        <p className="num text-parchment">
+          {played.status === 'loading' ? 'Loading…' : ranked ? `${(ranked.winRate * 100).toFixed(1)}% win rate over ${ranked.games.toLocaleString('en-US')} games (${Math.round(ranked.share * 100)}% of ${god.name}'s games)` : `Rarely played as ${titleCase(v.roleId)}`}
+        </p>
+      </div>
+      <div>
+        <TopPlayedBuild godId={god.id} roleId={v.roleId} onOpen={() => navigate(godUrl(god.id, { aspect: v.aspectId, role: v.roleId ?? undefined, tab: 'builds' }))} />
+        {!ranked && build ? (
           <>
             <div className="flex flex-wrap gap-1.5">{[build.starter, ...build.core].map((id) => { const it = ds.item(id); return it ? <ItemIcon key={id} item={it} size={34} /> : null; })}</div>
             <p className="num mt-1 text-sm text-fog">{build.name}, {gold(buildTotals(ds, build).totalCost)}</p>
           </>
-        ) : <p className="text-fog">No build.</p>}
+        ) : null}
       </div>
       <div>
         <p className="label mb-1">Hard crowd control in kit</p>
         <p className="num text-parchment">{hardCcCount(ds, god.id) ?? 'Kit not collected'}{v.aspectId !== NO_ASPECT && hardCcCount(ds, god.id) != null ? ' (base kit; the aspect may change this)' : ''}</p>
       </div>
       <div>
-        <p className="label mb-1">Counterplay: watch out for</p>
-        <p className="text-mist">{counters.length ? counters.map((m) => ds.god(m.opponentGodId)?.name).join(', ') : 'No recorded counters.'}</p>
+        <p className="label mb-1">Watch out for (ranked)</p>
+        <WatchOutFor godId={god.id} roleId={v.roleId} />
       </div>
     </div>
+  );
+}
+
+function HeadToHead({ a, b }: { a: { godId: string; roleId: RoleId }; b: { godId: string; roleId: RoleId } }) {
+  const ds = useData();
+  const ga = ds.god(a.godId);
+  const gb = ds.god(b.godId);
+  const [st, setSt] = useState<{ key: string; r: Awaited<ReturnType<typeof fetchHeadToHead>> | 'error' } | null>(null);
+  const key = `${a.godId}:${a.roleId}:${b.godId}`;
+  useEffect(() => {
+    if (!ga || !gb || ga.id === gb.id) return;
+    let alive = true;
+    fetchHeadToHead(ga.name, a.roleId, gb.name).then((r) => alive && setSt({ key, r }), () => alive && setSt({ key, r: 'error' }));
+    return () => { alive = false; };
+  }, [key, ga, gb, a.roleId]);
+  if (!ga || !gb || ga.id === gb.id) return null;
+  const cur = st?.key === key ? st.r : undefined;
+  return (
+    <section className="panel mt-6 p-5" aria-label="Head to head">
+      <h2 className="font-display text-2xl">Head to head</h2>
+      {cur === undefined && <p className="mt-2 text-fog">Loading ranked results…</p>}
+      {cur === 'error' && <p className="mt-2 text-mist">Ranked results could not be loaded right now.</p>}
+      {cur === null && <p className="mt-2 text-mist">{ga.name} ({titleCase(a.roleId)}) and {gb.name} have not met in recorded ranked games.</p>}
+      {cur && cur !== 'error' && (
+        <p className="num mt-2 text-lg text-parchment">
+          {ga.name} as {titleCase(a.roleId)} won <span className={cur.delta >= 0 ? 'text-good' : 'text-bad'}>{(cur.winRate * 100).toFixed(1)}%</span> of {cur.games} ranked games against {gb.name}
+          <span className="text-mist"> ({cur.delta >= 0 ? '+' : ''}{(cur.delta * 100).toFixed(1)} points vs {ga.name}&apos;s usual {(cur.baseline * 100).toFixed(1)}%).</span>
+          {cur.games < 30 && <span className="ml-2 align-middle"><Chip tone="warn">Small sample</Chip></span>}
+        </p>
+      )}
+      <p className="mt-2 text-xs text-fog">Ranked Conquest, Master and above, last 30 days, any role for {gb.name}. Stats by <a className="link" href="https://smitebrain.com" target="_blank" rel="noreferrer">smitebrain</a>.</p>
+    </section>
   );
 }
 
@@ -76,7 +120,7 @@ export default function ComparePage() {
 
   return (
     <>
-      <PageHeader title="Compare" intro="Choose two gods, each with its own aspect and role. Profile ratings are editorial judgements on a 1–5 scale, not measured values." />
+      <PageHeader title="Compare" intro="Choose two gods, each with its own aspect and role: ranked win rates, real builds and how they did against each other. The profile at the bottom is editorial." />
       <div className="grid gap-6 md:grid-cols-2">
         <section className="panel space-y-4 p-4" aria-label="First god">
           <ConfigPicker label="First god" requireRole value={a} onChange={(v) => set('a', v)} />
@@ -87,6 +131,7 @@ export default function ComparePage() {
           <Side v={b} />
         </section>
       </div>
+      <HeadToHead a={a} b={b} />
       <section className="panel mt-6 p-5" aria-labelledby="profile-compare">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="profile-compare" className="font-display text-2xl">Profile</h2>

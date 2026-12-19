@@ -251,7 +251,16 @@ async function main() {
   }
   console.log(`Starter builds: ${groups} groups.`);
 
-  const file = { source: { ...source, buildRanks: [...BUILD_RANKS], fetchedAt: new Date().toISOString() }, gods: out };
+  // Item stats across all gods and roles (Master+, 30 days).
+  const itemStats: Record<string, unknown> = {};
+  const itemResp = await get<{ data: (Raw & { item: string; slot?: string })[] }>(`/stats/items?rank=${RANK}&window=${WINDOW}&includeComponents=false`);
+  for (const it of itemResp.data) {
+    const slug = itemBySbId.get(it.item);
+    if (slug && items.has(slug)) itemStats[slug] = { ...stat(it), useRate: r4(it.useRate ?? 0) };
+  }
+  console.log(`Item stats: ${Object.keys(itemStats).length} items.`);
+
+  const file = { source: { ...source, buildRanks: [...BUILD_RANKS], fetchedAt: new Date().toISOString() }, gods: out, items: itemStats };
   writeFileSync(resolve(dataDir, 'played-builds.json'), JSON.stringify(file) + '\n');
   console.log(`Wrote played-builds.json for ${Object.keys(out).length} gods.`);
 }

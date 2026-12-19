@@ -15,6 +15,10 @@ export function validatePlayed(ds: Dataset, p: PlayedData): { errors: string[]; 
     for (const k of ['winRate', 'lo', 'hi'] as const) if (!(r[k] >= 0 && r[k] <= 1)) errors.push(`${label}: ${k} out of range`);
   };
   if (p.source?.name !== 'smitebrain' || !p.source.url) errors.push('played: source must name smitebrain with a link (attribution)');
+  for (const [id, it] of Object.entries(p.items ?? {})) {
+    if (!items.has(id)) errors.push(`played items: unknown item ${id}`);
+    rate(`played item ${id}`, it);
+  }
   for (const [godId, g] of Object.entries(p.gods)) {
     if (!gods.has(godId)) errors.push(`played: unknown god ${godId}`);
     rate(`played ${godId}`, g);

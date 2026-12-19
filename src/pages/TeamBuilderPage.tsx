@@ -10,6 +10,11 @@ import { aspectOptions } from '../lib/config';
 import { ROLE_ORDER } from '../lib/format';
 import { godUrl } from '../lib/url';
 import { NO_ASPECT } from '../types/data';
+import type { RoleId } from '../types/data';
+import { usePlayed } from '../data/played';
+import { SmitebrainCredit } from '../components/PlayedPanels';
+import { resolveConfig } from '../lib/config';
+import { titleCase } from '../lib/format';
 import { ProfileBars } from './GodDetailPage';
 
 export default function TeamBuilderPage() {
@@ -27,11 +32,17 @@ export default function TeamBuilderPage() {
     setParams(p, { replace: true });
   };
   const a = analyzeTeam(ds, slots);
+  const played = usePlayed();
+  const rankedOf = (godId: string | null, roleId: RoleId) => (godId && played.status === 'ready' ? played.data.gods[godId]?.roles[roleId] : undefined);
+  const picked = slots.filter((s) => s.godId).map((s) => ({ s, r: rankedOf(s.godId, s.roleId) }));
+  const withData = picked.filter((x) => x.r && x.r.games >= 50);
+  const avgWr = withData.length ? withData.reduce((t, x) => t + x.r!.winRate, 0) / withData.length : null;
+  const offRole = picked.filter((x) => !x.r || x.r.games < 50).map((x) => `${ds.god(x.s.godId!)!.name} (${titleCase(x.s.roleId)})`);
   const used = slots.map((s) => s.godId).filter(Boolean);
 
   return (
     <>
-      <PageHeader title="Team builder" intro="Fill each Conquest role. The analysis uses the editorial profiles of each god, aspect and role. The team is saved in the address, so you can share the link." />
+      <PageHeader title="Team builder" intro="Fill each Conquest role. You see each pick's ranked win rate in its role, plus an editorial profile of the team. The team is saved in the address, so you can share the link." />
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <ul className="space-y-3">
           {slots.map((s) => {
@@ -44,7 +55,7 @@ export default function TeamBuilderPage() {
                 {god ? <GodPortrait god={god} size={40} /> : <span className="grid h-10 w-10 place-items-center rounded-full border border-dashed border-rim text-fog">?</span>}
                 <label className="min-w-[9rem] flex-1">
                   <span className="sr-only">{role.name} god</span>
-                  <select value={s.godId ?? ''} onChange={(e) => setSlot(s.roleId, e.target.value || null, NO_ASPECT)} className="w-full rounded border border-rim bg-deep px-2 py-1.5">
+                  <select value={s.godId ?? ''} onChange={(e) => setSlot(s.roleId, e.target.value || null, e.target.value ? resolveConfig(ds, e.target.value, { role: s.roleId }).aspectId : NO_ASPECT)} className="w-full rounded border border-rim bg-deep px-2 py-1.5">
                     <option value="">Empty</option>
                     {ds.dataset.gods.filter((g) => !used.includes(g.id) || g.id === s.godId).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
                   </select>
@@ -56,6 +67,13 @@ export default function TeamBuilderPage() {
                   </select>
                 </label>
                 {god && <TierBadge tier={v?.tier ?? 'insufficient-data'} size="sm" />}
+                {god && (() => {
+                  const r = rankedOf(god.id, s.roleId);
+                  if (played.status !== 'ready') return null;
+                  return r && r.games >= 50
+                    ? <span className="num text-sm text-mist" title={`${r.games} ranked games as ${role.name}`}>{(r.winRate * 100).toFixed(1)}%</span>
+                    : <span className="font-cond text-sm text-gold-soft" title="Fewer than 50 ranked games in this role">Rarely played here</span>;
+                })()}
                 {god && <Link className="link font-cond text-sm" to={godUrl(god.id, { aspect: s.aspectId, role: s.roleId })}>Guide</Link>}
               </li>
             );
@@ -67,6 +85,15 @@ export default function TeamBuilderPage() {
             <p className="text-mist">Pick at least one god to start.</p>
           ) : (
             <>
+              <div className="panel p-4" aria-label="Ranked strength">
+                <p className="label">Ranked strength</p>
+                {played.status === 'loading' && <p className="text-fog">Loading ranked stats…</p>}
+                {played.status === 'ready' && (avgWr != null ? (
+                  <p className="num text-2xl text-gold-soft">{(avgWr * 100).toFixed(1)}% <span className="text-base text-mist">average win rate of {withData.length} pick{withData.length > 1 ? 's' : ''} in their roles</span></p>
+                ) : <p className="text-mist">No pick has enough ranked games in its role yet.</p>)}
+                {played.status === 'ready' && offRole.length > 0 && <p className="mt-2 text-sm text-gold-soft">Rarely played in this role at high rank: {offRole.join(', ')}.</p>}
+                {played.status === 'ready' && <div className="mt-2"><SmitebrainCredit source={played.data.source} /></div>}
+              </div>
               <div className="panel p-4">
                 <p className="label">Role coverage</p>
                 <p className="num text-2xl text-gold-soft">{a.filled} / 5</p>

@@ -104,4 +104,6 @@ export interface PlayedSource {
 export interface PlayedData {
   source: PlayedSource;
   gods: Record<string, PlayedGod>;
+  /** Per item, all gods and roles: games it was in, win rate, share of games (useRate). */
+  items?: Record<string, PlayedRate & { useRate: number }>;
 }

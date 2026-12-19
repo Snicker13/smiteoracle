@@ -3,8 +3,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
+import { LiveMatchupPanel, WatchOutFor } from '../components/LiveMatchups';
 import { MyBuildCard, MyBuildSummary, myBuildsFor } from '../components/MyBuilds';
-import { PlayedBuild, PlayedMatchups, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
+import { PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
 import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
@@ -308,7 +309,6 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
   const rec = v && isViable(v.tier) ? builds[0] : undefined;
   const hasPlayed = useHasPlayedBuilds(godId, roleId);
   const mine = myBuildsFor(godId, aspectId, roleId)[0];
-  const sections = sectionMatchups(matchupsFor(ds, godId, aspectId, roleId));
 
   if (!v)
     return (
@@ -391,13 +391,7 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
         </section>
         <section className="panel p-5">
           <h3 className="font-display text-lg">Watch out for</h3>
-          {sections.counters.length ? (
-            <ul className="mt-2 space-y-1.5">
-              {sections.counters.slice(0, 3).map((m) => <li key={m.id} className="text-mist"><span className="text-bad">{MATCHUP_LABEL[m.rating]}:</span> {ds.god(m.opponentGodId)?.name}</li>)}
-            </ul>
-          ) : (
-            <p className="mt-2 text-mist">No counter matchups recorded for this setup.</p>
-          )}
+          <WatchOutFor godId={godId} roleId={roleId} />
           <button type="button" onClick={() => onTab('matchups')} className="link mt-3 font-cond">All matchups</button>
         </section>
       </aside>
@@ -504,7 +498,7 @@ function MatchupsTab({ godId, aspectId, roleId }: { godId: string; aspectId: str
   if (!list.length)
     return (
       <div className="space-y-8">
-        <PlayedMatchups godId={godId} roleId={roleId} />
+        <LiveMatchupPanel godId={godId} roleId={roleId} />
         <InsufficientData title="No editorial matchups">
           No editorial matchups are written for this god, aspect and role. They are only written where the kits support a clear judgement.
         </InsufficientData>
@@ -518,7 +512,7 @@ function MatchupsTab({ godId, aspectId, roleId }: { godId: string; aspectId: str
   );
   return (
     <div className="space-y-8">
-      <PlayedMatchups godId={godId} roleId={roleId} />
+      <LiveMatchupPanel godId={godId} roleId={roleId} />
       <p className="max-w-prose text-sm text-fog">{focus} The ratings below are editorial theorycraft from the kits.</p>
       {block('Best picks against this god', s.counters, 'text-bad', 'No recorded counters for this setup.')}
       {block('Strong against', s.strongAgainst, 'text-good', 'No recorded favourable matchups for this setup.')}

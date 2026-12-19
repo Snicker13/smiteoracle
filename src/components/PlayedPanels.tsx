@@ -1,7 +1,8 @@
+import { myBuildsFor } from './MyBuilds';
 import { useState } from 'react';
 import { imageUrl } from '../lib/assets';
 import { useData } from '../data/DataContext';
-import { usePlayed } from '../data/played';
+import { usePlayedGod } from '../data/played';
 import { titleCase } from '../lib/format';
 import { adviceFor, evidenceFor, slotHint } from '../lib/itemAdvice';
 import type { RoleId } from '../types/data';
@@ -22,12 +23,18 @@ export function windowLabel(s: PlayedSource) {
   return `ranked Conquest, ${s.rankLabel}, last 30 days (${patches.length > 1 ? `${patches[0]}–${patches[patches.length - 1]}` : patches[0]})`;
 }
 
+const DAY = 86_400_000;
+const daysOld = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
+/** Ranked data older than 2 days means the daily refresh stopped. */
+export const isStale = (iso: string) => !Number.isNaN(new Date(iso).getTime()) && daysOld(iso) >= 2;
+
 export function SmitebrainCredit({ source }: { source: PlayedSource }) {
   return (
     <p className="text-xs text-fog">
       Stats by{' '}
       <a className="link" href={source.url} target="_blank" rel="noreferrer">smitebrain</a>
       , {windowLabel(source)}. Updated {fmtDate(source.computedAt)}.
+      {isStale(source.computedAt) && <span className="ml-1 text-gold-soft">The daily refresh has not run for {daysOld(source.computedAt)} days, so these numbers may be out of date.</span>}
     </p>
   );
 }
@@ -59,10 +66,11 @@ function ItemRow({ title, items }: { title: string; items: PlayedItem[] }) {
 }
 
 function useRole(godId: string, roleId: RoleId) {
-  const played = usePlayed();
-  const god = played.status === 'ready' ? played.data.gods[godId] : undefined;
+  const st = usePlayedGod(godId);
+  const played = st.status === 'ready' ? ({ status: 'ready', data: st.data } as const) : st.status === 'error' ? ({ status: 'error' } as const) : ({ status: 'loading' } as const);
+  const god = st.status === 'ready' ? st.god ?? undefined : undefined;
   const role = god?.roles[roleId];
-  return { played, god, role, source: played.status === 'ready' ? played.data.source : undefined };
+  return { played, god, role, source: st.status === 'ready' ? st.data.source : undefined };
 }
 
 /** One line for the overview: how the god actually does in this role at high rank. */
@@ -200,9 +208,11 @@ function StartLoadout({ sb, godId, roleId }: { sb: PlayedStarterBuild; godId: st
 /** Ability leveling from SmiteOracle's editorial build for this setup (match data has no skill order). */
 export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectId: string; roleId: RoleId }) {
   const ds = useData();
+  const mine = myBuildsFor(godId, aspectId, roleId).find((b) => b.skillOrder);
   const own = ds.builds(godId, aspectId, roleId)[0];
   const fallback = own ? undefined : ds.dataset.builds.find((b) => b.godId === godId && b.aspectId === aspectId) ?? ds.dataset.builds.find((b) => b.godId === godId);
-  const b = own ?? fallback;
+  const editorial = own ?? fallback;
+  const b = mine ? { abilityOrder: { ...mine.skillOrder!, note: undefined as string | undefined } } : editorial;
   const abil = ds.abilities(godId)?.abilities ?? [];
   const name = (slot: string) => abil.find((a) => a.slot === slot)?.name ?? `Ability ${slot}`;
   return (
@@ -226,8 +236,7 @@ export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectI
           </ol>
           {b.abilityOrder.note && <p className="mt-2 text-sm text-fog">{b.abilityOrder.note}</p>}
           <p className="mt-3 text-xs text-fog">
-            SmiteOracle&apos;s own recommendation from the kit; match data has no skill order.
-            {fallback && ` Taken from the ${titleCase(fallback.roleId)} build, as this role has none of its own.`}
+            {mine ? 'Sama\'s skill order.' : <>SmiteOracle&apos;s own recommendation from the kit; match data has no skill order.{fallback && ` Taken from the ${titleCase(fallback.roleId)} build, as this role has none of its own.`}</>}
           </p>
         </>
       ) : (

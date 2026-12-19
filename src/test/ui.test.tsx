@@ -177,7 +177,11 @@ describe('counter picks (live smitebrain data, mocked)', () => {
   let calls: string[] = [];
   beforeEach(() => {
     calls = [];
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => { calls.push(url); return new Response(JSON.stringify(answer), { status: 200 }); }));
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      calls.push(url);
+      if (!url.includes('/v1/stats/matchups?')) throw new Error('not mocked');
+      return new Response(JSON.stringify(answer), { status: 200 });
+    }));
   });
   afterEach(() => vi.unstubAllGlobals());
 
@@ -191,8 +195,27 @@ describe('counter picks (live smitebrain data, mocked)', () => {
     expect(await screen.findByRole('link', { name: 'Hun Batz' })).toBeInTheDocument();
     expect(screen.getByText(/vs Thor: 70.8%/)).toBeInTheDocument();
     expect(screen.getByText('Small sample')).toBeInTheDocument(); // Hun Batz: 24 games
-    expect(calls[0]).toMatch(/stats\/matchups\?.*role=jungle.*opponent=Thor/);
-    expect(screen.getByRole('link', { name: 'smitebrain' })).toBeInTheDocument();
+    expect(calls.some((u) => /stats\/matchups\?.*role=jungle.*opponent=Thor/.test(u))).toBe(true);
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'smitebrain' })).toBeInTheDocument();
+  });
+
+  it('shows live best and worst matchups on the god page', async () => {
+    const matchupAnswer = (order: string) => ({
+      data: { baseline: { games: 2216, wins: 1232, winRate: 0.556 }, matchups: order === 'best'
+        ? [{ opponent: 'god_5', opponentRole: 'jungle', games: 205, wins: 137, winRate: 0.668, delta: 0.112 }]
+        : [{ opponent: 'god_2', opponentRole: 'jungle', games: 90, wins: 38, winRate: 0.42, delta: -0.136 }] },
+      meta: { names: { god_2: 'Hun Batz', god_5: 'Bastet' } },
+    });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (!url.includes('/matchups?')) throw new Error('not mocked');
+      return new Response(JSON.stringify(matchupAnswer(url.includes('order=best') ? 'best' : 'worst')), { status: 200 });
+    }));
+    renderAt('/gods/thor?role=jungle&tab=matchups');
+    const panel = await screen.findByRole('region', { name: 'Ranked matchups' });
+    expect(await within(panel).findByRole('link', { name: /Bastet/ })).toBeInTheDocument();
+    expect(within(panel).getByRole('link', { name: /Hun Batz/ })).toBeInTheDocument();
+    expect(within(panel).getByText('-13.6')).toBeInTheDocument();
+    expect(within(panel).getByText(/Usual win rate as Jungle: 55.6%/)).toBeInTheDocument();
   });
 
   it('falls back to editorial suggestions when smitebrain cannot be reached', async () => {

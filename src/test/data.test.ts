@@ -215,6 +215,14 @@ describe('ranked tier list', () => {
     expect(entries.filter((e) => e.tier === 'S').map((e) => e.godId)).toEqual(['g19', 'g18']);
     expect(entries.at(-1)!.tier).toBe('D');
   });
+  it('caps niche picks (under 10% of a god\'s games) at B', async () => {
+    const { rankRole } = await import('../lib/rankedTiers');
+    const data = make([['niche', 300, 0.7], ...Array.from({ length: 19 }, (_, i) => [`g${i}`, 500, 0.45 + i * 0.004] as [string, number, number])]);
+    (data.gods.niche.roles.jungle as { share: number }).share = 0.07;
+    const top = rankRole(data, 'jungle').entries.find((e) => e.godId === 'niche')!;
+    expect(top.niche).toBe(true);
+    expect(top.tier).toBe('B');
+  });
   it('does not let a tiny lucky sample beat a big strong one', async () => {
     const { rankRole } = await import('../lib/rankedTiers');
     const rows: [string, number, number][] = [['big', 1800, 0.56], ['lucky', 60, 0.62], ['tiny', 20, 0.9], ...Array.from({ length: 10 }, (_, i) => [`g${i}`, 800, 0.5] as [string, number, number])];

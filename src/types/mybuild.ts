@@ -10,5 +10,7 @@ export interface MyBuild {
   relics: string[];
   items: string[]; // purchase order, up to 6
   note?: string;
+  /** Levels 1-3, then the max order, e.g. firstLevels ['1','2','3'], priority ['4','2','1','3']. */
+  skillOrder?: { firstLevels: string[]; priority: string[] };
   addedAt: string; // ISO date
 }

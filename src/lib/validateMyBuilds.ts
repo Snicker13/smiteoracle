@@ -16,6 +16,12 @@ export function validateMyBuilds(ds: Dataset, list: MyBuild[]): string[] {
     if (!ROLES.has(b.roleId)) errors.push(`${L}: unknown role ${b.roleId}`);
     if (b.aspectId && !ds.aspects.some((a) => a.godId === b.godId && a.id === b.aspectId)) errors.push(`${L}: unknown aspect ${b.aspectId}`);
     for (const it of [b.starter, ...b.relics, ...b.items]) if (!items.has(it)) errors.push(`${L}: unknown item ${it}`);
+    if (b.skillOrder) {
+      const ok = (xs: string[]) => xs.every((x) => ['1', '2', '3', '4'].includes(x));
+      if (!ok(b.skillOrder.firstLevels) || !ok(b.skillOrder.priority)) errors.push(`${L}: skill order may only use 1, 2, 3 and 4`);
+      if (b.skillOrder.firstLevels.length !== 3) errors.push(`${L}: skill order needs exactly 3 first levels`);
+      if (new Set(b.skillOrder.priority).size !== b.skillOrder.priority.length) errors.push(`${L}: skill order repeats an ability in the max order`);
+    }
     if (b.items.length > 6) errors.push(`${L}: more than 6 items`);
   }
   return errors;

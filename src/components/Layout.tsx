@@ -85,7 +85,8 @@ export function Layout() {
             SmiteOracle is an unofficial fan project and is not affiliated with or endorsed by Hi-Rez Studios or Titan Forge Games.
             SMITE, god artwork and item icons are property of Hi-Rez Studios; images are shown directly from the{' '}
             <a className="link" href="https://wiki.smite2.com/" target="_blank" rel="noreferrer">SMITE 2 Wiki</a>, whose text is summarised here under CC BY-NC-SA 3.0.
-            Tiers, builds and matchups are editorial opinions, not match statistics.
+            Win rates, ranked tiers, player builds and matchups come from ranked games via{' '}
+            <a className="link" href="https://smitebrain.com" target="_blank" rel="noreferrer">smitebrain</a>; anything marked editorial is SmiteOracle&apos;s own opinion.
           </p>
           <nav aria-label="Project" className="flex gap-4 md:justify-end">
             <Link className="link" to="/about">Data and sources</Link>

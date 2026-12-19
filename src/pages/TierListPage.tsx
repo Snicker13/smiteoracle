@@ -132,6 +132,7 @@ function RankedTiers({ role, played }: { role: RoleId; played: ReturnType<typeof
                           <span className="min-w-0">
                             <span className="block font-display text-lg leading-tight">{g.name}</span>
                             <span className="num block text-sm text-mist">{(e.winRate * 100).toFixed(1)}% win rate · {e.games.toLocaleString('en-US')} games</span>
+                            {e.niche && <span className="mt-0.5 inline-block font-cond text-sm text-gold-soft" title={`Only ${Math.round(e.share * 100)}% of this god's games are in this role: likely a few specialists. Capped at B.`}>Niche pick ({Math.round(e.share * 100)}% of games)</span>}
                           </span>
                         </Link>
                       </li>
@@ -147,7 +148,7 @@ function RankedTiers({ role, played }: { role: RoleId; played: ReturnType<typeof
       </div>
       <div className="mt-6 space-y-2 text-sm text-fog">
         <p>
-          How it works: each god&apos;s win rate in this role is adjusted for sample size (gods with few games are pulled toward the role average of {(roleAvg * 100).toFixed(1)}%), then ranked. Top 10% are S, the next 20% A, the next 30% B, the next 25% C, the rest D. All aspects are counted together.
+          How it works: each god&apos;s win rate in this role is adjusted for sample size (gods with few games are pulled toward the role average of {(roleAvg * 100).toFixed(1)}%), then ranked. Top 10% are S, the next 20% A, the next 30% B, the next 25% C, the rest D. A role that makes up under 10% of a god's games is a niche pick (probably a few specialists) and goes no higher than B. All aspects are counted together.
           {unranked.length > 0 && ` ${unranked.length} gods with fewer than ${MIN_ROLE_GAMES} games in this role are not ranked.`}
         </p>
         <SmitebrainCredit source={played.data.source} />
