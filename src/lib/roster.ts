@@ -10,12 +10,12 @@ export interface RosterFilters {
   range: 'all' | 'melee' | 'ranged';
   includeAspects: boolean;
   includeOffMeta: boolean;
-  sort: 'az' | 'za' | 'newest';
+  sort: 'winrate' | 'az' | 'za' | 'newest';
   favoritesOnly: boolean;
 }
 
 export const DEFAULT_FILTERS: RosterFilters = {
-  q: '', role: 'all', damage: 'all', range: 'all', includeAspects: true, includeOffMeta: false, sort: 'az', favoritesOnly: false,
+  q: '', role: 'all', damage: 'all', range: 'all', includeAspects: true, includeOffMeta: false, sort: 'winrate', favoritesOnly: false,
 };
 
 export interface RoleMatch {
@@ -46,7 +46,10 @@ export function roleMatch(ds: DataSource, god: God, role: RoleId, f: Pick<Roster
   return null;
 }
 
-export function filterRoster(ds: DataSource, f: RosterFilters, favorites: string[] = []) {
+/** Ranked win rate of a god (in a role, or overall when role is 'all'); undefined when unknown. */
+export type WinRateOf = (godId: string, role: RoleId | 'all') => number | undefined;
+
+export function filterRoster(ds: DataSource, f: RosterFilters, favorites: string[] = [], winRateOf?: WinRateOf) {
   const q = f.q.trim().toLowerCase();
   const rows = ds.dataset.gods
     .filter((g) => !q || g.name.toLowerCase().includes(q) || g.pantheon.toLowerCase().includes(q) || (g.title ?? '').toLowerCase().includes(q))
@@ -56,6 +59,13 @@ export function filterRoster(ds: DataSource, f: RosterFilters, favorites: string
     .map((g) => ({ god: g, match: f.role === 'all' ? null : roleMatch(ds, g, f.role, f) }))
     .filter((r) => f.role === 'all' || r.match);
   rows.sort((a, b) => {
+    if (f.sort === 'winrate' && winRateOf) {
+      // Highest ranked win rate first; gods without enough ranked games go last, A to Z.
+      const wa = winRateOf(a.god.id, f.role) ?? -1;
+      const wb = winRateOf(b.god.id, f.role) ?? -1;
+      if (wa !== wb) return wb - wa;
+      return a.god.name.localeCompare(b.god.name);
+    }
     if (f.sort === 'newest') return (b.god.releaseDate ?? '').localeCompare(a.god.releaseDate ?? '');
     const c = a.god.name.localeCompare(b.god.name);
     return f.sort === 'za' ? -c : c;

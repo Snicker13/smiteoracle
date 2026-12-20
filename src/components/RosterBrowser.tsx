@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useData } from '../data/DataContext';
 import { useFavorites } from '../hooks/useStoredList';
-import { DEFAULT_FILTERS, filterRoster, type RosterFilters } from '../lib/roster';
+import { DEFAULT_FILTERS, filterRoster, type RosterFilters, type WinRateOf } from '../lib/roster';
+import { usePlayed } from '../data/played';
 import { ROLE_ORDER } from '../lib/format';
 import type { RoleId } from '../types/data';
 import { GodCard } from './GodCard';
@@ -18,7 +19,7 @@ function readFilters(p: URLSearchParams): RosterFilters {
     range: (['melee', 'ranged'].includes(p.get('range') ?? '') ? p.get('range') : 'all') as RosterFilters['range'],
     includeAspects: p.get('aspects') !== '0',
     includeOffMeta: p.get('offmeta') === '1',
-    sort: (['za', 'newest'].includes(p.get('sort') ?? '') ? p.get('sort') : 'az') as RosterFilters['sort'],
+    sort: (['az', 'za', 'newest'].includes(p.get('sort') ?? '') ? p.get('sort') : 'winrate') as RosterFilters['sort'],
     favoritesOnly: p.get('fav') === '1',
   };
 }
@@ -33,7 +34,18 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
   const [params, setParams] = useSearchParams();
   const { favorites } = useFavorites();
   const f = readFilters(params);
-  const rows = useMemo(() => filterRoster(ds, f, favorites), [ds, params, favorites]);
+  const played = usePlayed();
+  const winRateOf = useMemo<WinRateOf | undefined>(() => {
+    if (played.status !== 'ready') return undefined;
+    return (godId, role) => {
+      const g = played.data.gods[godId];
+      if (!g) return undefined;
+      // With all roles, use the god's most-played role: the win rate shown on its card.
+      const r = role === 'all' ? Object.values(g.roles).sort((a, b) => b!.games - a!.games)[0] : g.roles[role];
+      return r && r.games >= 50 ? r.winRate : undefined;
+    };
+  }, [played]);
+  const rows = useMemo(() => filterRoster(ds, f, favorites, winRateOf), [ds, params, favorites, winRateOf]);
 
   const set = (patch: Partial<RosterFilters>) => {
     const next = { ...f, ...patch };
@@ -94,6 +106,7 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
           <label className="flex items-center gap-2">
             <span className="label">Sort</span>
             <select value={f.sort} onChange={(e) => set({ sort: e.target.value as RosterFilters['sort'] })} className="rounded border border-rim bg-deep px-2 py-1 text-parchment">
+              <option value="winrate">Highest win rate</option>
               <option value="az">A to Z</option>
               <option value="za">Z to A</option>
               <option value="newest">Newest release</option>

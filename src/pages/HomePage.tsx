@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GodPortrait } from '../components/GodPortrait';
-import { MetaStrip } from '../components/MetaStrip';
-import { Movers } from '../components/Movers';
+import { RolePicks } from '../components/RolePicks';
 import { RandomGod } from '../components/RandomGod';
 import { RosterBrowser } from '../components/RosterBrowser';
 import { useData } from '../data/DataContext';
@@ -41,9 +40,7 @@ export function HomePage() {
   return (
     <div className="space-y-14">
       <h1 className="sr-only">SmiteOracle: SMITE 2 roles, builds and counters</h1>
-      <MetaStrip />
-      <RandomGod />
-      <Movers />
+      <RolePicks />
       {favorites.length || recent.length ? (
         <div className="grid gap-8 md:grid-cols-2">
           <GodStrip title="Favorites" ids={favorites} empty="Star a god to pin it here. Favorites stay in this browser." />
@@ -57,6 +54,7 @@ export function HomePage() {
         {!favorites.length && <p className="mb-4 text-fog">Tap the star on a god to pin it at the top of this page.</p>}
         <RosterBrowser headingId="home-roster" />
       </section>
+      <RandomGod />
     </div>
   );
 }

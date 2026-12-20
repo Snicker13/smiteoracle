@@ -135,10 +135,10 @@ describe('secondary pages', () => {
 });
 
 describe('navigation', () => {
-  it('shows only Home, Tier lists and Patch notes in the main menu', () => {
+  it('shows Home, Tier lists, Weekly meta and Patch notes in the main menu', () => {
     renderAt('/');
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Home', 'Tier lists', 'Patch notes']);
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Home', 'Tier lists', 'Weekly meta', 'Patch notes']);
   });
 
   it('moves between pages from a god page without crashing', async () => {
@@ -146,7 +146,7 @@ describe('navigation', () => {
     renderAt('/gods/ra?role=mid');
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    for (const name of ['Tier lists', 'Patch notes', 'Home']) {
+    for (const name of ['Tier lists', 'Weekly meta', 'Patch notes', 'Home']) {
       await user.click(within(nav).getByRole('link', { name }));
       await waitFor(() => expect(screen.queryByText('This page failed to load')).not.toBeInTheDocument());
     }
@@ -381,5 +381,19 @@ describe('random god picker', () => {
     const open = await within(panel).findByRole('link', { name: 'Open build' }, { timeout: 2000 });
     expect(open.getAttribute('href')).toContain('role=support');
     expect(within(panel).getByText('Your Support pick')).toBeInTheDocument();
+  });
+});
+
+describe('home page roles', () => {
+  it('opens a role from the role cards at the top', async () => {
+    const user = userEvent.setup();
+    renderAt('/', editorialDataset());
+    await user.click(screen.getByRole('link', { name: 'Jungle: all Jungle gods' }));
+    expect(currentLocation).toBe('/tier-lists?role=jungle');
+  });
+
+  it('has a Weekly meta page with the strongest gods and movers', async () => {
+    renderAt('/weekly');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Weekly meta' })).toBeInTheDocument();
   });
 });

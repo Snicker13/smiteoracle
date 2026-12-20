@@ -8,6 +8,7 @@ import { GodSearch } from './GodSearch';
 export const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/tier-lists', label: 'Tier lists' },
+  { to: '/weekly', label: 'Weekly meta' },
   { to: '/patch-notes', label: 'Patch notes' },
 ];
 

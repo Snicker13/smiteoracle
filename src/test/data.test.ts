@@ -120,6 +120,12 @@ describe('roster filters', () => {
     const za = filterRoster(ds, { ...DEFAULT_FILTERS, sort: 'za' });
     expect(za[0].god.name >= za[za.length - 1].god.name).toBe(true);
   });
+  it('sorts by ranked win rate by default, gods without data last', () => {
+    const wr: Record<string, number> = { thor: 0.58, loki: 0.52 };
+    const rows = filterRoster(ds, DEFAULT_FILTERS, [], (id) => wr[id]);
+    expect(rows.slice(0, 2).map((r) => r.god.id)).toEqual(['thor', 'loki']);
+    expect(rows[2].god.name <= rows[3].god.name).toBe(true);
+  });
 });
 
 describe('build math', () => {
