@@ -16,3 +16,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
   setPlayedForTests(undefined);
 });
+
+// jsdom has no scrolling; the home page scrolls to "Find a god" when a role is picked.
+if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};

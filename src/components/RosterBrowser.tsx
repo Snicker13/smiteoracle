@@ -5,6 +5,7 @@ import { useData } from '../data/DataContext';
 import { useFavorites } from '../hooks/useStoredList';
 import { DEFAULT_FILTERS, filterRoster, type RosterFilters, type WinRateOf } from '../lib/roster';
 import { usePlayed } from '../data/played';
+import { rankRole } from '../lib/rankedTiers';
 import { ROLE_ORDER } from '../lib/format';
 import type { RoleId } from '../types/data';
 import { GodCard } from './GodCard';
@@ -35,14 +36,18 @@ export function RosterBrowser({ autoFocus = false, headingId }: { autoFocus?: bo
   const { favorites } = useFavorites();
   const f = readFilters(params);
   const played = usePlayed();
+  // Sort key: the tier list's adjusted win rate (small samples pulled toward the role average), so a
+  // god with a few lucky games does not jump to the top. Cards still show the real win rate.
   const winRateOf = useMemo<WinRateOf | undefined>(() => {
     if (played.status !== 'ready') return undefined;
+    const score = new Map<string, number>();
+    for (const r of ROLE_ORDER) for (const e of rankRole(played.data, r).entries) score.set(`${e.godId}:${r}`, e.niche ? e.score - 1 : e.score); // niche picks after regular ones
     return (godId, role) => {
       const g = played.data.gods[godId];
       if (!g) return undefined;
-      // With all roles, use the god's most-played role: the win rate shown on its card.
-      const r = role === 'all' ? Object.values(g.roles).sort((a, b) => b!.games - a!.games)[0] : g.roles[role];
-      return r && r.games >= 50 ? r.winRate : undefined;
+      // With all roles, use the god's most-played role: the one shown on its card.
+      const r = role === 'all' ? (Object.entries(g.roles).sort((a, b) => b[1]!.games - a[1]!.games)[0]?.[0] as RoleId | undefined) : role;
+      return r ? score.get(`${godId}:${r}`) : undefined;
     };
   }, [played]);
   const rows = useMemo(() => filterRoster(ds, f, favorites, winRateOf), [ds, params, favorites, winRateOf]);

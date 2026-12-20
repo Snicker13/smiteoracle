@@ -385,11 +385,13 @@ describe('random god picker', () => {
 });
 
 describe('home page roles', () => {
-  it('opens a role from the role cards at the top', async () => {
+  it('selects the role in Find a god from the role cards at the top', async () => {
     const user = userEvent.setup();
     renderAt('/', editorialDataset());
-    await user.click(screen.getByRole('link', { name: 'Jungle: all Jungle gods' }));
-    expect(currentLocation).toBe('/tier-lists?role=jungle');
+    await user.click(screen.getByRole('button', { name: 'Jungle: all Jungle gods' }));
+    expect(currentLocation).toBe('/?role=jungle');
+    const roster = screen.getAllByRole('region', { name: 'Find a god' })[0];
+    expect(within(roster).getByRole('button', { name: /Jungle/, pressed: true })).toBeInTheDocument();
   });
 
   it('has a Weekly meta page with the strongest gods and movers', async () => {

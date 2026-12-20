@@ -1,56 +1,88 @@
 import { Link } from 'react-router-dom';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
-import { titleCase } from '../lib/format';
+import { ROLE_COLOR } from '../lib/roleStyle';
 import { godUrl } from '../lib/url';
 import type { RoleId } from '../types/data';
+import type { PlayedTrend } from '../types/played';
 import { GodPortrait } from './GodPortrait';
 import { RoleIcon } from './RoleIcon';
 import { TrendBadge, trendDelta } from './Trend';
 
-/** Gods whose win rate in a role changed most this week (both weeks with enough games). */
-export function Movers() {
+const ROLES: { id: RoleId; name: string }[] = [
+  { id: 'solo', name: 'Solo' }, { id: 'jungle', name: 'Jungle' }, { id: 'mid', name: 'Mid' }, { id: 'carry', name: 'Carry' }, { id: 'support', name: 'Support' },
+];
+
+interface Row { godId: string; d: number; trend: PlayedTrend; winRate: number; games: number }
+
+function List({ title, rows, role, tone }: { title: string; rows: Row[]; role: RoleId; tone: string }) {
   const ds = useData();
+  return (
+    <div>
+      <h4 className={`px-1.5 font-cond text-[0.95rem] font-semibold ${tone}`}>{title}</h4>
+      {rows.length ? (
+        <ol>
+          {rows.map((x) => {
+            const g = ds.god(x.godId);
+            if (!g) return null;
+            return (
+              <li key={x.godId}>
+                <Link to={godUrl(g.id, { role })} className="flex items-center gap-2.5 rounded px-1.5 py-1.5 hover:bg-slate/60" title={`${g.name}: ${(x.winRate * 100).toFixed(1)}% win rate over ${x.games.toLocaleString('en-US')} games in the last 30 days`}>
+                  <GodPortrait god={g} size={32} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-semibold text-parchment">{g.name}</span>
+                    <span className="num block text-sm">
+                      <span className={x.winRate >= 0.5 ? 'text-good' : 'text-bad'}>{(x.winRate * 100).toFixed(1)}%</span>
+                      <span className="text-fog"> win rate</span>
+                    </span>
+                  </span>
+                  <TrendBadge trend={x.trend} className="text-[0.95rem]" />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      ) : <p className="px-1.5 py-2 text-sm text-fog">No god with enough games.</p>}
+    </div>
+  );
+}
+
+/** Per role: the 3 gods whose win rate rose most and the 3 that fell most this week, with their current win rate. */
+export function Movers() {
   const played = usePlayed();
   if (played.status !== 'ready') return null;
-  const rows = Object.entries(played.data.gods).flatMap(([godId, g]) =>
-    Object.entries(g.roles).map(([role, r]) => ({ godId, role: role as RoleId, trend: r!.trend, d: trendDelta(r!.trend) })),
-  ).filter((x): x is typeof x & { d: number } => x.d != null);
-  if (rows.length < 6) return null;
-  const up = [...rows].sort((a, b) => b.d - a.d).slice(0, 5);
-  const down = [...rows].sort((a, b) => a.d - b.d).slice(0, 5);
+  const data = played.data;
 
-  const List = ({ title, items }: { title: string; items: typeof rows }) => (
-    <div className="min-w-0">
-      <h3 className="mb-2 font-cond text-[1.05rem] font-semibold text-parchment">{title}</h3>
-      <ol className="space-y-1">
-        {items.map((x) => {
-          const g = ds.god(x.godId);
-          if (!g) return null;
+  return (
+    <section aria-labelledby="movers">
+      <h2 id="movers" className="font-display text-3xl font-bold">Biggest movers this week</h2>
+      <span className="ornament mt-2" aria-hidden="true" />
+      <p className="mt-2 text-mist">
+        The arrow is the change in win rate: last 7 days against the 7 days before, in points. The percentage is the god&apos;s win rate in that role over the last 30 days, so a god can fall and still be strong. Only gods with 100+ games in both weeks.
+      </p>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {ROLES.map((r) => {
+          const rows: Row[] = Object.entries(data.gods).flatMap(([godId, g]) => {
+            const rr = g.roles[r.id];
+            const d = trendDelta(rr?.trend);
+            return rr && rr.trend && d != null ? [{ godId, d, trend: rr.trend, winRate: rr.winRate, games: rr.games }] : [];
+          });
+          const up = rows.filter((x) => x.d >= 0.5).sort((a, b) => b.d - a.d).slice(0, 3);
+          const down = rows.filter((x) => x.d <= -0.5).sort((a, b) => a.d - b.d).slice(0, 3);
           return (
-            <li key={`${x.godId}-${x.role}`}>
-              <Link to={godUrl(g.id, { role: x.role, tab: 'builds' })} className="flex items-center gap-2.5 rounded px-1.5 py-1 hover:bg-slate/60">
-                <GodPortrait god={g} size={32} />
-                <span className="min-w-0 flex-1 truncate font-semibold text-parchment">{g.name}</span>
-                <span className="flex items-center gap-1 font-cond text-sm text-mist"><RoleIcon role={x.role} size={15} />{titleCase(x.role)}</span>
-                <span className="num w-16 text-right text-[0.95rem]"><TrendBadge trend={x.trend} /></span>
-              </Link>
+            <li key={r.id} className="panel overflow-hidden" style={{ ['--role' as string]: ROLE_COLOR[r.id] }}>
+              <h3 className="flex items-center gap-2.5 border-b-[1.5px] px-4 py-2.5" style={{ borderColor: 'var(--role)', background: 'linear-gradient(90deg, color-mix(in srgb, var(--role) 20%, transparent), transparent)' }}>
+                <RoleIcon role={r.id} size={26} />
+                <span className="font-display text-lg font-bold text-parchment">{r.name}</span>
+              </h3>
+              <div className="space-y-2 px-2 py-2">
+                <List title="Rising" rows={up} role={r.id} tone="text-good" />
+                <List title="Falling" rows={down} role={r.id} tone="text-bad" />
+              </div>
             </li>
           );
         })}
-      </ol>
-    </div>
-  );
-
-  return (
-    <section aria-labelledby="movers" className="panel p-4 sm:p-5">
-      <h2 id="movers" className="font-display text-2xl font-bold">Biggest movers this week</h2>
-      <span className="ornament mt-2" aria-hidden="true" />
-      <p className="mt-2 text-sm text-mist">Win rate of the last 7 days against the 7 days before, in points. Only gods with 100+ games in both weeks.</p>
-      <div className="mt-4 grid gap-6 md:grid-cols-2">
-        <List title="Rising" items={up} />
-        <List title="Falling" items={down} />
-      </div>
+      </ul>
     </section>
   );
 }
