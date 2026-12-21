@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RankToggle } from '../components/RankToggle';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { usePlayed } from '../data/played';
@@ -35,13 +36,14 @@ export default function ItemsPage() {
           : CATS.indexOf(a.category) - CATS.indexOf(b.category) || (a.cost ?? 0) - (b.cost ?? 0) || a.name.localeCompare(b.name)),
     [ds, q, cat, stat, onlyDetailed, sort, stats],
   );
-  const detailed = ds.dataset.items.filter((i) => i.stats != null).length;
   return (
     <>
       <PageHeader
         title="Items"
-        intro={`${ds.dataset.items.length} items from the SMITE 2 Wiki item list. ${detailed} have full stats and effects collected; the others show name and cost until they are checked.`}
-      />
+        intro={`${ds.dataset.items.length} items with stats and effects from the SMITE 2 Wiki and smitebrain. Ranked buy and win rates switch with the rank.`}
+      >
+        <RankToggle />
+      </PageHeader>
       <div className="panel mb-6 flex flex-wrap items-end gap-4 p-4">
         <label className="relative min-w-[14rem] flex-1">
           <span className="label">Search</span>

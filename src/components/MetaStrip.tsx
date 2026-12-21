@@ -38,7 +38,7 @@ export function MetaStrip() {
         <div>
           <h2 id="meta-now" className="font-display text-3xl font-bold sm:text-4xl">Strongest god in each role</h2>
           <span className="ornament mt-2" aria-hidden="true" />
-          <p className="mt-1 text-mist">Ranked Conquest at Master and above, last 30 days. Small samples are weighted down.</p>
+          <p className="mt-1 text-mist">Ranked Conquest, {data?.source.rankLabel ?? 'Master and above'}, last 30 days. Small samples are weighted down.</p>
         </div>
         <Link to="/tier-lists" className="link font-cond text-[1.05rem]">Full tier lists</Link>
       </div>

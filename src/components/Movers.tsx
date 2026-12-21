@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useRank } from '../hooks/useRank';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { ROLE_COLOR } from '../lib/roleStyle';
@@ -50,8 +51,18 @@ function List({ title, rows, role, tone }: { title: string; rows: Row[]; role: R
 /** Per role: the 3 gods whose win rate rose most and the 3 that fell most this week, with their current win rate. */
 export function Movers() {
   const played = usePlayed();
+  const rank = useRank();
   if (played.status !== 'ready') return null;
   const data = played.data;
+  if (rank === 'demigod') {
+    return (
+      <section aria-labelledby="movers">
+        <h2 id="movers" className="font-display text-3xl font-bold">Biggest movers this week</h2>
+        <span className="ornament mt-2" aria-hidden="true" />
+        <p className="mt-3 text-mist">Weekly changes are only worked out for Master+: Demigod alone has too few games per week for the numbers to mean much. Switch to Master+ to see them.</p>
+      </section>
+    );
+  }
 
   return (
     <section aria-labelledby="movers">

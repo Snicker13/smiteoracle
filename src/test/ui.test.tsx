@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { currentLocation, goBack, renderAt } from './render';
+import { setRank } from '../hooks/useRank';
 import { editorialDataset, withUnratedGod } from './fixtures';
 import { playedFixture } from './playedFixture';
 import { setPlayedForTests } from '../data/played';
@@ -285,14 +286,15 @@ describe('played builds (smitebrain)', () => {
     expect(within(screen.getByRole('region', { name: 'Played build' })).getAllByText(/^Item 1$/).length).toBe(1);
   });
 
-  it('defaults to Demigod builds and folds the editorial builds away', async () => {
+  it('follows the site-wide rank for builds and folds the editorial builds away', async () => {
     const user = userEvent.setup();
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const ranks = await screen.findByRole('radiogroup', { name: 'Players' });
-    expect(within(ranks).getByRole('radio', { name: /Demigod only/ })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText(/recent Demigod builds started with/)).toBeInTheDocument();
-    await user.click(within(ranks).getByRole('radio', { name: /Master and above/ }));
+    expect(within(ranks).getByRole('radio', { name: /Master and above/ })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByText(/recent Master and above builds started with/)).toBeInTheDocument();
+    await user.click(within(ranks).getByRole('radio', { name: /Demigod only/ }));
+    expect(screen.getByText(/recent Demigod builds started with/)).toBeInTheDocument();
+    expect(localStorage.getItem('smiteoracle:rank')).toBe('demigod');
     const editorial = screen.getByText(/own editorial builds/).closest('details')!;
     expect(editorial).not.toHaveAttribute('open');
   });
@@ -312,6 +314,7 @@ describe('played builds (smitebrain)', () => {
 
   it('hides builds under 50% win rate unless the filter is switched off', async () => {
     const user = userEvent.setup();
+    setRank('demigod');
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const starters = await screen.findByRole('radiogroup', { name: 'Choose your starter' });
     expect(within(starters).queryByRole('radio', { name: /Leather Cowl/ })).toBeNull();
@@ -320,6 +323,7 @@ describe('played builds (smitebrain)', () => {
   });
 
   it('shows the start of the game (starter, relic, potions) and a skill order', async () => {
+    setRank('demigod');
     renderAt('/gods/achilles?aspect=none&role=solo&tab=builds');
     const start = await screen.findByRole('region', { name: 'Start of the game' });
     // Solo, physical, Bluestone (600): Chalice (400) + 2 Multi (100) = 1100 of 1250
@@ -397,5 +401,21 @@ describe('home page roles', () => {
   it('has a Weekly meta page with the strongest gods and movers', async () => {
     renderAt('/weekly');
     expect(await screen.findByRole('heading', { level: 1, name: 'Weekly meta' })).toBeInTheDocument();
+  });
+});
+
+describe('patch impact', () => {
+  afterEach(() => setPlayedForTests(undefined));
+  it('shows win rate before and after the current patch for changed gods', async () => {
+    const data = structuredClone(playedFixture);
+    data.source.patchWindow = { current: 'OB50', previous: 'OB49' };
+    data.gods.hel = { games: 900, winRate: 0.55, lo: 0.5, hi: 0.6, pickRate: 0.1, roles: {}, patch: { current: { games: 300, winRate: 0.52, roles: {} }, previous: { games: 900, winRate: 0.57, roles: {} } } };
+    setPlayedForTests(data);
+    renderAt('/patch-notes');
+    const impact = await screen.findByRole('region', { name: 'Patch impact of OB50' });
+    const hel = within(impact).getByRole('link', { name: /Hel/ }).closest('tr')!;
+    expect(within(hel).getByText('57.0%')).toBeInTheDocument();
+    expect(within(hel).getByText('52.0%')).toBeInTheDocument();
+    expect(within(hel).getByText('▼ −5.0')).toBeInTheDocument();
   });
 });

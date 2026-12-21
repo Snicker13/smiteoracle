@@ -1,4 +1,4 @@
-import type { RoleId } from '../types/data';
+import type { RoleId, Tier } from '../types/data';
 import type { PlayedData } from '../types/played';
 
 export type RankedTier = 'S' | 'A' | 'B' | 'C' | 'D';
@@ -43,4 +43,14 @@ export function rankRole(data: PlayedData, role: RoleId): { entries: RankedEntry
     return { ...x, tier, niche };
   });
   return { entries, roleAvg, unranked };
+}
+
+const tierCache = new WeakMap<PlayedData, Map<RoleId, Map<string, Tier>>>();
+/** A god's ranked tier in a role (memoised per data set), or undefined with too few games. */
+export function rankedTierOf(data: PlayedData, godId: string, role: RoleId): Tier | undefined {
+  let byRole = tierCache.get(data);
+  if (!byRole) tierCache.set(data, (byRole = new Map()));
+  let tiers = byRole.get(role);
+  if (!tiers) byRole.set(role, (tiers = new Map(rankRole(data, role).entries.map((e) => [e.godId, e.tier]))));
+  return tiers.get(godId);
 }

@@ -6,6 +6,8 @@ import { usePlayed } from '../data/played';
 import { useFavorites } from '../hooks/useStoredList';
 import { thumbUrl } from '../lib/assets';
 import { resolveConfig } from '../lib/config';
+import { useRank } from '../hooks/useRank';
+import { rankedTierOf } from '../lib/rankedTiers';
 import { titleCase } from '../lib/format';
 import type { RoleMatch } from '../lib/roster';
 import { cardArtFile, ROLE_COLOR } from '../lib/roleStyle';
@@ -33,7 +35,10 @@ export function GodCard({ god, match, role }: { god: God; match?: RoleMatch | nu
   const mostPlayed = pg ? ROLES.filter((r) => pg.roles[r]).sort((a, b) => pg.roles[b]!.games - pg.roles[a]!.games)[0] : undefined;
   const shownRole: RoleId = filtered ?? mostPlayed ?? god.wikiRole ?? 'solo';
   const aspectId = match?.aspectId ?? resolveConfig(ds, god.id, { role: shownRole }).aspectId;
-  const tier = match?.tier ?? ds.viability(god.id, aspectId, shownRole)?.tier ?? null;
+  const rank = useRank();
+  const tier = rank === 'demigod' && played.status === 'ready'
+    ? rankedTierOf(played.data, god.id, shownRole) ?? null
+    : match?.tier ?? ds.viability(god.id, aspectId, shownRole)?.tier ?? null;
   const ranked = pg?.roles[shownRole];
   const href = godUrl(god.id, { role: filtered, aspect: match?.aspectId ?? undefined });
   const aspectName = match?.aspectId ? ds.aspect(god.id, match.aspectId)?.name : null;

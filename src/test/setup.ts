@@ -7,6 +7,7 @@ window.scrollTo = (() => Promise.resolve()) as unknown as typeof window.scrollTo
 // No real network in tests: every test that needs smitebrain stubs fetch itself.
 import { afterEach, beforeEach, vi } from 'vitest';
 import { clearLiveMatchupCache } from '../lib/matchupApi';
+import { setRank } from '../hooks/useRank';
 import { setPlayedForTests } from '../data/played';
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('network disabled in tests'); }));
@@ -15,6 +16,8 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   setPlayedForTests(undefined);
+  localStorage.removeItem('smiteoracle:rank');
+  setRank('master');
 });
 
 // jsdom has no scrolling; the home page scrolls to "Find a god" when a role is picked.

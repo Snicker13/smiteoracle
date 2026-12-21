@@ -7,6 +7,7 @@ import { TopPlayedBuild } from '../components/PlayedPanels';
 import { WatchOutFor } from '../components/LiveMatchups';
 import { usePlayed } from '../data/played';
 import { fetchHeadToHead } from '../lib/matchupApi';
+import { useRank } from '../hooks/useRank';
 import { useEffect, useState } from 'react';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -75,13 +76,14 @@ function HeadToHead({ a, b }: { a: { godId: string; roleId: RoleId }; b: { godId
   const ga = ds.god(a.godId);
   const gb = ds.god(b.godId);
   const [st, setSt] = useState<{ key: string; r: Awaited<ReturnType<typeof fetchHeadToHead>> | 'error' } | null>(null);
-  const key = `${a.godId}:${a.roleId}:${b.godId}`;
+  const rank = useRank();
+  const key = `${a.godId}:${a.roleId}:${b.godId}:${rank}`;
   useEffect(() => {
     if (!ga || !gb || ga.id === gb.id) return;
     let alive = true;
-    fetchHeadToHead(ga.name, a.roleId, gb.name).then((r) => alive && setSt({ key, r }), () => alive && setSt({ key, r: 'error' }));
+    fetchHeadToHead(ga.name, a.roleId, gb.name, rank).then((r) => alive && setSt({ key, r }), () => alive && setSt({ key, r: 'error' }));
     return () => { alive = false; };
-  }, [key, ga, gb, a.roleId]);
+  }, [key, ga, gb, a.roleId, rank]);
   if (!ga || !gb || ga.id === gb.id) return null;
   const cur = st?.key === key ? st.r : undefined;
   return (
@@ -97,7 +99,7 @@ function HeadToHead({ a, b }: { a: { godId: string; roleId: RoleId }; b: { godId
           {cur.games < 30 && <span className="ml-2 align-middle"><Chip tone="warn">Small sample</Chip></span>}
         </p>
       )}
-      <p className="mt-2 text-xs text-fog">Ranked Conquest, Master and above, last 30 days, any role for {gb.name}. Stats by <a className="link" href="https://smitebrain.com" target="_blank" rel="noreferrer">smitebrain</a>.</p>
+      <p className="mt-2 text-xs text-fog">Ranked Conquest, {rank === 'demigod' ? 'Demigod only' : 'Master and above'}, last 30 days, any role for {gb.name}. Stats by <a className="link" href="https://smitebrain.com" target="_blank" rel="noreferrer">smitebrain</a>.</p>
     </section>
   );
 }

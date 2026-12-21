@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useRank, type Rank } from '../hooks/useRank';
 import type { ItemUsage, PlayedData, PlayedGod } from '../types/played';
 
 /**
@@ -28,22 +29,27 @@ export function loadPlayedGod(godId: string): Promise<PlayedGod | null> {
   return godCache.get(godId)!;
 }
 
-let usageCache: Promise<ItemUsage> | null = null;
-/** For item pages: which gods and roles buy each item (precomputed at build time). */
-export function loadItemUsage(): Promise<ItemUsage> {
+const usageCache = new Map<Rank, Promise<ItemUsage>>();
+/** For item pages: which gods and roles buy each item at one rank (precomputed at build time). */
+export function loadItemUsage(rank: Rank = 'master'): Promise<ItemUsage> {
   if (override !== undefined) return Promise.reject(new Error('no item usage in tests'));
-  usageCache ??= getJson<ItemUsage>(`${base}item-usage.json`);
-  return usageCache;
+  if (!usageCache.has(rank)) {
+    const p = getJson<ItemUsage>(`${base}item-usage${rank === 'demigod' ? '-demigod' : ''}.json`).catch(() => (rank === 'master' ? Promise.reject(new Error('no item usage')) : loadItemUsage('master')));
+    usageCache.set(rank, p);
+  }
+  return usageCache.get(rank)!;
 }
 
 export type ItemUsageState = { status: 'loading' } | { status: 'ready'; usage: ItemUsage } | { status: 'error' };
 export function useItemUsage(): ItemUsageState {
+  const rank = useRank();
   const [state, setState] = useState<ItemUsageState>({ status: 'loading' });
   useEffect(() => {
     let alive = true;
-    loadItemUsage().then((usage) => alive && setState({ status: 'ready', usage }), () => alive && setState({ status: 'error' }));
+    setState({ status: 'loading' });
+    loadItemUsage(rank).then((usage) => alive && setState({ status: 'ready', usage }), () => alive && setState({ status: 'error' }));
     return () => { alive = false; };
-  }, []);
+  }, [rank]);
   return state;
 }
 
@@ -57,19 +63,51 @@ export function setPlayedForTests(d: PlayedData | null | undefined) {
 export type PlayedState = { status: 'loading' } | { status: 'ready'; data: PlayedData } | { status: 'error' };
 export type PlayedGodState = { status: 'loading' } | { status: 'ready'; god: PlayedGod | null; data: PlayedData } | { status: 'error' };
 
-/** Index: source info plus every god's per-role win rates (no builds). */
+const views = new WeakMap<PlayedData, PlayedData>();
+/**
+ * The data as seen at one rank. Master+ is the stored default; Demigod swaps in each god's Demigod-only
+ * win rates, roles and aspects. Trends stay Master+ only, so they are dropped there; patch impact stays Master+.
+ */
+export function viewForRank(data: PlayedData, rank: Rank): PlayedData {
+  const dg = data.ranks?.demigod;
+  if (rank === 'master' || !dg) return data;
+  const hit = views.get(data);
+  if (hit) return hit;
+  const gods: PlayedData['gods'] = {};
+  for (const [id, g] of Object.entries(data.gods)) {
+    const d = dg.gods[id];
+    gods[id] = d
+      ? { ...g, games: d.games, winRate: d.winRate, lo: d.lo, hi: d.hi, pickRate: d.pickRate, trend: undefined, roles: d.roles }
+      : { ...g, games: 0, winRate: 0, lo: 0, hi: 0, pickRate: 0, trend: undefined, roles: {} };
+  }
+  const view: PlayedData = { ...data, source: { ...data.source, ...dg.source }, gods, items: dg.items ?? data.items };
+  views.set(data, view);
+  return view;
+}
+
+/** One god's file as seen at one rank (Demigod has no per-god starter builds by role, those keep their own rank picker). */
+function godForRank(godId: string, god: PlayedGod | null, data: PlayedData, rank: Rank): PlayedGod | null {
+  if (!god || rank === 'master') return god;
+  const v = viewForRank(data, rank).gods[godId];
+  const dgRoles = (god as PlayedGod & { demigodRoles?: PlayedGod['roles'] }).demigodRoles;
+  return v ? { ...god, games: v.games, winRate: v.winRate, lo: v.lo, hi: v.hi, trend: undefined, roles: dgRoles ?? v.roles } : god;
+}
+
+/** Index: source info plus every god's per-role win rates (no builds), at the rank chosen on the site. */
 export function usePlayed(): PlayedState {
-  const [state, setState] = useState<PlayedState>({ status: 'loading' });
+  const rank = useRank();
+  const [state, setState] = useState<{ status: 'loading' } | { status: 'ready'; data: PlayedData } | { status: 'error' }>({ status: 'loading' });
   useEffect(() => {
     let alive = true;
     loadPlayedIndex().then((data) => alive && setState({ status: 'ready', data }), () => alive && setState({ status: 'error' }));
     return () => { alive = false; };
   }, []);
-  return state;
+  return useMemo(() => (state.status === 'ready' ? { status: 'ready', data: viewForRank(state.data, rank) } : state), [state, rank]);
 }
 
-/** One god's full stats (builds, matchups) plus the index for source info. */
+/** One god's full stats (builds, matchups) plus the index for source info, at the chosen rank. */
 export function usePlayedGod(godId: string): PlayedGodState {
+  const rank = useRank();
   const [state, setState] = useState<PlayedGodState>({ status: 'loading' });
   useEffect(() => {
     let alive = true;
@@ -80,5 +118,5 @@ export function usePlayedGod(godId: string): PlayedGodState {
     );
     return () => { alive = false; };
   }, [godId]);
-  return state;
+  return useMemo(() => (state.status === 'ready' ? { status: 'ready', god: godForRank(godId, state.god, state.data, rank), data: viewForRank(state.data, rank) } : state), [state, rank, godId]);
 }

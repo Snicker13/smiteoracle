@@ -1,4 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { RankToggle } from '../components/RankToggle';
+import { useRank } from '../hooks/useRank';
 import { GodPortrait } from '../components/GodPortrait';
 import { TrendBadge } from '../components/Trend';
 import { RoleIcon } from '../components/RoleIcon';
@@ -18,6 +20,7 @@ type AspectFilter = 'all' | 'none' | 'with';
 type Source = 'ranked' | 'editorial';
 
 export default function TierListPage() {
+  const rank = useRank();
   const ds = useData();
   const [params, setParams] = useSearchParams();
   const role = ROLE_ORDER.includes(params.get('role') as RoleId) ? (params.get('role') as RoleId) : 'solo';
@@ -37,9 +40,11 @@ export default function TierListPage() {
       <PageHeader
         title="Tier lists"
         intro={source === 'ranked'
-          ? 'Calculated from ranked Conquest games at Master rank and above over the last 30 days. Every god with enough games in a role is ranked; tiers are given by position within the role.'
+          ? `Calculated from ranked Conquest games at ${rank === 'demigod' ? 'Demigod rank only' : 'Master rank and above'} over the last 30 days. Every god with enough games in a role is ranked; tiers are given by position within the role.`
           : `Editorial ratings for ${rated} of ${ds.dataset.gods.length} gods, patch ${ds.dataset.meta.currentPatch}, from reading the kits. Each aspect is rated as its own configuration.`}
-      />
+      >
+        {source === 'ranked' && <RankToggle />}
+      </PageHeader>
       <div className="mb-6 flex flex-wrap items-center gap-4">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Role">
           {ds.dataset.roles.map((r) => (

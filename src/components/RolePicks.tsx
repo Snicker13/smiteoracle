@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { RankToggle } from './RankToggle';
 import { useData } from '../data/DataContext';
 import { usePlayed } from '../data/played';
 import { rankRole } from '../lib/rankedTiers';
@@ -32,8 +33,13 @@ export function RolePicks() {
 
   return (
     <section aria-labelledby="pick-role">
-      <h2 id="pick-role" className="font-display text-3xl font-bold sm:text-4xl">Pick your role</h2>
-      <span className="ornament mt-2" aria-hidden="true" />
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="pick-role" className="font-display text-3xl font-bold sm:text-4xl">Pick your role</h2>
+          <span className="ornament mt-2" aria-hidden="true" />
+        </div>
+        <RankToggle />
+      </div>
       <p className="mt-2 text-mist">Press a role to see all its gods in Find a god below. Under each role: its top 3 picks right now.</p>
 
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

@@ -14,30 +14,38 @@ const out = resolve(root, 'public/data/played');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const index: PlayedData = { ...full, gods: {} };
+type Roles = PlayedData['gods'][string]['roles'];
+/** Role stats without builds, for the index. */
+const lean = (roles: Roles): Roles => Object.fromEntries(
+  Object.entries(roles).map(([r, v]) => [r, { games: v!.games, winRate: v!.winRate, lo: v!.lo, hi: v!.hi, share: v!.share, trend: v!.trend, aspects: v!.aspects, starters: [], relics: [], core: [], matchups: [] }]),
+);
+
+const dg = full.ranks?.demigod;
+const index: PlayedData = { ...full, gods: {}, ranks: dg ? { demigod: { ...dg, gods: {} } } : undefined };
 for (const [id, g] of Object.entries(full.gods)) {
-  writeFileSync(resolve(out, `${id}.json`), JSON.stringify(g));
-  index.gods[id] = {
-    ...g,
-    roles: Object.fromEntries(
-      Object.entries(g.roles).map(([r, v]) => [r, { games: v!.games, winRate: v!.winRate, lo: v!.lo, hi: v!.hi, share: v!.share, trend: v!.trend, aspects: v!.aspects, starters: [], relics: [], core: [], matchups: [] }]),
-    ),
-  };
+  // The god file also carries Demigod-only role stats (with core items) for the rank switch.
+  writeFileSync(resolve(out, `${id}.json`), JSON.stringify(dg?.gods[id] ? { ...g, demigodRoles: dg.gods[id].roles } : g));
+  index.gods[id] = { ...g, roles: lean(g.roles) };
+  if (dg?.gods[id]) index.ranks!.demigod!.gods[id] = { ...dg.gods[id], roles: lean(dg.gods[id].roles) };
 }
 writeFileSync(resolve(out, 'index.json'), JSON.stringify(index));
 
-// Item pages: for each item, the gods and roles that buy it most.
-const usage: ItemUsage = {};
-for (const [godId, g] of Object.entries(full.gods)) {
-  for (const [role, r] of Object.entries(g.roles)) {
-    for (const [kind, list] of [['core', r!.core], ['starter', r!.starters], ['relic', r!.relics]] as const) {
-      for (const it of list) {
-        if (!it.itemId || it.games < 20) continue;
-        (usage[it.itemId] ??= []).push({ godId, role: role as RoleId, kind, games: it.games, winRate: it.winRate, useRate: it.useRate });
+// Item pages: for each item, the gods and roles that buy it most (one file per rank).
+function itemUsage(gods: Record<string, { roles: Roles }>): ItemUsage {
+  const usage: ItemUsage = {};
+  for (const [godId, g] of Object.entries(gods)) {
+    for (const [role, r] of Object.entries(g.roles)) {
+      for (const [kind, list] of [['core', r!.core], ['starter', r!.starters], ['relic', r!.relics]] as const) {
+        for (const it of list) {
+          if (!it.itemId || it.games < 20) continue;
+          (usage[it.itemId] ??= []).push({ godId, role: role as RoleId, kind, games: it.games, winRate: it.winRate, useRate: it.useRate });
+        }
       }
     }
   }
+  for (const rows of Object.values(usage)) rows.sort((a, b) => b.games - a.games);
+  return usage;
 }
-for (const rows of Object.values(usage)) rows.sort((a, b) => b.games - a.games);
-writeFileSync(resolve(out, 'item-usage.json'), JSON.stringify(usage));
+writeFileSync(resolve(out, 'item-usage.json'), JSON.stringify(itemUsage(full.gods)));
+if (dg) writeFileSync(resolve(out, 'item-usage-demigod.json'), JSON.stringify(itemUsage(dg.gods)));
 console.log(`Split played data: index + ${Object.keys(full.gods).length} god files.`);

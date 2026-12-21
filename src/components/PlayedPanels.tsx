@@ -1,3 +1,4 @@
+import { setRank, useRank } from '../hooks/useRank';
 import { useState } from 'react';
 import { imageUrl } from '../lib/assets';
 import { useData } from '../data/DataContext';
@@ -278,10 +279,12 @@ function StarterPicker({ role, godId, aspectId, roleId }: { role: PlayedRole; go
   const f = (l: PlayedStarterBuild[] | undefined) => (onlyWinning ? winning(l) : l ?? []);
   const top = f(role.starterBuildsTop);
   const all = f(role.starterBuilds);
-  const [tierChoice, setTier] = useState<Tier | null>(null);
+  // Follows the rank chosen anywhere on the site; falls back to the other rank when this one has no builds.
+  const rank = useRank();
   const [sel, setSel] = useState(0);
   if (!role.starterBuilds?.length && !role.starterBuildsTop?.length) return null;
-  const tier: Tier = tierChoice ?? (top.length ? 'top' : 'all');
+  const wanted: Tier = rank === 'demigod' ? 'top' : 'all';
+  const tier: Tier = (wanted === 'top' ? top : all).length ? wanted : wanted === 'top' ? 'all' : 'top';
   const list = tier === 'top' ? top : all;
   const cur = list.length ? list[Math.min(sel, list.length - 1)] : undefined;
   const pill = (on: boolean) => `flex items-center gap-2 rounded border px-3 py-2 text-left transition-colors ${on ? 'border-gold bg-gold/10 text-gold-soft' : 'border-rim text-mist hover:border-rim-strong hover:text-parchment'}`;
@@ -291,8 +294,8 @@ function StarterPicker({ role, godId, aspectId, roleId }: { role: PlayedRole; go
         <div>
           <h4 className="label" id="rank-pick">Players</h4>
           <div role="radiogroup" aria-labelledby="rank-pick" className="mt-2 flex flex-wrap gap-2">
-            {([['top', 'Demigod only', 'top rank, 5000+ SR', top.length > 0], ['all', 'Master and above', '4400+ SR', all.length > 0]] as const).map(([id, label, hint, ok]) => (
-              <button key={id} type="button" role="radio" aria-checked={tier === id} disabled={!ok} onClick={() => { setTier(id); setSel(0); }} className={`${pill(tier === id)} disabled:cursor-not-allowed disabled:opacity-40`}>
+            {([['all', 'Master and above', '4400+ SR', all.length > 0], ['top', 'Demigod only', 'top rank, 5000+ SR', top.length > 0]] as const).map(([id, label, hint, ok]) => (
+              <button key={id} type="button" role="radio" aria-checked={tier === id} disabled={!ok} onClick={() => { setRank(id === 'top' ? 'demigod' : 'master'); setSel(0); }} className={`${pill(tier === id)} disabled:cursor-not-allowed disabled:opacity-40`}>
                 <span className="font-cond text-[1.05rem]">{label}</span>
                 <span className="text-xs text-fog">{ok ? hint : onlyWinning ? 'none at 50%+' : 'no builds'}</span>
               </button>
@@ -300,7 +303,7 @@ function StarterPicker({ role, godId, aspectId, roleId }: { role: PlayedRole; go
           </div>
         </div>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-mist">
-          <input type="checkbox" checked={onlyWinning} onChange={(e) => { setOnlyWinning(e.target.checked); setTier(null); setSel(0); }} className="h-4 w-4 accent-[var(--color-gold)]" />
+          <input type="checkbox" checked={onlyWinning} onChange={(e) => { setOnlyWinning(e.target.checked); setSel(0); }} className="h-4 w-4 accent-[var(--color-gold)]" />
           Only builds with 50%+ win rate
         </label>
       </div>

@@ -79,3 +79,33 @@ export function LiveMatchupPanel({ godId, roleId }: { godId: string; roleId: Rol
     </section>
   );
 }
+
+/** One line under the god's name: the three opponents this god beats most in this role. */
+export function StrongAgainst({ godId, roleId }: { godId: string; roleId: RoleId }) {
+  const ds = useData();
+  const st = useMatchups(godId, roleId);
+  if (st.status !== 'ready') return null;
+  const best = st.data.best.slice(0, 3);
+  if (!best.length) return null;
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.95rem]" aria-label="Strong against">
+      <span className="font-cond text-good">Strong against</span>
+      {best.map((m) => {
+        const g = ds.god(m.opponentGodId);
+        if (!g) return null;
+        return (
+          <Link
+            key={m.opponentGodId}
+            to={godUrl(g.id, { role: m.opponentRole ?? undefined })}
+            className="inline-flex items-center gap-1.5 rounded-full border border-rim bg-abyss/60 py-0.5 pl-0.5 pr-2.5 hover:border-gold"
+            title={`${pct(m.winRate)} win rate against ${g.name}${m.opponentRole ? ` (${titleCase(m.opponentRole)})` : ''} over ${m.games} games, ${(m.delta * 100).toFixed(1)} points above usual`}
+          >
+            <GodPortrait god={g} size={24} />
+            <span className="text-parchment">{g.name}</span>
+            <span className="num text-sm text-good">{pct(m.winRate)}</span>
+          </Link>
+        );
+      })}
+    </p>
+  );
+}

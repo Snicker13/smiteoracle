@@ -87,9 +87,14 @@ export interface PlayedRole extends PlayedRate {
   starterBuildsTop?: PlayedStarterBuild[]; // Demigod only
 }
 
+/** A god's Master+ win rate on the current patch and the one before (patch impact). */
+export interface PlayedPatchSide { games: number; winRate: number; roles: Partial<Record<RoleId, { games: number; winRate: number }>> }
+export interface PlayedPatch { current: PlayedPatchSide; previous: PlayedPatchSide }
+
 export interface PlayedGod extends PlayedRate {
   pickRate: number;
   trend?: PlayedTrend;
+  patch?: PlayedPatch;
   roles: Partial<Record<RoleId, PlayedRole>>;
 }
 
@@ -108,6 +113,14 @@ export interface PlayedSource {
   sample: { matches: number; games: number; winRate: number };
   buildRanks?: string[];
   trendWindow?: { recent: string; previous: string; fetchedAt: string };
+  patchWindow?: { current: string; previous: string };
+}
+
+/** Stats for one rank other than the default Master+ (same shape, without builds, matchups or trends). */
+export interface PlayedRank {
+  source: Partial<PlayedSource>;
+  gods: Record<string, PlayedRate & { pickRate: number; roles: Partial<Record<RoleId, PlayedRole>> }>;
+  items?: Record<string, PlayedRate & { useRate: number }>;
 }
 
 export interface PlayedData {
@@ -115,6 +128,8 @@ export interface PlayedData {
   gods: Record<string, PlayedGod>;
   /** Per item, all gods and roles: games it was in, win rate, share of games (useRate). */
   items?: Record<string, PlayedRate & { useRate: number }>;
+  /** Demigod-only stats, for the rank switch. */
+  ranks?: { demigod?: PlayedRank };
 }
 
 /** Which gods buy an item, per role (from each god's most-bought items in ranked games). */

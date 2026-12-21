@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PatchImpact } from '../components/PatchImpact';
 import { Chip, PageHeader } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -52,6 +53,7 @@ export default function PatchNotesPage() {
               {p.itemChanges && p.itemChanges.nerfs.length > 0 && <><dt className="label">Item nerfs</dt><dd className="text-mist">{itemNames(p.itemChanges.nerfs)}</dd></>}
               {p.itemChanges && p.itemChanges.other.length > 0 && <><dt className="label">Other item changes</dt><dd className="text-mist">{itemNames(p.itemChanges.other)}</dd></>}
             </dl>
+            <PatchImpact patch={p} />
             <a href={p.url} target="_blank" rel="noreferrer" className="link mt-3 inline-flex items-center gap-1 font-cond">Full notes on the SMITE 2 Wiki <ExternalLink size={14} /></a>
           </li>
         ))}

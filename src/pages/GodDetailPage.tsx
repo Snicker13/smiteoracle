@@ -1,16 +1,19 @@
 import { thumbUrl } from '../lib/assets';
+import { RankToggle } from '../components/RankToggle';
 import { cardArtFile } from '../lib/roleStyle';
 import { Check, Columns2, ExternalLink, Link2, Package, Star, Swords, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
-import { LiveMatchupPanel, WatchOutFor } from '../components/LiveMatchups';
+import { LiveMatchupPanel, StrongAgainst, WatchOutFor } from '../components/LiveMatchups';
 import { PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
 import { TrendBadge } from '../components/Trend';
 import { usePlayed } from '../data/played';
+import { useRank } from '../hooks/useRank';
+import { rankedTierOf } from '../lib/rankedTiers';
 import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
 import { useData } from '../data/DataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -33,11 +36,15 @@ const TABS: { id: GodTab; label: string }[] = [
 ];
 
 /** Tier, ranked win rate and this week's trend for the chosen role, right under the god's name. */
-function RankedSummary({ godId, roleId, roleName, tier }: { godId: string; roleId: RoleId; roleName: string; tier: Tier }) {
+function RankedSummary({ godId, roleId, roleName, tier: siteTier }: { godId: string; roleId: RoleId; roleName: string; tier: Tier }) {
   const played = usePlayed();
+  const rank = useRank();
   const r = played.status === 'ready' ? played.data.gods[godId]?.roles[roleId] : undefined;
+  // Demigod gets its own ranking; Master+ keeps the site's rating (ranked tiers with editorial fallbacks).
+  const tier: Tier = rank === 'demigod' && played.status === 'ready' ? rankedTierOf(played.data, godId, roleId) ?? 'insufficient-data' : siteTier;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={`${roleName} at a glance`}>
+    <>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={`${roleName} at a glance`}>
       <span className="flex items-center gap-2">
         <RoleIcon role={roleId} size={20} />
         <TierBadge tier={tier} showLabel />
@@ -49,8 +56,11 @@ function RankedSummary({ godId, roleId, roleName, tier }: { godId: string; roleI
           <span className="text-mist">{Math.round(r.share * 100)}% of picks</span>
           <TrendBadge trend={r.trend} className="text-[1rem]" />
         </span>
-      ) : <span className="font-cond text-mist">Rarely played as {roleName} at high rank</span>)}
-    </div>
+      ) : <span className="font-cond text-mist">Rarely played as {roleName} at this rank</span>)}
+      <RankToggle className="ml-auto" />
+      </div>
+      <StrongAgainst godId={godId} roleId={roleId} />
+    </>
   );
 }
 
