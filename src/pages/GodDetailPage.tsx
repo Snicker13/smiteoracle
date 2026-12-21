@@ -2,16 +2,18 @@ import { thumbUrl } from '../lib/assets';
 import { RankToggle } from '../components/RankToggle';
 import { cardArtFile } from '../lib/roleStyle';
 import { Check, Columns2, ExternalLink, Link2, Package, Star, Swords, Users } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BuildCard } from '../components/BuildCard';
 import { GodPortrait } from '../components/GodPortrait';
 import { LiveMatchupPanel, StrongAgainst, WatchOutFor } from '../components/LiveMatchups';
-import { PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
+import { CopyBuildContext, PlayedBuild, PlayedSummary, TopPlayedBuild, useHasPlayedBuilds } from '../components/PlayedPanels';
 import { ItemIcon } from '../components/ItemIcon';
 import { RoleIcon } from '../components/RoleIcon';
 import { TrendBadge } from '../components/Trend';
 import { usePlayed } from '../data/played';
+import { MyBuildsSection } from '../components/MyBuildsSection';
+import { ITEM_SLOTS, newBuild, type UserBuild } from '../lib/myBuilds';
 import { useRank } from '../hooks/useRank';
 import { rankedTierOf } from '../lib/rankedTiers';
 import { Chip, EditorialChip, InsufficientData, Notice, OutdatedChip, SourceChip, TierBadge, tierTextClass } from '../components/ui';
@@ -509,9 +511,20 @@ function Overview({ godId, aspectId, roleId, onTab }: { godId: string; aspectId:
 /* ---------- Builds ---------- */
 
 function BuildsTab({ godId, aspectId, roleId, shareUrl }: { godId: string; aspectId: string; roleId: RoleId; shareUrl: string }) {
+  const ds = useData();
+  const [draft, setDraft] = useState<UserBuild | null>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const copy = useCallback((d: { starter: string | null; items: string[]; relic: string | null }) => {
+    const b = newBuild(godId, roleId, aspectId, ds.god(godId)?.name ?? godId);
+    setDraft({ ...b, starter: d.starter, items: Array.from({ length: ITEM_SLOTS }, (_, i) => d.items[i] ?? null), relic: d.relic });
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, [ds, godId, roleId, aspectId]);
   return (
-    <div className="space-y-8">
-      <PlayedBuild godId={godId} roleId={roleId} aspectId={aspectId} />
+    <div className="space-y-8" ref={top}>
+      <MyBuildsSection godId={godId} roleId={roleId} aspectId={aspectId} start={{ build: draft, clear: () => setDraft(null) }} />
+      <CopyBuildContext.Provider value={copy}>
+        <PlayedBuild godId={godId} roleId={roleId} aspectId={aspectId} />
+      </CopyBuildContext.Provider>
       <EditorialBuilds godId={godId} aspectId={aspectId} roleId={roleId} shareUrl={shareUrl} />
     </div>
   );

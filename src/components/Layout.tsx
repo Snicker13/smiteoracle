@@ -9,6 +9,7 @@ export const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/tier-lists', label: 'Tier lists' },
   { to: '/weekly', label: 'Weekly meta' },
+  { to: '/my-builds', label: 'My builds' },
   { to: '/patch-notes', label: 'Patch notes' },
 ];
 

@@ -136,10 +136,10 @@ describe('secondary pages', () => {
 });
 
 describe('navigation', () => {
-  it('shows Home, Tier lists, Weekly meta and Patch notes in the main menu', () => {
+  it('shows Home, Tier lists, Weekly meta, My builds and Patch notes in the main menu', () => {
     renderAt('/');
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Home', 'Tier lists', 'Weekly meta', 'Patch notes']);
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Home', 'Tier lists', 'Weekly meta', 'My builds', 'Patch notes']);
   });
 
   it('moves between pages from a god page without crashing', async () => {
@@ -147,7 +147,7 @@ describe('navigation', () => {
     renderAt('/gods/ra?role=mid');
     await user.click(screen.getByRole('radio', { name: 'Aspect of Thermotherapy' }));
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0];
-    for (const name of ['Tier lists', 'Weekly meta', 'Patch notes', 'Home']) {
+    for (const name of ['Tier lists', 'Weekly meta', 'My builds', 'Patch notes', 'Home']) {
       await user.click(within(nav).getByRole('link', { name }));
       await waitFor(() => expect(screen.queryByText('This page failed to load')).not.toBeInTheDocument());
     }
@@ -417,5 +417,51 @@ describe('patch impact', () => {
     expect(within(hel).getByText('57.0%')).toBeInTheDocument();
     expect(within(hel).getByText('52.0%')).toBeInTheDocument();
     expect(within(hel).getByText('▼ −5.0')).toBeInTheDocument();
+  });
+});
+
+describe('my builds', () => {
+  it('creates, saves, edits and deletes a build on the god page', async () => {
+    const user = userEvent.setup();
+    renderAt('/gods/achilles?aspect=none&role=solo', editorialDataset());
+    await user.click(screen.getByRole('button', { name: 'New Achilles build' }));
+    const editor = screen.getByRole('region', { name: 'Build editor' });
+    // Starter slot is active first; pick one, then the first item slot is active.
+    await user.click(within(editor).getByRole('button', { name: /^Bluestone Pendant,/ }));
+    await user.type(within(editor).getByRole('searchbox'), 'Runeforged');
+    await user.click(within(editor).getByRole('button', { name: /^Runeforged Hammer,/ }));
+    const name = within(editor).getByRole('textbox', { name: 'Build name' });
+    await user.clear(name);
+    await user.type(name, 'Bluestone bruiser');
+    await user.click(within(editor).getByRole('button', { name: 'Save build' }));
+
+    const card = await screen.findByRole('article', { name: 'Bluestone bruiser' });
+    expect(within(card).getByText('Runeforged Hammer')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('smiteoracle:my-builds')!)[0].items[0]).toBe('runeforged-hammer');
+
+    await user.click(within(card).getByRole('button', { name: 'Edit' }));
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(within(screen.getByRole('article', { name: 'Bluestone bruiser' })).getByRole('button', { name: 'Delete' }));
+    await user.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.queryByRole('article', { name: 'Bluestone bruiser' })).toBeNull();
+    expect(JSON.parse(localStorage.getItem('smiteoracle:my-builds')!)).toEqual([]);
+  });
+
+  it('opens a shared build link and saves it', async () => {
+    const user = userEvent.setup();
+    const { encodeBuild, newBuild } = await import('../lib/myBuilds');
+    const b = { ...newBuild('thor', 'jungle', 'none', 'Thor'), name: 'Gank Thor', starter: 'leather-cowl', items: ['hydras-lament', null, null, null, null], relic: 'blink-rune' };
+    renderAt(`/my-builds?build=${encodeBuild(b)}`, editorialDataset());
+    const shared = screen.getByRole('region', { name: 'Shared build' });
+    expect(within(shared).getByText('Gank Thor')).toBeInTheDocument();
+    await user.click(within(shared).getByRole('button', { name: 'Save to my builds' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Saved “Gank Thor”');
+    expect(screen.getByRole('article', { name: 'Gank Thor' })).toBeInTheDocument();
+    expect(currentLocation).toBe('/my-builds');
+  });
+
+  it('rejects a broken share link', () => {
+    renderAt('/my-builds?build=not-a-build', editorialDataset());
+    expect(screen.getByText('This build link does not work')).toBeInTheDocument();
   });
 });

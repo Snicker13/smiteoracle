@@ -8,6 +8,7 @@ window.scrollTo = (() => Promise.resolve()) as unknown as typeof window.scrollTo
 import { afterEach, beforeEach, vi } from 'vitest';
 import { clearLiveMatchupCache } from '../lib/matchupApi';
 import { setRank } from '../hooks/useRank';
+import { resetMyBuildsCache } from '../lib/myBuilds';
 import { setPlayedForTests } from '../data/played';
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('network disabled in tests'); }));
@@ -18,6 +19,8 @@ afterEach(() => {
   setPlayedForTests(undefined);
   localStorage.removeItem('smiteoracle:rank');
   setRank('master');
+  localStorage.removeItem('smiteoracle:my-builds');
+  resetMyBuildsCache();
 });
 
 // jsdom has no scrolling; the home page scrolls to "Find a god" when a role is picked.

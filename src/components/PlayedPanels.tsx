@@ -1,5 +1,5 @@
 import { setRank, useRank } from '../hooks/useRank';
-import { useState } from 'react';
+import { useState, createContext, useContext } from 'react';
 import { imageUrl } from '../lib/assets';
 import { useData } from '../data/DataContext';
 import { usePlayedGod } from '../data/played';
@@ -244,13 +244,33 @@ export function SkillOrder({ godId, aspectId, roleId }: { godId: string; aspectI
   );
 }
 
+/** Set by the Builds tab: turns a ranked build into a draft of the visitor's own build. */
+export const CopyBuildContext = createContext<((draft: { starter: string | null; items: string[]; relic: string | null }) => void) | null>(null);
+
 function StarterBuildView({ sb, tier, godId, aspectId, roleId }: { sb: PlayedStarterBuild; tier: Tier; godId: string; aspectId: string; roleId: RoleId }) {
+  const copy = useContext(CopyBuildContext);
+  const copyThis = () => {
+    const items: string[] = [];
+    for (const s of sb.slots) {
+      const id = s.picks.find((p) => p.itemId && !items.includes(p.itemId))?.itemId;
+      if (id) items.push(id);
+      if (items.length === 5) break;
+    }
+    copy?.({ starter: sb.starter.itemId ?? null, items, relic: sb.relics[0]?.itemId ?? null });
+  };
   return (
     <div className="space-y-4">
-      <p className="num text-sm text-mist">
-        {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
-        {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="num text-sm text-mist">
+          {sb.builds} recent {tier === 'top' ? 'Demigod' : 'Master and above'} builds started with {sb.starter.name}, {pct(sb.winRate)} won.{' '}
+          {sb.builds < 15 && <Chip tone="warn" title="Fewer than 15 builds: a rough hint only">Few builds</Chip>}
+        </p>
+        {copy && (
+          <button type="button" onClick={copyThis} className="ml-auto rounded-[3px] border border-gold-dim px-3 py-1 font-cond text-gold-soft hover:border-gold hover:bg-gold/10">
+            Copy to my builds
+          </button>
+        )}
+      </div>
       <div className="grid gap-3 md:grid-cols-2">
         <StartLoadout sb={sb} godId={godId} roleId={roleId} />
         <SkillOrder godId={godId} aspectId={aspectId} roleId={roleId} />
